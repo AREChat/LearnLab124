@@ -100,7 +100,7 @@
                     // Enterキーで検索確定（フォーカスを外す）
                     searchInput.blur();
                 } else if (e.key === 'Escape') {
-                    // Escキーでクリア
+                    // Fnキーでクリア
                     clearSearch();
                 }
             });
