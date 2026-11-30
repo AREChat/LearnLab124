@@ -14,6 +14,7 @@ GitHub Pages で公開する静的サイト。**ログイン・ユーザー登�
 | `static/points.js` | ポイント処理（ログイン不要、localStorageのみで完結。金額・制限は`points.js`内のRULESで固定） |
 | `static/data/glossary.json` | プログラミング用語辞典（1ファイルに統合） |
 | `tools/` | `スケジュール.py` / `毎日の日誌.py`（名前・年月を変えて誰でも作成可） |
+| `fe-quest/` | 基本情報技術 特訓サイト「ぼうけんの書」（独立したHTML/CSS/JSアプリ）。`感想.html` に iframe で組み込み。`static/css/fe-embed.css`・`static/js/fe-embed.js` は組み込み表示用 |
 | `sw.js` | Service Worker（同一オリジンの GET のみキャッシュ） |
 
 ## 公開

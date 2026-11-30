@@ -1,0 +1,14 @@
+/* 基本情報技術 特訓サイト（感想.html に組み込み） */
+.fe-embed .fe-tools{display:flex;flex-wrap:wrap;gap:.6em;margin:1em 0}
+.fe-embed .fe-tools button,.fe-embed .fe-tools a{font:inherit;font-weight:700;color:#06121c;background:linear-gradient(135deg,#00e0ff,#7dffb5);border:0;border-radius:999px;padding:.55em 1.2em;cursor:pointer;text-decoration:none;box-shadow:0 0 14px rgba(0,224,255,.45)}
+.fe-embed .fe-tools a{background:transparent;color:var(--neon-blue,#00e0ff);border:1px solid var(--neon-blue,#00e0ff);box-shadow:none}
+.fe-wrap{position:relative;border:1px solid var(--neon-blue,#00e0ff);border-radius:14px;overflow:hidden;background:#0b1030;box-shadow:0 0 24px rgba(0,224,255,.3)}
+.fe-wrap iframe{display:block;width:100%;height:78vh;min-height:560px;border:0;background:#0b1030}
+.fe-close{display:none}
+.fe-wrap.fe-full{position:fixed;inset:0;z-index:2147482000;border-radius:0;border:0;padding-top:52px;box-sizing:border-box;background:#0b1030}
+.fe-wrap.fe-full iframe{height:calc(100vh - 52px);height:calc(100dvh - 52px);min-height:0}
+.fe-wrap.fe-full .fe-close{display:block;position:absolute;left:68px;top:8px;z-index:2;font:inherit;font-weight:700;color:#fff;background:rgba(0,224,255,.18);border:1px solid #00e0ff;border-radius:999px;padding:.35em 1.1em;cursor:pointer}
+body.fe-lock{overflow:hidden}
+@media (max-width:600px){.fe-wrap iframe{height:80vh;min-height:520px}}
+/* 全画面中だけ、親の transform / backdrop-filter / 重なり順を調整（position:fixed を効かせ、ヘッダより前に出す） */
+.fe-open{transform:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important;filter:none!important;position:relative!important;z-index:2147482000!important}
