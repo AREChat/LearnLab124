@@ -1,0 +1,116 @@
+# Word 第14回：VBA（Application・Document）
+Word VBA || Application.Documents || 開いているすべての文書（Document オブジェクト）の集まり。 || Debug.Print Documents.Count
+Word VBA || Application.ActiveDocument || 現在アクティブな文書を返す。 || Debug.Print ActiveDocument.Name
+Word VBA || Application.Selection || 現在の選択範囲（Selection オブジェクト）を返す。 || Selection.TypeText "こんにちは"
+Word VBA || Application.Visible || Word のウィンドウを表示するか設定する。 || Application.Visible = True
+Word VBA || Application.ScreenUpdating || 画面の更新をするか設定する。False にすると高速になる。 || Application.ScreenUpdating = False
+Word VBA || Application.DisplayAlerts || 警告のメッセージを表示するか設定する。 || Application.DisplayAlerts = wdAlertsNone
+Word VBA || Application.Quit || Word を終了する。 || Application.Quit SaveChanges:=wdDoNotSaveChanges
+Word VBA || Application.Version || Word のバージョンを返す。 || Debug.Print Application.Version
+Word VBA || Application.UserName || ユーザー情報の名前を設定・取得する。 || Debug.Print Application.UserName
+Word VBA || Application.Options || Word のオプション（設定）を扱う Options オブジェクト。 || Options.CheckSpellingAsYouType = False
+Word VBA || Application.StatusBar || ステータスバーに表示する文字を設定する。 || Application.StatusBar = "処理中..."
+Word VBA || Application.Run || 指定したマクロや関数を実行する。 || Application.Run "MyMacro"
+Word VBA || Application.OnTime || 指定した時刻にプロシージャを実行する予約をする。 || Application.OnTime Now + TimeValue("00:00:10"), "MyMacro"
+Word VBA || Application.Dialogs || Word の組み込みダイアログを開く。 || Dialogs(wdDialogFileOpen).Show
+Word VBA || Application.FileDialog || ファイルやフォルダーを選ぶダイアログを返す。 || Application.FileDialog(msoFileDialogFilePicker).Show
+Word VBA || Application.System || システムの情報（OS など）を扱う System オブジェクト。 || Debug.Print System.OperatingSystem
+Word VBA || Application.Templates || 読み込まれているテンプレートの集まり。 || Debug.Print Templates.Count
+Word VBA || Application.NormalTemplate || 共通のテンプレート（Normal.dotm）を返す。 || Debug.Print NormalTemplate.Name
+Word VBA || Application.AutoCorrect || オートコレクトの設定を扱う。 || AutoCorrect.Entries.Add "ac", "アクセス"
+Word VBA || Application.CustomizationContext || キーの割り当てなどを保存する先（テンプレート）を指定する。 || CustomizationContext = NormalTemplate
+Word VBA || Application.KeyBindings || キーボードショートカットの割り当ての集まり。 || KeyBindings.Add wdKeyCategoryMacro, "MyMacro", BuildKeyCode(wdKeyControl, wdKeyF)
+Word VBA || Application.Windows || 開いているウィンドウの集まり。 || Debug.Print Windows.Count
+Word VBA || Application.ActiveWindow || アクティブなウィンドウを返す。 || ActiveWindow.View.Type = wdPrintView
+Word VBA || Application.RecentFiles || 最近使ったファイルの一覧。 || Debug.Print RecentFiles(1).Name
+Word VBA || Application.Languages || Word で使える言語の集まり。 || Debug.Print Languages.Count
+Word VBA || Application.ProtectedViewWindows || 保護ビューで開いているウィンドウの集まり。 || Debug.Print ProtectedViewWindows.Count
+Word VBA || Application.Caption || アプリのタイトルバーの文字を設定する。 || Application.Caption = "マイ Word"
+Word VBA || Application.ChangeFileOpenDirectory || ファイルを開くときの既定のフォルダーを変更する。 || ChangeFileOpenDirectory "C:\data"
+Word VBA || Application.StartupPath || スタートアップのフォルダーのパスを返す。 || Debug.Print Options.DefaultFilePath(wdStartupPath)
+Word VBA || Application.PathSeparator || パスの区切り文字（¥ や /）を返す。 || Debug.Print Application.PathSeparator
+Word VBA || Application.Build || Word のビルド番号を返す。 || Debug.Print Application.Build
+Word VBA || Documents.Add || 新しい文書を作る。テンプレートを指定できる。 || Set doc = Documents.Add
+Word VBA || Documents.Open || 文書を開く。読み取り専用なども指定できる。 || Set doc = Documents.Open("C:\a.docx", ReadOnly:=True)
+Word VBA || Documents.Close || 開いているすべての文書を閉じる。 || Documents.Close SaveChanges:=wdDoNotSaveChanges
+Word VBA || Documents.Count || 開いている文書の数を返す。 || Debug.Print Documents.Count
+Word VBA || Documents.Save || 開いているすべての文書を保存する。 || Documents.Save
+Word VBA || Document.Name || 文書のファイル名を返す。 || Debug.Print ActiveDocument.Name
+Word VBA || Document.FullName || 文書のフルパス（フォルダー＋ファイル名）を返す。 || Debug.Print ActiveDocument.FullName
+Word VBA || Document.Path || 文書が保存されているフォルダーのパスを返す。 || Debug.Print ActiveDocument.Path
+Word VBA || Document.Saved || 文書が保存後に変更されていないかを調べる、または設定する。 || Debug.Print ActiveDocument.Saved
+Word VBA || Document.ReadOnly || 文書が読み取り専用か調べる。 || Debug.Print ActiveDocument.ReadOnly
+Word VBA || Document.Save || 文書を上書き保存する。 || ActiveDocument.Save
+Word VBA || Document.SaveAs2 || 文書に名前を付けて保存する。形式も指定できる。 || ActiveDocument.SaveAs2 "C:\a.docx", wdFormatXMLDocument
+Word VBA || Document.SaveAs || 文書に名前を付けて保存する（古い書き方）。 || ActiveDocument.SaveAs "C:\a.docx"
+Word VBA || Document.SaveAsQuickStyleSet || 文書のスタイルセットをファイルに保存する。 || ActiveDocument.SaveAsQuickStyleSet "C:\style.dotx"
+Word VBA || Document.Close || 文書を閉じる。保存するかを指定できる。 || ActiveDocument.Close SaveChanges:=wdSaveChanges
+Word VBA || Document.Activate || 文書をアクティブにする。 || Documents("a.docx").Activate
+Word VBA || Document.Content || 文書の本文全体の範囲（Range）を返す。 || Debug.Print ActiveDocument.Content.Text
+Word VBA || Document.Range || 指定した位置の範囲（Range）を返す。 || ActiveDocument.Range(0, 10).Bold = True
+Word VBA || Document.Paragraphs || 文書の段落の集まり。 || Debug.Print ActiveDocument.Paragraphs.Count
+Word VBA || Document.Sentences || 文書の文の集まり。 || Debug.Print ActiveDocument.Sentences.Count
+Word VBA || Document.Words || 文書の単語の集まり。 || Debug.Print ActiveDocument.Words.Count
+Word VBA || Document.Characters || 文書の文字の集まり。 || Debug.Print ActiveDocument.Characters.Count
+Word VBA || Document.Tables || 文書の表の集まり。 || Debug.Print ActiveDocument.Tables.Count
+Word VBA || Document.Sections || 文書のセクションの集まり。 || Debug.Print ActiveDocument.Sections.Count
+Word VBA || Document.Shapes || 文書の図形の集まり（浮動する図形）。 || Debug.Print ActiveDocument.Shapes.Count
+Word VBA || Document.InlineShapes || 文書の行内図形（文字と同じ扱いの図）の集まり。 || Debug.Print ActiveDocument.InlineShapes.Count
+Word VBA || Document.Fields || 文書のフィールドの集まり。 || ActiveDocument.Fields.Update
+Word VBA || Document.Bookmarks || 文書のブックマークの集まり。 || ActiveDocument.Bookmarks.Add "目印", Selection.Range
+Word VBA || Document.Hyperlinks || 文書のハイパーリンクの集まり。 || Debug.Print ActiveDocument.Hyperlinks.Count
+Word VBA || Document.Comments || 文書のコメントの集まり。 || Debug.Print ActiveDocument.Comments.Count
+Word VBA || Document.Revisions || 文書の変更履歴の集まり。 || ActiveDocument.Revisions.AcceptAll
+Word VBA || Document.TrackRevisions || 変更履歴を記録するか設定する。 || ActiveDocument.TrackRevisions = True
+Word VBA || Document.Footnotes || 文書の脚注の集まり。 || Debug.Print ActiveDocument.Footnotes.Count
+Word VBA || Document.Endnotes || 文書の文末脚注の集まり。 || Debug.Print ActiveDocument.Endnotes.Count
+Word VBA || Document.TablesOfContents || 文書の目次の集まり。 || ActiveDocument.TablesOfContents(1).Update
+Word VBA || Document.TablesOfFigures || 文書の図表目次の集まり。 || ActiveDocument.TablesOfFigures(1).Update
+Word VBA || Document.Indexes || 文書の索引の集まり。 || ActiveDocument.Indexes(1).Update
+Word VBA || Document.ContentControls || 文書のコンテンツコントロールの集まり。 || Debug.Print ActiveDocument.ContentControls.Count
+Word VBA || Document.CustomDocumentProperties || 文書のユーザー設定のプロパティの集まり。 || ActiveDocument.CustomDocumentProperties.Add "区分", False, msoPropertyTypeString, "A"
+Word VBA || Document.BuiltInDocumentProperties || 文書の組み込みのプロパティ（タイトル・作成者など）の集まり。 || ActiveDocument.BuiltInDocumentProperties("Title") = "報告書"
+Word VBA || Document.Variables || 文書にデータを保存しておく、変数の集まり。 || ActiveDocument.Variables("x").Value = "1"
+Word VBA || Document.Styles || 文書のスタイルの集まり。 || ActiveDocument.Styles("見出し 1").Font.Size = 16
+Word VBA || Document.PageSetup || 文書のページ設定（用紙・余白など）を扱う。 || ActiveDocument.PageSetup.Orientation = wdOrientLandscape
+Word VBA || Document.Protect || 文書を保護する。種類やパスワードを指定できる。 || ActiveDocument.Protect wdAllowOnlyReading, Password:="pass"
+Word VBA || Document.Unprotect || 文書の保護を解除する。 || ActiveDocument.Unprotect Password:="pass"
+Word VBA || Document.ProtectionType || 文書の保護の種類を返す。 || Debug.Print ActiveDocument.ProtectionType
+Word VBA || Document.PrintOut || 文書を印刷する。 || ActiveDocument.PrintOut
+Word VBA || Document.PrintPreview || 文書を印刷プレビューで表示する。 || ActiveDocument.PrintPreview
+Word VBA || Document.ExportAsFixedFormat || 文書をPDF や XPS に書き出す。 || ActiveDocument.ExportAsFixedFormat "C:\a.pdf", wdExportFormatPDF
+Word VBA || Document.Compare || 別の文書と比較して、変更履歴として、表示する。 || ActiveDocument.Compare "C:\b.docx"
+Word VBA || Document.Merge || 別の文書の変更履歴をこの文書に統合する。 || ActiveDocument.Merge "C:\b.docx"
+Word VBA || Document.CheckSpelling || 文書のスペルチェックを実行する。 || ActiveDocument.CheckSpelling
+Word VBA || Document.CheckGrammar || 文書の文法チェックを実行する。 || ActiveDocument.CheckGrammar
+Word VBA || Document.SpellingErrors || 文書のスペルミスの集まり。 || Debug.Print ActiveDocument.SpellingErrors.Count
+Word VBA || Document.ComputeStatistics || 文字数・単語数・行数・ページ数などの統計を返す。 || Debug.Print ActiveDocument.ComputeStatistics(wdStatisticWords)
+Word VBA || Document.Repaginate || 文書のページ割りを再計算する。 || ActiveDocument.Repaginate
+Word VBA || Document.Select || 文書の全体を選択する。 || ActiveDocument.Select
+Word VBA || Document.Undo || 直前の操作を元に戻す。 || ActiveDocument.Undo
+Word VBA || Document.Redo || 取り消した操作をやり直す。 || ActiveDocument.Redo
+Word VBA || Document.UndoClear || 元に戻す、履歴を消す。 || ActiveDocument.UndoClear
+Word VBA || Document.AttachedTemplate || 文書にアタッチされている、テンプレートを設定・取得する。 || ActiveDocument.AttachedTemplate = "C:\a.dotx"
+Word VBA || Document.UpdateStyles || 文書のスタイルをアタッチされた、テンプレートに合わせて、更新する。 || ActiveDocument.UpdateStyles
+Word VBA || Document.CopyStylesFromTemplate || テンプレートから、スタイルをコピーする。 || ActiveDocument.CopyStylesFromTemplate "C:\a.dotx"
+Word VBA || Document.HasPassword || 文書に開くためのパスワードが設定されているか、調べる。 || Debug.Print ActiveDocument.HasPassword
+Word VBA || Document.Password || 文書を開くためのパスワードを設定する。 || ActiveDocument.Password = "pass"
+Word VBA || Document.WritePassword || 文書を編集するためのパスワードを設定する。 || ActiveDocument.WritePassword = "pass"
+Word VBA || Document.Type || 文書の種類（標準・テンプレートなど）を返す。 || Debug.Print ActiveDocument.Type
+Word VBA || Document.ActiveWindow || 文書のアクティブな、ウィンドウを返す。 || Debug.Print ActiveDocument.ActiveWindow.Caption
+Word VBA || Document.Windows || 文書を表示している、ウィンドウの集まり。 || Debug.Print ActiveDocument.Windows.Count
+Word VBA || Document.GrammarChecked || 文書の文法チェックが済んでいるか、調べる。 || Debug.Print ActiveDocument.GrammarChecked
+Word VBA || Document.SpellingChecked || 文書のスペルチェックが済んでいるか、調べる。 || Debug.Print ActiveDocument.SpellingChecked
+Word VBA || Document.AutoSaveOn || 文書の自動保存が有効か、設定する。 || Debug.Print ActiveDocument.AutoSaveOn
+Word VBA || Document.RemoveDocumentInformation || 文書から、個人情報などの情報を削除する。 || ActiveDocument.RemoveDocumentInformation wdRDIAll
+Word VBA || Document.GoTo || 指定した、場所（ページ・行・ブックマークなど）の範囲を返す。 || Set r = ActiveDocument.GoTo(wdGoToPage, wdGoToAbsolute, 3)
+Word VBA || Document.Sync || ローカルの文書とサーバーの文書を同期する。 || ActiveDocument.Sync wdSyncVersionLatest
+Word VBA || Document.ShowRevisions || 変更履歴を表示するか、設定する。 || ActiveDocument.ShowRevisions = True
+Word VBA || Document.ShowGrammaticalErrors || 文法の誤りを波線で表示するか、設定する。 || ActiveDocument.ShowGrammaticalErrors = False
+Word VBA || Document.ShowSpellingErrors || スペルミスを波線で表示するか、設定する。 || ActiveDocument.ShowSpellingErrors = False
+Word VBA || Document.JustificationMode || 日本語の文字の詰め方（均等・詰める）を設定する。 || ActiveDocument.JustificationMode = wdJustificationModeCompressKana
+Word VBA || Document.FarEastLineBreakLevel || 日本語の禁則処理のレベルを設定する。 || ActiveDocument.FarEastLineBreakLevel = wdFarEastLineBreakLevelStrict
+Word VBA || Document.NoLineBreakBefore || 行頭に置けない、文字を設定する。 || ActiveDocument.NoLineBreakBefore = "、。)」"
+Word VBA || Document.NoLineBreakAfter || 行末に置けない、文字を設定する。 || ActiveDocument.NoLineBreakAfter = "(「"
+Word VBA || Document.EmbedTrueTypeFonts || 文書にTrueType フォントを埋め込むか、設定する。 || ActiveDocument.EmbedTrueTypeFonts = True
+Word VBA || Document.SaveFormat || 文書を最後に保存した、ファイル形式を返す。 || Debug.Print ActiveDocument.SaveFormat

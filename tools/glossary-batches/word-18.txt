@@ -1,0 +1,149 @@
+# Word 第18回：VBA（List・Bookmark・Field・Comment・Shape・ContentControl）
+Word VBA || ListFormat.ApplyBulletDefault || 既定の行頭文字（箇条書き）を適用する。 || Selection.Range.ListFormat.ApplyBulletDefault
+Word VBA || ListFormat.ApplyNumberDefault || 既定の番号を適用する。 || Selection.Range.ListFormat.ApplyNumberDefault
+Word VBA || ListFormat.ApplyListTemplate || 指定した、リストのテンプレートを適用する。 || Selection.Range.ListFormat.ApplyListTemplate ListGalleries(wdNumberGallery).ListTemplates(1)
+Word VBA || ListFormat.RemoveNumbers || 箇条書きや段落番号を取り除く。 || Selection.Range.ListFormat.RemoveNumbers
+Word VBA || ListFormat.ListLevelNumber || リストの階層（レベル）を設定する。 || Selection.Range.ListFormat.ListLevelNumber = 2
+Word VBA || ListFormat.ListType || リストの種類（箇条書き・番号付きなど）を返す。 || Debug.Print Selection.Range.ListFormat.ListType
+Word VBA || ListFormat.ListValue || リストの番号の値を返す。 || Debug.Print Selection.Range.ListFormat.ListValue
+Word VBA || ListFormat.CanContinuePreviousList || 前のリストの番号を引き継げるか、調べる。 || Debug.Print Selection.Range.ListFormat.CanContinuePreviousList(ListGalleries(wdNumberGallery).ListTemplates(1))
+Word VBA || ListFormat.ListIndent || リストのレベルを1 つ、下げる（インデントを増やす）。 || Selection.Range.ListFormat.ListIndent
+Word VBA || ListFormat.ListOutdent || リストのレベルを1 つ、上げる（インデントを減らす）。 || Selection.Range.ListFormat.ListOutdent
+Word VBA || ListGalleries || 行頭文字・番号・アウトライン番号のギャラリー（見本）の集まり。 || Debug.Print ListGalleries(wdBulletGallery).ListTemplates.Count
+Word VBA || ListTemplate.ListLevels || リストのテンプレートのレベルの集まり。 || ActiveDocument.ListTemplates(1).ListLevels(1).NumberFormat = "%1."
+Word VBA || ListLevel.NumberFormat || 番号の書式（%1. など）を設定する。 || lt.ListLevels(1).NumberFormat = "%1."
+Word VBA || ListLevel.NumberStyle || 番号の種類（算用数字・ローマ数字など）を設定する。 || lt.ListLevels(1).NumberStyle = wdListNumberStyleArabic
+Word VBA || ListLevel.NumberPosition || 番号の位置を設定する（ポイント）。 || lt.ListLevels(1).NumberPosition = 0
+Word VBA || ListLevel.TextPosition || 番号の後ろの文字の位置を設定する（ポイント）。 || lt.ListLevels(1).TextPosition = 18
+Word VBA || ListLevel.TabPosition || 番号の後ろのタブの位置を設定する。 || lt.ListLevels(1).TabPosition = 18
+Word VBA || ListLevel.TrailingCharacter || 番号の後ろに入れる文字（タブ・スペース・なし）を設定する。 || lt.ListLevels(1).TrailingCharacter = wdTrailingTab
+Word VBA || ListLevel.StartAt || 番号の開始の値を設定する。 || lt.ListLevels(1).StartAt = 1
+Word VBA || ListLevel.Font || 番号や行頭文字のフォントを設定する。 || lt.ListLevels(1).Font.Bold = True
+Word VBA || ListLevel.LinkedStyle || レベルと結びつける、スタイルを設定する。 || lt.ListLevels(1).LinkedStyle = "見出し 1"
+Word VBA || ListLevel.ResetOnHigher || 上位のレベルが進んだとき、番号をリセットするか、設定する。 || lt.ListLevels(2).ResetOnHigher = 1
+Word VBA || ListLevel.Alignment || 番号の配置（左・中央・右）を設定する。 || lt.ListLevels(1).Alignment = wdListLevelAlignLeft
+Word VBA || ListTemplates.Add || 文書に新しい、リストのテンプレートを追加する。 || Set lt = ActiveDocument.ListTemplates.Add(OutlineNumbered:=True)
+Word VBA || Bookmarks.Add || ブックマークを追加する。 || ActiveDocument.Bookmarks.Add Name:="開始", Range:=Selection.Range
+Word VBA || Bookmarks.Exists || 指定した、名前のブックマークがあるか、調べる。 || Debug.Print ActiveDocument.Bookmarks.Exists("開始")
+Word VBA || Bookmarks.ShowHidden || 隠しブックマークを表示するか、設定する。 || ActiveDocument.Bookmarks.ShowHidden = True
+Word VBA || Bookmark.Range || ブックマークの範囲を返す。 || Debug.Print ActiveDocument.Bookmarks("開始").Range.Text
+Word VBA || Bookmark.Delete || ブックマークを削除する。 || ActiveDocument.Bookmarks("開始").Delete
+Word VBA || Bookmark.Select || ブックマークを選択する。 || ActiveDocument.Bookmarks("開始").Select
+Word VBA || Bookmark.Empty || ブックマークが空（範囲なし）か、調べる。 || Debug.Print ActiveDocument.Bookmarks("開始").Empty
+Word VBA || Bookmark.StoryType || ブックマークが含まれる、ストーリーの種類を返す。 || Debug.Print ActiveDocument.Bookmarks("開始").StoryType
+Word VBA || Fields.Add || 文書にフィールドを追加する。 || ActiveDocument.Fields.Add Selection.Range, wdFieldPage
+Word VBA || Fields.Update || フィールドをすべて、更新する。 || ActiveDocument.Fields.Update
+Word VBA || Fields.Unlink || フィールドを結果の文字に変換する。 || ActiveDocument.Fields.Unlink
+Word VBA || Fields.Lock || フィールドをロックする。 || ActiveDocument.Fields.Lock
+Word VBA || Fields.Unlock || フィールドのロックを解除する。 || ActiveDocument.Fields.Unlock
+Word VBA || Field.Code || フィールドのコードを返す。 || Debug.Print ActiveDocument.Fields(1).Code.Text
+Word VBA || Field.Result || フィールドの結果を返す。 || Debug.Print ActiveDocument.Fields(1).Result.Text
+Word VBA || Field.Type || フィールドの種類を返す。 || Debug.Print ActiveDocument.Fields(1).Type
+Word VBA || Field.Locked || フィールドがロックされているか、設定する。 || ActiveDocument.Fields(1).Locked = True
+Word VBA || Field.ShowCodes || フィールドのコードを表示するか、設定する。 || ActiveDocument.Fields(1).ShowCodes = True
+Word VBA || Field.Update || フィールドを更新する。 || ActiveDocument.Fields(1).Update
+Word VBA || Field.Unlink || フィールドを結果の文字に変換する。 || ActiveDocument.Fields(1).Unlink
+Word VBA || Field.Select || フィールドを選択する。 || ActiveDocument.Fields(1).Select
+Word VBA || Field.Delete || フィールドを削除する。 || ActiveDocument.Fields(1).Delete
+Word VBA || Field.Next || 次のフィールドを返す。 || Set f = ActiveDocument.Fields(1).Next
+Word VBA || Field.Previous || 前のフィールドを返す。 || Set f = ActiveDocument.Fields(2).Previous
+Word VBA || Field.Kind || フィールドの更新の方法（自動・手動など）を返す。 || Debug.Print ActiveDocument.Fields(1).Kind
+Word VBA || Comments.Add || 範囲にコメントを追加する。 || ActiveDocument.Comments.Add Selection.Range, "確認してください"
+Word VBA || Comment.Range || コメントの本文の範囲を返す。 || Debug.Print ActiveDocument.Comments(1).Range.Text
+Word VBA || Comment.Scope || コメントが付けられた、対象の範囲を返す。 || Debug.Print ActiveDocument.Comments(1).Scope.Text
+Word VBA || Comment.Author || コメントの作成者を設定・取得する。 || Debug.Print ActiveDocument.Comments(1).Author
+Word VBA || Comment.Date || コメントの作成日時を返す。 || Debug.Print ActiveDocument.Comments(1).Date
+Word VBA || Comment.Initial || コメントの作成者のイニシャルを返す。 || Debug.Print ActiveDocument.Comments(1).Initial
+Word VBA || Comment.Done || コメントを解決済みにしたか、設定する。 || ActiveDocument.Comments(1).Done = True
+Word VBA || Comment.Replies || コメントへの返信の集まり。 || Debug.Print ActiveDocument.Comments(1).Replies.Count
+Word VBA || Comment.Ancestor || 返信コメントの元のコメントを返す。 || Debug.Print ActiveDocument.Comments(1).Ancestor Is Nothing
+Word VBA || Comment.Delete || コメントを削除する。 || ActiveDocument.Comments(1).Delete
+Word VBA || Comment.Edit || コメントを編集モードにする。 || ActiveDocument.Comments(1).Edit
+Word VBA || Revisions.AcceptAll || すべての変更履歴を承諾する。 || ActiveDocument.Revisions.AcceptAll
+Word VBA || Revisions.RejectAll || すべての変更履歴を元に戻す（却下する）。 || ActiveDocument.Revisions.RejectAll
+Word VBA || Revision.Accept || その変更履歴を承諾する。 || ActiveDocument.Revisions(1).Accept
+Word VBA || Revision.Reject || その変更履歴を元に戻す。 || ActiveDocument.Revisions(1).Reject
+Word VBA || Revision.Author || 変更履歴を記録した、ユーザー名を返す。 || Debug.Print ActiveDocument.Revisions(1).Author
+Word VBA || Revision.Date || 変更履歴の日時を返す。 || Debug.Print ActiveDocument.Revisions(1).Date
+Word VBA || Revision.Type || 変更履歴の種類（挿入・削除・書式など）を返す。 || Debug.Print ActiveDocument.Revisions(1).Type
+Word VBA || Revision.Range || 変更履歴の範囲を返す。 || Debug.Print ActiveDocument.Revisions(1).Range.Text
+Word VBA || Revision.FormatDescription || 書式の変更履歴の内容の説明を返す。 || Debug.Print ActiveDocument.Revisions(1).FormatDescription
+Word VBA || Shapes.AddShape || 図形（四角形・矢印など）を追加する。 || ActiveDocument.Shapes.AddShape msoShapeRectangle, 50, 50, 100, 50
+Word VBA || Shapes.AddTextbox || テキストボックスを追加する。 || ActiveDocument.Shapes.AddTextbox msoTextOrientationHorizontal, 50, 50, 100, 30
+Word VBA || Shapes.AddPicture || 画像を図形として、追加する。 || ActiveDocument.Shapes.AddPicture "C:\a.png", False, True
+Word VBA || Shapes.AddLine || 直線を追加する。 || ActiveDocument.Shapes.AddLine 50, 50, 150, 50
+Word VBA || Shapes.AddCanvas || 描画キャンバスを追加する。 || ActiveDocument.Shapes.AddCanvas 50, 50, 200, 150
+Word VBA || Shapes.AddChart2 || グラフを追加する。 || ActiveDocument.Shapes.AddChart2 201, xlColumnClustered
+Word VBA || Shapes.AddSmartArt || SmartArt を追加する。 || ActiveDocument.Shapes.AddSmartArt Application.SmartArtLayouts(1)
+Word VBA || Shapes.AddOLEObject || OLE オブジェクト（別のアプリのデータ）を追加する。 || ActiveDocument.Shapes.AddOLEObject ClassType:="Excel.Sheet.12"
+Word VBA || Shape.Name || 図形の名前を設定する。 || ActiveDocument.Shapes(1).Name = "図1"
+Word VBA || Shape.Left || 図形の左の位置を設定する（ポイント）。 || ActiveDocument.Shapes(1).Left = 100
+Word VBA || Shape.Top || 図形の上の位置を設定する（ポイント）。 || ActiveDocument.Shapes(1).Top = 100
+Word VBA || Shape.Width || 図形の幅を設定する（ポイント）。 || ActiveDocument.Shapes(1).Width = 200
+Word VBA || Shape.Height || 図形の高さを設定する（ポイント）。 || ActiveDocument.Shapes(1).Height = 100
+Word VBA || Shape.RelativeHorizontalPosition || 図形の横の位置の基準（余白・ページ・段落など）を設定する。 || ActiveDocument.Shapes(1).RelativeHorizontalPosition = wdRelativeHorizontalPositionPage
+Word VBA || Shape.RelativeVerticalPosition || 図形の縦の位置の基準を設定する。 || ActiveDocument.Shapes(1).RelativeVerticalPosition = wdRelativeVerticalPositionPage
+Word VBA || Shape.WrapFormat || 図形の文字列の折り返しの設定を扱う。 || ActiveDocument.Shapes(1).WrapFormat.Type = wdWrapSquare
+Word VBA || Shape.ZOrder || 図形の重なりの順序を変える。 || ActiveDocument.Shapes(1).ZOrder msoBringToFront
+Word VBA || Shape.Fill || 図形の塗りつぶしを扱う。 || ActiveDocument.Shapes(1).Fill.ForeColor.RGB = RGB(255, 0, 0)
+Word VBA || Shape.Line || 図形の枠線を扱う。 || ActiveDocument.Shapes(1).Line.Weight = 2
+Word VBA || Shape.TextFrame || 図形の中の文字（TextFrame）を扱う。 || ActiveDocument.Shapes(1).TextFrame.TextRange.Text = "文字"
+Word VBA || Shape.TextFrame.TextRange || 図形の中の文字の範囲を返す。 || Debug.Print ActiveDocument.Shapes(1).TextFrame.TextRange.Text
+Word VBA || Shape.AlternativeText || 図形の代替テキストを設定する。 || ActiveDocument.Shapes(1).AlternativeText = "売上のグラフ"
+Word VBA || Shape.Anchor || 図形のアンカー（固定される段落）の範囲を返す。 || Debug.Print ActiveDocument.Shapes(1).Anchor.Start
+Word VBA || Shape.Rotation || 図形の回転の角度を設定する。 || ActiveDocument.Shapes(1).Rotation = 45
+Word VBA || Shape.LockAspectRatio || 図形の縦横比を固定するか、設定する。 || ActiveDocument.Shapes(1).LockAspectRatio = msoTrue
+Word VBA || Shape.Visible || 図形を表示するか、設定する。 || ActiveDocument.Shapes(1).Visible = msoFalse
+Word VBA || Shape.Delete || 図形を削除する。 || ActiveDocument.Shapes(1).Delete
+Word VBA || Shape.Select || 図形を選択する。 || ActiveDocument.Shapes(1).Select
+Word VBA || Shape.ConvertToInlineShape || 図形を行内図形に変換する。 || ActiveDocument.Shapes(1).ConvertToInlineShape
+Word VBA || Shape.Type || 図形の種類を返す。 || Debug.Print ActiveDocument.Shapes(1).Type
+Word VBA || Shape.AutoShapeType || オートシェイプの種類（四角形・円など）を設定する。 || ActiveDocument.Shapes(1).AutoShapeType = msoShapeOval
+Word VBA || Shape.Shadow || 図形の影を扱う。 || ActiveDocument.Shapes(1).Shadow.Visible = msoTrue
+Word VBA || Shape.Group || 選んだ複数の図形をグループ化する。 || ActiveDocument.Shapes.Range(Array(1, 2)).Group
+Word VBA || ShapeRange.Align || 図形をそろえる。 || ActiveDocument.Shapes.Range(Array(1, 2)).Align msoAlignLefts, msoFalse
+Word VBA || ShapeRange.Distribute || 図形を等間隔に配置する。 || ActiveDocument.Shapes.Range(Array(1, 2, 3)).Distribute msoDistributeHorizontally, msoFalse
+Word VBA || InlineShapes.AddPicture || 行内図形として、画像を追加する。 || ActiveDocument.InlineShapes.AddPicture "C:\a.png", False, True
+Word VBA || InlineShapes.AddChart2 || 行内図形として、グラフを追加する。 || ActiveDocument.InlineShapes.AddChart2 201, xlColumnClustered
+Word VBA || InlineShapes.AddHorizontalLineStandard || 標準の水平線を追加する。 || ActiveDocument.InlineShapes.AddHorizontalLineStandard
+Word VBA || InlineShape.Width || 行内図形の幅を設定する。 || ActiveDocument.InlineShapes(1).Width = 200
+Word VBA || InlineShape.Height || 行内図形の高さを設定する。 || ActiveDocument.InlineShapes(1).Height = 100
+Word VBA || InlineShape.ScaleWidth || 行内図形の幅を元のサイズのパーセントで設定する。 || ActiveDocument.InlineShapes(1).ScaleWidth = 50
+Word VBA || InlineShape.ScaleHeight || 行内図形の高さを元のサイズのパーセントで設定する。 || ActiveDocument.InlineShapes(1).ScaleHeight = 50
+Word VBA || InlineShape.LockAspectRatio || 行内図形の縦横比を固定するか、設定する。 || ActiveDocument.InlineShapes(1).LockAspectRatio = msoTrue
+Word VBA || InlineShape.ConvertToShape || 行内図形を浮動する、図形に変換する。 || ActiveDocument.InlineShapes(1).ConvertToShape
+Word VBA || InlineShape.AlternativeText || 行内図形の代替テキストを設定する。 || ActiveDocument.InlineShapes(1).AlternativeText = "写真"
+Word VBA || InlineShape.Range || 行内図形の範囲を返す。 || Debug.Print ActiveDocument.InlineShapes(1).Range.Start
+Word VBA || InlineShape.PictureFormat || 図の書式（明るさ・トリミングなど）を扱う。 || ActiveDocument.InlineShapes(1).PictureFormat.Brightness = 0.6
+Word VBA || InlineShape.Type || 行内図形の種類（図・グラフ・OLE など）を返す。 || Debug.Print ActiveDocument.InlineShapes(1).Type
+Word VBA || InlineShape.Delete || 行内図形を削除する。 || ActiveDocument.InlineShapes(1).Delete
+Word VBA || ContentControls.Add || コンテンツコントロールを追加する。 || ActiveDocument.ContentControls.Add wdContentControlText, Selection.Range
+Word VBA || ContentControl.Title || コンテンツコントロールのタイトルを設定する。 || ActiveDocument.ContentControls(1).Title = "氏名"
+Word VBA || ContentControl.Tag || コンテンツコントロールのタグ（識別用の名前）を設定する。 || ActiveDocument.ContentControls(1).Tag = "name"
+Word VBA || ContentControl.Range || コンテンツコントロールの中身の範囲を返す。 || Debug.Print ActiveDocument.ContentControls(1).Range.Text
+Word VBA || ContentControl.SetPlaceholderText || コンテンツコントロールのプレースホルダーの文字を設定する。 || ActiveDocument.ContentControls(1).SetPlaceholderText Text:="ここに入力"
+Word VBA || ContentControl.LockContents || コンテンツコントロールの中身を編集できないようにするか、設定する。 || ActiveDocument.ContentControls(1).LockContents = True
+Word VBA || ContentControl.LockContentControl || コンテンツコントロールを削除できないようにするか、設定する。 || ActiveDocument.ContentControls(1).LockContentControl = True
+Word VBA || ContentControl.DropdownListEntries || ドロップダウンリストの項目の集まり。 || ActiveDocument.ContentControls(1).DropdownListEntries.Add "はい"
+Word VBA || ContentControl.Checked || チェックボックスのコンテンツコントロールのオン・オフを設定する。 || ActiveDocument.ContentControls(1).Checked = True
+Word VBA || ContentControl.DateDisplayFormat || 日付ピッカーの表示形式を設定する。 || ActiveDocument.ContentControls(1).DateDisplayFormat = "yyyy/M/d"
+Word VBA || ContentControl.Delete || コンテンツコントロールを削除する。 || ActiveDocument.ContentControls(1).Delete
+Word VBA || ContentControl.Type || コンテンツコントロールの種類を返す。 || Debug.Print ActiveDocument.ContentControls(1).Type
+Word VBA || ContentControl.Copy || コンテンツコントロールをコピーする。 || ActiveDocument.ContentControls(1).Copy
+Word VBA || ContentControl.XMLMapping || コンテンツコントロールとXML データを結びつける。 || ActiveDocument.ContentControls(1).XMLMapping.SetMapping "/ns:root/ns:name"
+Word VBA || Hyperlinks.Add || ハイパーリンクを追加する。 || ActiveDocument.Hyperlinks.Add Selection.Range, "https://example.com", TextToDisplay:="サンプル"
+Word VBA || Hyperlink.Address || ハイパーリンクのリンク先を設定する。 || Debug.Print ActiveDocument.Hyperlinks(1).Address
+Word VBA || Hyperlink.SubAddress || ハイパーリンクの文書内のリンク先（ブックマークなど）を設定する。 || ActiveDocument.Hyperlinks(1).SubAddress = "開始"
+Word VBA || Hyperlink.TextToDisplay || ハイパーリンクの表示する、文字を設定する。 || ActiveDocument.Hyperlinks(1).TextToDisplay = "クリック"
+Word VBA || Hyperlink.ScreenTip || ハイパーリンクにマウスを乗せたときのヒントを設定する。 || ActiveDocument.Hyperlinks(1).ScreenTip = "開く"
+Word VBA || Hyperlink.Follow || ハイパーリンクを開く（たどる）。 || ActiveDocument.Hyperlinks(1).Follow
+Word VBA || Hyperlink.Delete || ハイパーリンクを削除する。 || ActiveDocument.Hyperlinks(1).Delete
+Word VBA || TablesOfContents.Add || 目次を追加する。 || ActiveDocument.TablesOfContents.Add Selection.Range, UseHeadingStyles:=True, UpperHeadingLevel:=1, LowerHeadingLevel:=3
+Word VBA || TableOfContents.Update || 目次を更新する。 || ActiveDocument.TablesOfContents(1).Update
+Word VBA || TableOfContents.UpdatePageNumbers || 目次のページ番号だけを更新する。 || ActiveDocument.TablesOfContents(1).UpdatePageNumbers
+Word VBA || TableOfContents.Delete || 目次を削除する。 || ActiveDocument.TablesOfContents(1).Delete
+Word VBA || Footnotes.Add || 脚注を追加する。 || ActiveDocument.Footnotes.Add Selection.Range, , "注釈の文章"
+Word VBA || Footnote.Range || 脚注の本文の範囲を返す。 || Debug.Print ActiveDocument.Footnotes(1).Range.Text
+Word VBA || Footnote.Reference || 脚注の参照番号の範囲を返す。 || Debug.Print ActiveDocument.Footnotes(1).Reference.Start
+Word VBA || Endnotes.Add || 文末脚注を追加する。 || ActiveDocument.Endnotes.Add Selection.Range, , "注釈の文章"
+Word VBA || Endnote.Range || 文末脚注の本文の範囲を返す。 || Debug.Print ActiveDocument.Endnotes(1).Range.Text

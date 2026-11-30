@@ -1,0 +1,146 @@
+# Word 第19回：定数（単位・書式）
+Word定数（単位・位置） || wdCharacter || 単位「文字」。Move や Expand で使う。 || Selection.MoveRight wdCharacter, 1
+Word定数（単位・位置） || wdWord || 単位「単語」。 || Selection.MoveRight wdWord, 1
+Word定数（単位・位置） || wdSentence || 単位「文」。 || Selection.Expand wdSentence
+Word定数（単位・位置） || wdParagraph || 単位「段落」。 || Selection.Expand wdParagraph
+Word定数（単位・位置） || wdLine || 単位「行」。 || Selection.MoveDown wdLine, 1
+Word定数（単位・位置） || wdStory || 単位「ストーリー（本文全体など）」。 || Selection.HomeKey wdStory
+Word定数（単位・位置） || wdScreen || 単位「画面」。 || Selection.MoveDown wdScreen, 1
+Word定数（単位・位置） || wdSection || 単位「セクション」。 || Selection.Expand wdSection
+Word定数（単位・位置） || wdColumn || 単位「列（表の列）」。 || Selection.MoveRight wdColumn, 1
+Word定数（単位・位置） || wdRow || 単位「行（表の行）」。 || Selection.MoveDown wdRow, 1
+Word定数（単位・位置） || wdCell || 単位「セル」。 || Selection.MoveRight wdCell, 1
+Word定数（単位・位置） || wdWindow || 単位「ウィンドウ」。 || Selection.MoveDown wdWindow, 1
+Word定数（単位・位置） || wdItem || 単位「アイテム」。 || Selection.MoveRight wdItem, 1
+Word定数（単位・位置） || wdCharacterFormatting || 単位「同じ文字書式の範囲」。 || Selection.Expand wdCharacterFormatting
+Word定数（単位・位置） || wdParagraphFormatting || 単位「同じ段落書式の範囲」。 || Selection.Expand wdParagraphFormatting
+Word定数（単位・位置） || wdTable || 単位「表」。 || Selection.Expand wdTable
+Word定数（単位・位置） || wdCollapseStart || Collapse の方向「先頭に折りたたむ」。 || Selection.Collapse wdCollapseStart
+Word定数（単位・位置） || wdCollapseEnd || Collapse の方向「末尾に折りたたむ」。 || Selection.Collapse wdCollapseEnd
+Word定数（単位・位置） || wdExtend || Move の方向「選択範囲を拡張する」。 || Selection.MoveRight wdCharacter, 3, wdExtend
+Word定数（単位・位置） || wdMove || Move の方向「選択範囲を移動する」。 || Selection.MoveRight wdCharacter, 3, wdMove
+Word定数（単位・位置） || wdForward || 検索や移動の方向「前方（文書の後ろの方向）」。 || rng.MoveEndUntil "。", wdForward
+Word定数（単位・位置） || wdBackward || 検索や移動の方向「後方（文書の前の方向）」。 || rng.MoveStartUntil "。", wdBackward
+Word定数（単位・位置） || wdGoToPage || GoTo の対象「ページ」。 || Selection.GoTo wdGoToPage, wdGoToAbsolute, 3
+Word定数（単位・位置） || wdGoToLine || GoTo の対象「行」。 || Selection.GoTo wdGoToLine, wdGoToAbsolute, 10
+Word定数（単位・位置） || wdGoToSection || GoTo の対象「セクション」。 || Selection.GoTo wdGoToSection, wdGoToNext
+Word定数（単位・位置） || wdGoToBookmark || GoTo の対象「ブックマーク」。 || Selection.GoTo wdGoToBookmark, , , "開始"
+Word定数（単位・位置） || wdGoToTable || GoTo の対象「表」。 || Selection.GoTo wdGoToTable, wdGoToNext
+Word定数（単位・位置） || wdGoToField || GoTo の対象「フィールド」。 || Selection.GoTo wdGoToField, wdGoToNext
+Word定数（単位・位置） || wdGoToComment || GoTo の対象「コメント」。 || Selection.GoTo wdGoToComment, wdGoToNext
+Word定数（単位・位置） || wdGoToHeading || GoTo の対象「見出し」。 || Selection.GoTo wdGoToHeading, wdGoToNext
+Word定数（単位・位置） || wdGoToGraphic || GoTo の対象「図」。 || Selection.GoTo wdGoToGraphic, wdGoToNext
+Word定数（単位・位置） || wdGoToFootnote || GoTo の対象「脚注」。 || Selection.GoTo wdGoToFootnote, wdGoToNext
+Word定数（単位・位置） || wdGoToEndnote || GoTo の対象「文末脚注」。 || Selection.GoTo wdGoToEndnote, wdGoToNext
+Word定数（単位・位置） || wdGoToAbsolute || GoTo の方法「先頭からの絶対位置」。 || Selection.GoTo wdGoToPage, wdGoToAbsolute, 3
+Word定数（単位・位置） || wdGoToRelative || GoTo の方法「現在の位置からの相対位置」。 || Selection.GoTo wdGoToPage, wdGoToRelative, 1
+Word定数（単位・位置） || wdGoToNext || GoTo の方法「次の項目」。 || Selection.GoTo wdGoToPage, wdGoToNext
+Word定数（単位・位置） || wdGoToPrevious || GoTo の方法「前の項目」。 || Selection.GoTo wdGoToPage, wdGoToPrevious
+Word定数（単位・位置） || wdGoToFirst || GoTo の方法「最初の項目」。 || Selection.GoTo wdGoToPage, wdGoToFirst
+Word定数（単位・位置） || wdGoToLast || GoTo の方法「最後の項目」。 || Selection.GoTo wdGoToPage, wdGoToLast
+Word定数（単位・位置） || wdFindContinue || Find.Wrap の設定「検索範囲の端に達したら、続けて反対側から検索する」。 || Selection.Find.Wrap = wdFindContinue
+Word定数（単位・位置） || wdFindStop || Find.Wrap の設定「検索範囲の端に達したら、検索を止める」。 || Selection.Find.Wrap = wdFindStop
+Word定数（単位・位置） || wdFindAsk || Find.Wrap の設定「検索範囲の端に達したら、続けるかを聞く」。 || Selection.Find.Wrap = wdFindAsk
+Word定数（単位・位置） || wdReplaceNone || 置換のしかた「置換しない（検索のみ）」。 || Selection.Find.Execute Replace:=wdReplaceNone
+Word定数（単位・位置） || wdReplaceOne || 置換のしかた「最初の 1 つだけを置換する」。 || Selection.Find.Execute Replace:=wdReplaceOne
+Word定数（単位・位置） || wdReplaceAll || 置換のしかた「すべてを置換する」。 || Selection.Find.Execute Replace:=wdReplaceAll
+Word定数（単位・位置） || wdActiveEndPageNumber || Information の種類「選択範囲の終了位置のページ番号」。 || Debug.Print Selection.Information(wdActiveEndPageNumber)
+Word定数（単位・位置） || wdNumberOfPagesInDocument || Information の種類「文書の総ページ数」。 || Debug.Print Selection.Information(wdNumberOfPagesInDocument)
+Word定数（単位・位置） || wdFirstCharacterLineNumber || Information の種類「選択範囲の最初の文字の行番号」。 || Debug.Print Selection.Information(wdFirstCharacterLineNumber)
+Word定数（単位・位置） || wdFirstCharacterColumnNumber || Information の種類「選択範囲の最初の文字の桁（文字数）の位置」。 || Debug.Print Selection.Information(wdFirstCharacterColumnNumber)
+Word定数（単位・位置） || wdWithInTable || Information の種類「選択範囲が表の中にあるか」。 || Debug.Print Selection.Information(wdWithInTable)
+Word定数（単位・位置） || wdEndOfRangeRowNumber || Information の種類「選択範囲の終了位置が属する表の行番号」。 || Debug.Print Selection.Information(wdEndOfRangeRowNumber)
+Word定数（単位・位置） || wdInFootnote || Information の種類「選択範囲が脚注の中にあるか」。 || Debug.Print Selection.Information(wdInFootnote)
+Word定数（単位・位置） || wdInHeaderFooter || Information の種類「選択範囲がヘッダーかフッターの中にあるか」。 || Debug.Print Selection.Information(wdInHeaderFooter)
+Word定数（単位・位置） || wdInCommentPane || Information の種類「選択範囲がコメントウィンドウの中にあるか」。 || Debug.Print Selection.Information(wdInCommentPane)
+Word定数（単位・位置） || wdHorizontalPositionRelativeToPage || Information の種類「ページの左端からの水平位置（ポイント）」。 || Debug.Print Selection.Information(wdHorizontalPositionRelativeToPage)
+Word定数（単位・位置） || wdVerticalPositionRelativeToPage || Information の種類「ページの上端からの垂直位置（ポイント）」。 || Debug.Print Selection.Information(wdVerticalPositionRelativeToPage)
+Word定数（書式） || wdAlignParagraphLeft || 段落の配置「左揃え」。 || Selection.ParagraphFormat.Alignment = wdAlignParagraphLeft
+Word定数（書式） || wdAlignParagraphCenter || 段落の配置「中央揃え」。 || Selection.ParagraphFormat.Alignment = wdAlignParagraphCenter
+Word定数（書式） || wdAlignParagraphRight || 段落の配置「右揃え」。 || Selection.ParagraphFormat.Alignment = wdAlignParagraphRight
+Word定数（書式） || wdAlignParagraphJustify || 段落の配置「両端揃え」。 || Selection.ParagraphFormat.Alignment = wdAlignParagraphJustify
+Word定数（書式） || wdAlignParagraphDistribute || 段落の配置「均等割り付け」。 || Selection.ParagraphFormat.Alignment = wdAlignParagraphDistribute
+Word定数（書式） || wdLineSpaceSingle || 行間「1 行」。 || Selection.ParagraphFormat.LineSpacingRule = wdLineSpaceSingle
+Word定数（書式） || wdLineSpace1pt5 || 行間「1.5 行」。 || Selection.ParagraphFormat.LineSpacingRule = wdLineSpace1pt5
+Word定数（書式） || wdLineSpaceDouble || 行間「2 行」。 || Selection.ParagraphFormat.LineSpacingRule = wdLineSpaceDouble
+Word定数（書式） || wdLineSpaceAtLeast || 行間「最小値」。 || Selection.ParagraphFormat.LineSpacingRule = wdLineSpaceAtLeast
+Word定数（書式） || wdLineSpaceExactly || 行間「固定値」。 || Selection.ParagraphFormat.LineSpacingRule = wdLineSpaceExactly
+Word定数（書式） || wdLineSpaceMultiple || 行間「倍数」。 || Selection.ParagraphFormat.LineSpacingRule = wdLineSpaceMultiple
+Word定数（書式） || wdOutlineLevelBodyText || アウトラインレベル「本文」。 || Selection.ParagraphFormat.OutlineLevel = wdOutlineLevelBodyText
+Word定数（書式） || wdOutlineLevel1 || アウトラインレベル「レベル 1」。 || Selection.ParagraphFormat.OutlineLevel = wdOutlineLevel1
+Word定数（書式） || wdOutlineLevel2 || アウトラインレベル「レベル 2」。 || Selection.ParagraphFormat.OutlineLevel = wdOutlineLevel2
+Word定数（書式） || wdOutlineLevel3 || アウトラインレベル「レベル 3」。 || Selection.ParagraphFormat.OutlineLevel = wdOutlineLevel3
+Word定数（書式） || wdUnderlineNone || 下線「なし」。 || Selection.Font.Underline = wdUnderlineNone
+Word定数（書式） || wdUnderlineSingle || 下線「一重線」。 || Selection.Font.Underline = wdUnderlineSingle
+Word定数（書式） || wdUnderlineWords || 下線「単語だけ（スペースを除く）」。 || Selection.Font.Underline = wdUnderlineWords
+Word定数（書式） || wdUnderlineDouble || 下線「二重線」。 || Selection.Font.Underline = wdUnderlineDouble
+Word定数（書式） || wdUnderlineDotted || 下線「点線」。 || Selection.Font.Underline = wdUnderlineDotted
+Word定数（書式） || wdUnderlineThick || 下線「太線」。 || Selection.Font.Underline = wdUnderlineThick
+Word定数（書式） || wdUnderlineDash || 下線「破線」。 || Selection.Font.Underline = wdUnderlineDash
+Word定数（書式） || wdUnderlineDotDash || 下線「一点鎖線」。 || Selection.Font.Underline = wdUnderlineDotDash
+Word定数（書式） || wdUnderlineDotDotDash || 下線「二点鎖線」。 || Selection.Font.Underline = wdUnderlineDotDotDash
+Word定数（書式） || wdUnderlineWavy || 下線「波線」。 || Selection.Font.Underline = wdUnderlineWavy
+Word定数（書式） || wdColorAutomatic || 色「自動」。文字色なら、背景に合わせた色になる。 || Selection.Font.Color = wdColorAutomatic
+Word定数（書式） || wdColorBlack || 色「黒」。 || Selection.Font.Color = wdColorBlack
+Word定数（書式） || wdColorWhite || 色「白」。 || Selection.Font.Color = wdColorWhite
+Word定数（書式） || wdColorRed || 色「赤」。 || Selection.Font.Color = wdColorRed
+Word定数（書式） || wdColorBlue || 色「青」。 || Selection.Font.Color = wdColorBlue
+Word定数（書式） || wdColorGreen || 色「緑」。 || Selection.Font.Color = wdColorGreen
+Word定数（書式） || wdColorYellow || 色「黄」。 || Selection.Font.Color = wdColorYellow
+Word定数（書式） || wdColorOrange || 色「オレンジ」。 || Selection.Font.Color = wdColorOrange
+Word定数（書式） || wdColorPink || 色「ピンク」。 || Selection.Font.Color = wdColorPink
+Word定数（書式） || wdColorGray25 || 色「25% の灰色」。 || Selection.Font.Color = wdColorGray25
+Word定数（書式） || wdColorGray50 || 色「50% の灰色」。 || Selection.Font.Color = wdColorGray50
+Word定数（書式） || wdColorDarkBlue || 色「濃い青」。 || Selection.Font.Color = wdColorDarkBlue
+Word定数（書式） || wdColorDarkRed || 色「濃い赤」。 || Selection.Font.Color = wdColorDarkRed
+Word定数（書式） || wdColorLightBlue || 色「薄い青」。 || Selection.Font.Color = wdColorLightBlue
+Word定数（書式） || wdColorLightGreen || 色「薄い緑」。 || Selection.Font.Color = wdColorLightGreen
+Word定数（書式） || wdColorLightYellow || 色「薄い黄」。 || Selection.Font.Color = wdColorLightYellow
+Word定数（書式） || wdColorBrown || 色「茶」。 || Selection.Font.Color = wdColorBrown
+Word定数（書式） || wdColorViolet || 色「紫」。 || Selection.Font.Color = wdColorViolet
+Word定数（書式） || wdColorTeal || 色「青緑」。 || Selection.Font.Color = wdColorTeal
+Word定数（書式） || wdColorGold || 色「金」。 || Selection.Font.Color = wdColorGold
+Word定数（書式） || wdBlack || 色番号「黒」。ColorIndex や HighlightColorIndex で使う。 || Selection.Font.ColorIndex = wdBlack
+Word定数（書式） || wdBlue || 色番号「青」。 || Selection.Font.ColorIndex = wdBlue
+Word定数（書式） || wdRed || 色番号「赤」。 || Selection.Font.ColorIndex = wdRed
+Word定数（書式） || wdGreen || 色番号「緑」。 || Selection.Font.ColorIndex = wdGreen
+Word定数（書式） || wdYellow || 色番号「黄」。蛍光ペンの色によく使う。 || Selection.Range.HighlightColorIndex = wdYellow
+Word定数（書式） || wdTurquoise || 色番号「ターコイズ（水色）」。 || Selection.Range.HighlightColorIndex = wdTurquoise
+Word定数（書式） || wdBrightGreen || 色番号「明るい緑」。 || Selection.Range.HighlightColorIndex = wdBrightGreen
+Word定数（書式） || wdPink || 色番号「ピンク」。 || Selection.Range.HighlightColorIndex = wdPink
+Word定数（書式） || wdNoHighlight || 蛍光ペンを「なし」にする。 || Selection.Range.HighlightColorIndex = wdNoHighlight
+Word定数（書式） || wdAuto || 色番号「自動」。 || Selection.Font.ColorIndex = wdAuto
+Word定数（書式） || wdLineStyleNone || 線の種類「なし」。 || Selection.Borders(wdBorderBottom).LineStyle = wdLineStyleNone
+Word定数（書式） || wdLineStyleSingle || 線の種類「一重線」。 || Selection.Borders(wdBorderBottom).LineStyle = wdLineStyleSingle
+Word定数（書式） || wdLineStyleDot || 線の種類「点線」。 || Selection.Borders(wdBorderBottom).LineStyle = wdLineStyleDot
+Word定数（書式） || wdLineStyleDashDot || 線の種類「一点鎖線」。 || Selection.Borders(wdBorderBottom).LineStyle = wdLineStyleDashDot
+Word定数（書式） || wdLineStyleDouble || 線の種類「二重線」。 || Selection.Borders(wdBorderBottom).LineStyle = wdLineStyleDouble
+Word定数（書式） || wdLineStyleTriple || 線の種類「三重線」。 || Selection.Borders(wdBorderBottom).LineStyle = wdLineStyleTriple
+Word定数（書式） || wdLineStyleSingleWavy || 線の種類「波線」。 || Selection.Borders(wdBorderBottom).LineStyle = wdLineStyleSingleWavy
+Word定数（書式） || wdBorderTop || 罫線の位置「上」。 || Selection.Borders(wdBorderTop).LineStyle = wdLineStyleSingle
+Word定数（書式） || wdBorderBottom || 罫線の位置「下」。 || Selection.Borders(wdBorderBottom).LineStyle = wdLineStyleSingle
+Word定数（書式） || wdBorderLeft || 罫線の位置「左」。 || Selection.Borders(wdBorderLeft).LineStyle = wdLineStyleSingle
+Word定数（書式） || wdBorderRight || 罫線の位置「右」。 || Selection.Borders(wdBorderRight).LineStyle = wdLineStyleSingle
+Word定数（書式） || wdBorderHorizontal || 罫線の位置「内側の横線」。 || Selection.Borders(wdBorderHorizontal).LineStyle = wdLineStyleSingle
+Word定数（書式） || wdBorderVertical || 罫線の位置「内側の縦線」。 || Selection.Borders(wdBorderVertical).LineStyle = wdLineStyleSingle
+Word定数（書式） || wdLineWidth050pt || 線の太さ「0.5 ポイント」。 || Selection.Borders(wdBorderBottom).LineWidth = wdLineWidth050pt
+Word定数（書式） || wdLineWidth100pt || 線の太さ「1 ポイント」。 || Selection.Borders(wdBorderBottom).LineWidth = wdLineWidth100pt
+Word定数（書式） || wdLineWidth150pt || 線の太さ「1.5 ポイント」。 || Selection.Borders(wdBorderBottom).LineWidth = wdLineWidth150pt
+Word定数（書式） || wdLineWidth300pt || 線の太さ「3 ポイント」。 || Selection.Borders(wdBorderBottom).LineWidth = wdLineWidth300pt
+Word定数（書式） || wdUpperCase || 大文字・小文字の変換「すべて大文字」。 || Selection.Range.Case = wdUpperCase
+Word定数（書式） || wdLowerCase || 大文字・小文字の変換「すべて小文字」。 || Selection.Range.Case = wdLowerCase
+Word定数（書式） || wdTitleWord || 大文字・小文字の変換「各単語の先頭を大文字」。 || Selection.Range.Case = wdTitleWord
+Word定数（書式） || wdTitleSentence || 大文字・小文字の変換「文の先頭だけ大文字」。 || Selection.Range.Case = wdTitleSentence
+Word定数（書式） || wdToggleCase || 大文字・小文字の変換「大文字と小文字を入れ替える」。 || Selection.Range.Case = wdToggleCase
+Word定数（書式） || wdJapanese || 言語「日本語」。 || Selection.LanguageID = wdJapanese
+Word定数（書式） || wdEnglishUS || 言語「英語（米国）」。 || Selection.LanguageID = wdEnglishUS
+Word定数（書式） || wdNoProofing || 言語「校正しない」。 || Selection.LanguageID = wdNoProofing
+Word定数（書式） || wdListNumberStyleArabic || 番号の種類「算用数字（1, 2, 3）」。 || lt.ListLevels(1).NumberStyle = wdListNumberStyleArabic
+Word定数（書式） || wdListNumberStyleUppercaseRoman || 番号の種類「大文字のローマ数字（I, II, III）」。 || lt.ListLevels(1).NumberStyle = wdListNumberStyleUppercaseRoman
+Word定数（書式） || wdListNumberStyleLowercaseRoman || 番号の種類「小文字のローマ数字（i, ii, iii）」。 || lt.ListLevels(1).NumberStyle = wdListNumberStyleLowercaseRoman
+Word定数（書式） || wdListNumberStyleUppercaseLetter || 番号の種類「大文字のアルファベット（A, B, C）」。 || lt.ListLevels(1).NumberStyle = wdListNumberStyleUppercaseLetter
+Word定数（書式） || wdListNumberStyleLowercaseLetter || 番号の種類「小文字のアルファベット（a, b, c）」。 || lt.ListLevels(1).NumberStyle = wdListNumberStyleLowercaseLetter
+Word定数（書式） || wdListNumberStyleBullet || 番号の種類「行頭文字（箇条書き）」。 || lt.ListLevels(1).NumberStyle = wdListNumberStyleBullet
+Word定数（書式） || wdTrailingTab || 番号の後ろの文字「タブ」。 || lt.ListLevels(1).TrailingCharacter = wdTrailingTab
+Word定数（書式） || wdTrailingSpace || 番号の後ろの文字「スペース」。 || lt.ListLevels(1).TrailingCharacter = wdTrailingSpace
+Word定数（書式） || wdTrailingNone || 番号の後ろの文字「なし」。 || lt.ListLevels(1).TrailingCharacter = wdTrailingNone

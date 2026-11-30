@@ -1,0 +1,221 @@
+# PowerPoint 第16回：VBA（塗り・線・影・3-D・画像）と書式定数
+PowerPoint VBA（書式） || FillFormat.Visible || 塗りつぶしを表示するかどうか。 || shp.Fill.Visible = msoTrue
+PowerPoint VBA（書式） || FillFormat.ForeColor || 塗りつぶしの前景色。単色の塗りでは図形の色になる。 || shp.Fill.ForeColor.RGB = RGB(0, 112, 192)
+PowerPoint VBA（書式） || FillFormat.BackColor || 塗りつぶしの背景色。パターンやグラデーションで使う。 || shp.Fill.BackColor.RGB = RGB(255, 255, 255)
+PowerPoint VBA（書式） || FillFormat.Transparency || 塗りつぶしの透明度（0〜1）。 || shp.Fill.Transparency = 0.5
+PowerPoint VBA（書式） || FillFormat.Solid || 単色の塗りつぶしにする。 || shp.Fill.Solid
+PowerPoint VBA（書式） || FillFormat.Patterned || パターンの塗りつぶしにする。 || shp.Fill.Patterned msoPatternWave
+PowerPoint VBA（書式） || FillFormat.Pattern || 現在のパターンの種類。 || Debug.Print shp.Fill.Pattern
+PowerPoint VBA（書式） || FillFormat.TwoColorGradient || 2 色のグラデーションにする。 || shp.Fill.TwoColorGradient msoGradientHorizontal, 1
+PowerPoint VBA（書式） || FillFormat.OneColorGradient || 1 色のグラデーション（明るさの変化）にする。 || shp.Fill.OneColorGradient msoGradientVertical, 1, 0.5
+PowerPoint VBA（書式） || FillFormat.PresetGradient || プリセットのグラデーションにする。 || shp.Fill.PresetGradient msoGradientHorizontal, 1, msoGradientBrass
+PowerPoint VBA（書式） || FillFormat.GradientStops || グラデーションの色の分岐点の集まり。 || Debug.Print shp.Fill.GradientStops.Count
+PowerPoint VBA（書式） || GradientStops.Insert || グラデーションに色の分岐点を追加する。 || shp.Fill.GradientStops.Insert RGB(255, 0, 0), 0.5
+PowerPoint VBA（書式） || GradientStops.Delete || グラデーションの色の分岐点を削除する。 || shp.Fill.GradientStops.Delete 2
+PowerPoint VBA（書式） || GradientStop.Position || 色の分岐点の位置（0〜1）。 || Debug.Print shp.Fill.GradientStops(1).Position
+PowerPoint VBA（書式） || GradientStop.Color || 色の分岐点の色。 || shp.Fill.GradientStops(1).Color.RGB = RGB(255, 0, 0)
+PowerPoint VBA（書式） || FillFormat.GradientAngle || グラデーションの角度（度）。 || shp.Fill.GradientAngle = 90
+PowerPoint VBA（書式） || FillFormat.GradientStyle || グラデーションの方向の種類。 || Debug.Print shp.Fill.GradientStyle
+PowerPoint VBA（書式） || FillFormat.GradientColorType || グラデーションの色の種類（1 色・2 色・プリセット）。 || Debug.Print shp.Fill.GradientColorType
+PowerPoint VBA（書式） || FillFormat.PresetTexture || プリセットの質感（テクスチャ）。 || Debug.Print shp.Fill.PresetTexture
+PowerPoint VBA（書式） || FillFormat.PresetTextured || プリセットの質感で塗りつぶす。 || shp.Fill.PresetTextured msoTextureCanvas
+PowerPoint VBA（書式） || FillFormat.UserPicture || 画像ファイルで塗りつぶす。 || shp.Fill.UserPicture "C:\a.jpg"
+PowerPoint VBA（書式） || FillFormat.UserTextured || 画像ファイルをタイル状に敷き詰めて塗りつぶす。 || shp.Fill.UserTextured "C:\a.jpg"
+PowerPoint VBA（書式） || FillFormat.TextureTile || 質感を並べて敷き詰めるかどうか。 || shp.Fill.TextureTile = msoTrue
+PowerPoint VBA（書式） || FillFormat.Background || 塗りつぶしを背景と同じにする。 || shp.Fill.Background
+PowerPoint VBA（書式） || FillFormat.RotateWithObject || 図形と一緒に塗りつぶしを回転させるかどうか。 || shp.Fill.RotateWithObject = msoTrue
+PowerPoint VBA（書式） || FillFormat.Type || 塗りつぶしの種類（MsoFillType）。 || Debug.Print shp.Fill.Type
+PowerPoint VBA（書式） || LineFormat.Visible || 線を表示するかどうか。 || shp.Line.Visible = msoTrue
+PowerPoint VBA（書式） || LineFormat.ForeColor || 線の色。 || shp.Line.ForeColor.RGB = RGB(0, 0, 0)
+PowerPoint VBA（書式） || LineFormat.BackColor || 線の背景色。パターン線で使う。 || shp.Line.BackColor.RGB = RGB(255, 255, 255)
+PowerPoint VBA（書式） || LineFormat.Weight || 線の太さ（ポイント）。 || shp.Line.Weight = 2.25
+PowerPoint VBA（書式） || LineFormat.DashStyle || 線の種類（実線・破線・点線など）。 || shp.Line.DashStyle = msoLineDash
+PowerPoint VBA（書式） || LineFormat.Style || 線のスタイル（一重線、二重線など）。 || shp.Line.Style = msoLineSingle
+PowerPoint VBA（書式） || LineFormat.Transparency || 線の透明度（0〜1）。 || shp.Line.Transparency = 0.3
+PowerPoint VBA（書式） || LineFormat.BeginArrowheadStyle || 線の始点の矢印の種類。 || shp.Line.BeginArrowheadStyle = msoArrowheadTriangle
+PowerPoint VBA（書式） || LineFormat.EndArrowheadStyle || 線の終点の矢印の種類。 || shp.Line.EndArrowheadStyle = msoArrowheadTriangle
+PowerPoint VBA（書式） || LineFormat.BeginArrowheadLength || 線の始点の矢印の長さ。 || shp.Line.BeginArrowheadLength = msoArrowheadLong
+PowerPoint VBA（書式） || LineFormat.EndArrowheadLength || 線の終点の矢印の長さ。 || shp.Line.EndArrowheadLength = msoArrowheadLong
+PowerPoint VBA（書式） || LineFormat.BeginArrowheadWidth || 線の始点の矢印の幅。 || shp.Line.BeginArrowheadWidth = msoArrowheadWide
+PowerPoint VBA（書式） || LineFormat.EndArrowheadWidth || 線の終点の矢印の幅。 || shp.Line.EndArrowheadWidth = msoArrowheadWide
+PowerPoint VBA（書式） || LineFormat.InsetPen || 線を図形の内側に引くかどうか。 || shp.Line.InsetPen = msoTrue
+PowerPoint VBA（書式） || ShadowFormat.Visible || 影を表示するかどうか。 || shp.Shadow.Visible = msoTrue
+PowerPoint VBA（書式） || ShadowFormat.Style || 影の種類（外側・内側）。 || shp.Shadow.Style = msoShadowStyleOuterShadow
+PowerPoint VBA（書式） || ShadowFormat.Type || プリセットの影の種類。 || shp.Shadow.Type = msoShadow21
+PowerPoint VBA（書式） || ShadowFormat.ForeColor || 影の色。 || shp.Shadow.ForeColor.RGB = RGB(0, 0, 0)
+PowerPoint VBA（書式） || ShadowFormat.Transparency || 影の透明度（0〜1）。 || shp.Shadow.Transparency = 0.6
+PowerPoint VBA（書式） || ShadowFormat.Blur || 影のぼかし（ポイント）。 || shp.Shadow.Blur = 5
+PowerPoint VBA（書式） || ShadowFormat.OffsetX || 影の左右方向のずれ（ポイント）。 || shp.Shadow.OffsetX = 3
+PowerPoint VBA（書式） || ShadowFormat.OffsetY || 影の上下方向のずれ（ポイント）。 || shp.Shadow.OffsetY = 3
+PowerPoint VBA（書式） || ShadowFormat.Size || 影の大きさ（%）。 || shp.Shadow.Size = 100
+PowerPoint VBA（書式） || ShadowFormat.Obscured || 影の下に隠れた図形を塗りつぶすかどうか。 || shp.Shadow.Obscured = msoFalse
+PowerPoint VBA（書式） || ShadowFormat.RotateWithShape || 図形と一緒に影を回転させるかどうか。 || shp.Shadow.RotateWithShape = msoTrue
+PowerPoint VBA（書式） || msoShadowStyleOuterShadow || 影の種類「外側」。 || shp.Shadow.Style = msoShadowStyleOuterShadow
+PowerPoint VBA（書式） || msoShadowStyleInnerShadow || 影の種類「内側」。 || shp.Shadow.Style = msoShadowStyleInnerShadow
+PowerPoint VBA（書式） || GlowFormat.Radius || 光彩の大きさ（ポイント）。 || shp.Glow.Radius = 8
+PowerPoint VBA（書式） || GlowFormat.Color || 光彩の色。 || shp.Glow.Color.RGB = RGB(255, 192, 0)
+PowerPoint VBA（書式） || GlowFormat.Transparency || 光彩の透明度（0〜1）。 || shp.Glow.Transparency = 0.6
+PowerPoint VBA（書式） || SoftEdgeFormat.Radius || ぼかしの半径（ポイント）。 || shp.SoftEdge.Radius = 5
+PowerPoint VBA（書式） || SoftEdgeFormat.Type || ぼかしのプリセット。 || shp.SoftEdge.Type = msoSoftEdgeType3
+PowerPoint VBA（書式） || ReflectionFormat.Type || 反射のプリセット。 || shp.Reflection.Type = msoReflectionType1
+PowerPoint VBA（書式） || ReflectionFormat.Blur || 反射のぼかし。 || shp.Reflection.Blur = 0.5
+PowerPoint VBA（書式） || ReflectionFormat.Offset || 図形と反射の間隔。 || shp.Reflection.Offset = 4
+PowerPoint VBA（書式） || ReflectionFormat.Size || 反射の大きさ（%）。 || shp.Reflection.Size = 50
+PowerPoint VBA（書式） || ReflectionFormat.Transparency || 反射の透明度（0〜1）。 || shp.Reflection.Transparency = 0.5
+PowerPoint VBA（書式） || ThreeDFormat.Visible || 3-D 書式を表示するかどうか。 || shp.ThreeD.Visible = msoTrue
+PowerPoint VBA（書式） || ThreeDFormat.BevelTopType || 上面の面取りの種類。 || shp.ThreeD.BevelTopType = msoBevelCircle
+PowerPoint VBA（書式） || ThreeDFormat.BevelTopDepth || 上面の面取りの奥行き。 || shp.ThreeD.BevelTopDepth = 6
+PowerPoint VBA（書式） || ThreeDFormat.BevelTopInset || 上面の面取りの幅。 || shp.ThreeD.BevelTopInset = 6
+PowerPoint VBA（書式） || ThreeDFormat.BevelBottomType || 底面の面取りの種類。 || shp.ThreeD.BevelBottomType = msoBevelCircle
+PowerPoint VBA（書式） || ThreeDFormat.Depth || 3-D の奥行き（ポイント）。 || shp.ThreeD.Depth = 20
+PowerPoint VBA（書式） || ThreeDFormat.ExtrusionColor || 3-D の側面の色。 || shp.ThreeD.ExtrusionColor.RGB = RGB(128, 128, 128)
+PowerPoint VBA（書式） || ThreeDFormat.ContourWidth || 輪郭の幅。 || shp.ThreeD.ContourWidth = 2
+PowerPoint VBA（書式） || ThreeDFormat.RotationX || 3-D の X 軸方向の回転角度。 || shp.ThreeD.RotationX = 20
+PowerPoint VBA（書式） || ThreeDFormat.RotationY || 3-D の Y 軸方向の回転角度。 || shp.ThreeD.RotationY = 20
+PowerPoint VBA（書式） || ThreeDFormat.RotationZ || 3-D の Z 軸方向の回転角度。 || shp.ThreeD.RotationZ = 10
+PowerPoint VBA（書式） || ThreeDFormat.Perspective || 透視投影を使うかどうか。 || shp.ThreeD.Perspective = msoTrue
+PowerPoint VBA（書式） || ThreeDFormat.FieldOfView || 透視投影の視野角。 || shp.ThreeD.FieldOfView = 45
+PowerPoint VBA（書式） || ThreeDFormat.PresetCamera || カメラ（回転と視点）のプリセット。 || shp.ThreeD.SetPresetCamera msoCameraIsometricTopUp
+PowerPoint VBA（書式） || ThreeDFormat.PresetLighting || ライティングのプリセット。 || shp.ThreeD.PresetLighting = msoLightRigThreePoint
+PowerPoint VBA（書式） || ThreeDFormat.PresetMaterial || 材質のプリセット。 || shp.ThreeD.PresetMaterial = msoMaterialMatte
+PowerPoint VBA（書式） || PictureFormat.Brightness || 画像の明るさ（0〜1）。 || shp.PictureFormat.Brightness = 0.6
+PowerPoint VBA（書式） || PictureFormat.Contrast || 画像のコントラスト（0〜1）。 || shp.PictureFormat.Contrast = 0.6
+PowerPoint VBA（書式） || PictureFormat.ColorType || 画像の色の種類（カラー・グレースケール・白黒・透かし）。 || shp.PictureFormat.ColorType = msoPictureGrayscale
+PowerPoint VBA（書式） || PictureFormat.CropLeft || 画像の左側のトリミング量。 || shp.PictureFormat.CropLeft = 10
+PowerPoint VBA（書式） || PictureFormat.CropRight || 画像の右側のトリミング量。 || shp.PictureFormat.CropRight = 10
+PowerPoint VBA（書式） || PictureFormat.CropTop || 画像の上側のトリミング量。 || shp.PictureFormat.CropTop = 10
+PowerPoint VBA（書式） || PictureFormat.CropBottom || 画像の下側のトリミング量。 || shp.PictureFormat.CropBottom = 10
+PowerPoint VBA（書式） || PictureFormat.Crop || 画像のトリミング範囲を詳細に指定する。 || shp.PictureFormat.Crop.ShapeWidth = 200
+PowerPoint VBA（書式） || PictureFormat.TransparentBackground || 透明色を使うかどうか。 || shp.PictureFormat.TransparentBackground = msoTrue
+PowerPoint VBA（書式） || PictureFormat.TransparencyColor || 透明にする色。 || shp.PictureFormat.TransparencyColor = RGB(255, 255, 255)
+PowerPoint VBA（書式） || msoPictureAutomatic || 画像の色の種類「自動」。 || shp.PictureFormat.ColorType = msoPictureAutomatic
+PowerPoint VBA（書式） || msoPictureGrayscale || 画像の色の種類「グレースケール」。 || shp.PictureFormat.ColorType = msoPictureGrayscale
+PowerPoint VBA（書式） || msoPictureBlackAndWhite || 画像の色の種類「白黒」。 || shp.PictureFormat.ColorType = msoPictureBlackAndWhite
+PowerPoint VBA（書式） || msoPictureWatermark || 画像の色の種類「透かし」。 || shp.PictureFormat.ColorType = msoPictureWatermark
+図形の書式の定数（mso） || msoFillSolid || MsoFillType の値「単色」。 || If shp.Fill.Type = msoFillSolid Then Debug.Print "該当"
+図形の書式の定数（mso） || msoFillPatterned || MsoFillType の値「パターン」。 || If shp.Fill.Type = msoFillPatterned Then Debug.Print "該当"
+図形の書式の定数（mso） || msoFillGradient || MsoFillType の値「グラデーション」。 || If shp.Fill.Type = msoFillGradient Then Debug.Print "該当"
+図形の書式の定数（mso） || msoFillTextured || MsoFillType の値「テクスチャ」。 || If shp.Fill.Type = msoFillTextured Then Debug.Print "該当"
+図形の書式の定数（mso） || msoFillBackground || MsoFillType の値「背景」。 || If shp.Fill.Type = msoFillBackground Then Debug.Print "該当"
+図形の書式の定数（mso） || msoFillPicture || MsoFillType の値「図」。 || If shp.Fill.Type = msoFillPicture Then Debug.Print "該当"
+図形の書式の定数（mso） || msoFillMixed || MsoFillType の値「混在」。 || If shp.Fill.Type = msoFillMixed Then Debug.Print "該当"
+図形の書式の定数（mso） || msoGradientHorizontal || グラデーションの方向「横方向」。 || shp.Fill.TwoColorGradient msoGradientHorizontal, 1
+図形の書式の定数（mso） || msoGradientVertical || グラデーションの方向「縦方向」。 || shp.Fill.TwoColorGradient msoGradientVertical, 1
+図形の書式の定数（mso） || msoGradientDiagonalUp || グラデーションの方向「斜め（右上がり）」。 || shp.Fill.TwoColorGradient msoGradientDiagonalUp, 1
+図形の書式の定数（mso） || msoGradientDiagonalDown || グラデーションの方向「斜め（右下がり）」。 || shp.Fill.TwoColorGradient msoGradientDiagonalDown, 1
+図形の書式の定数（mso） || msoGradientFromCorner || グラデーションの方向「隅から」。 || shp.Fill.TwoColorGradient msoGradientFromCorner, 1
+図形の書式の定数（mso） || msoGradientFromTitle || グラデーションの方向「タイトルから」。 || shp.Fill.TwoColorGradient msoGradientFromTitle, 1
+図形の書式の定数（mso） || msoGradientFromCenter || グラデーションの方向「中心から」。 || shp.Fill.TwoColorGradient msoGradientFromCenter, 1
+図形の書式の定数（mso） || msoLineSolid || 線の種類「実線」。 || shp.Line.DashStyle = msoLineSolid
+図形の書式の定数（mso） || msoLineSquareDot || 線の種類「点線（角）」。 || shp.Line.DashStyle = msoLineSquareDot
+図形の書式の定数（mso） || msoLineRoundDot || 線の種類「点線（丸）」。 || shp.Line.DashStyle = msoLineRoundDot
+図形の書式の定数（mso） || msoLineDash || 線の種類「破線」。 || shp.Line.DashStyle = msoLineDash
+図形の書式の定数（mso） || msoLineDashDot || 線の種類「一点鎖線」。 || shp.Line.DashStyle = msoLineDashDot
+図形の書式の定数（mso） || msoLineDashDotDot || 線の種類「二点鎖線」。 || shp.Line.DashStyle = msoLineDashDotDot
+図形の書式の定数（mso） || msoLineLongDash || 線の種類「長い破線」。 || shp.Line.DashStyle = msoLineLongDash
+図形の書式の定数（mso） || msoLineLongDashDot || 線の種類「長い一点鎖線」。 || shp.Line.DashStyle = msoLineLongDashDot
+図形の書式の定数（mso） || msoLineSysDash || 線の種類「システム破線」。 || shp.Line.DashStyle = msoLineSysDash
+図形の書式の定数（mso） || msoLineSysDot || 線の種類「システム点線」。 || shp.Line.DashStyle = msoLineSysDot
+図形の書式の定数（mso） || msoLineSysDashDot || 線の種類「システム一点鎖線」。 || shp.Line.DashStyle = msoLineSysDashDot
+図形の書式の定数（mso） || msoLineSingle || 線のスタイル「一重線」。 || shp.Line.Style = msoLineSingle
+図形の書式の定数（mso） || msoLineThinThin || 線のスタイル「細線と細線の二重線」。 || shp.Line.Style = msoLineThinThin
+図形の書式の定数（mso） || msoLineThinThick || 線のスタイル「細線と太線の二重線」。 || shp.Line.Style = msoLineThinThick
+図形の書式の定数（mso） || msoLineThickThin || 線のスタイル「太線と細線の二重線」。 || shp.Line.Style = msoLineThickThin
+図形の書式の定数（mso） || msoLineThickBetweenThin || 線のスタイル「細線に挟まれた太線の三重線」。 || shp.Line.Style = msoLineThickBetweenThin
+図形の書式の定数（mso） || msoArrowheadNone || 矢印の種類「なし」。 || shp.Line.EndArrowheadStyle = msoArrowheadNone
+図形の書式の定数（mso） || msoArrowheadTriangle || 矢印の種類「三角形」。 || shp.Line.EndArrowheadStyle = msoArrowheadTriangle
+図形の書式の定数（mso） || msoArrowheadOpen || 矢印の種類「開いた矢印」。 || shp.Line.EndArrowheadStyle = msoArrowheadOpen
+図形の書式の定数（mso） || msoArrowheadStealth || 矢印の種類「ステルス矢印」。 || shp.Line.EndArrowheadStyle = msoArrowheadStealth
+図形の書式の定数（mso） || msoArrowheadDiamond || 矢印の種類「ひし形」。 || shp.Line.EndArrowheadStyle = msoArrowheadDiamond
+図形の書式の定数（mso） || msoArrowheadOval || 矢印の種類「円形」。 || shp.Line.EndArrowheadStyle = msoArrowheadOval
+図形の書式の定数（mso） || msoArrowheadShort || 矢印の大きさ「短い」。 || shp.Line.EndArrowheadLength = msoArrowheadShort
+図形の書式の定数（mso） || msoArrowheadLengthMedium || 矢印の大きさ「長さ：標準」。 || shp.Line.EndArrowheadLength = msoArrowheadLengthMedium
+図形の書式の定数（mso） || msoArrowheadLong || 矢印の大きさ「長い」。 || shp.Line.EndArrowheadLength = msoArrowheadLong
+図形の書式の定数（mso） || msoArrowheadNarrow || 矢印の幅「狭い」。 || shp.Line.EndArrowheadWidth = msoArrowheadNarrow
+図形の書式の定数（mso） || msoArrowheadWidthMedium || 矢印の幅「幅：標準」。 || shp.Line.EndArrowheadWidth = msoArrowheadWidthMedium
+図形の書式の定数（mso） || msoArrowheadWide || 矢印の幅「広い」。 || shp.Line.EndArrowheadWidth = msoArrowheadWide
+図形の書式の定数（mso） || msoPattern5Percent || パターンの塗りつぶし「5%」。 || shp.Fill.Patterned msoPattern5Percent
+図形の書式の定数（mso） || msoPattern10Percent || パターンの塗りつぶし「10%」。 || shp.Fill.Patterned msoPattern10Percent
+図形の書式の定数（mso） || msoPattern20Percent || パターンの塗りつぶし「20%」。 || shp.Fill.Patterned msoPattern20Percent
+図形の書式の定数（mso） || msoPattern25Percent || パターンの塗りつぶし「25%」。 || shp.Fill.Patterned msoPattern25Percent
+図形の書式の定数（mso） || msoPattern30Percent || パターンの塗りつぶし「30%」。 || shp.Fill.Patterned msoPattern30Percent
+図形の書式の定数（mso） || msoPattern40Percent || パターンの塗りつぶし「40%」。 || shp.Fill.Patterned msoPattern40Percent
+図形の書式の定数（mso） || msoPattern50Percent || パターンの塗りつぶし「50%」。 || shp.Fill.Patterned msoPattern50Percent
+図形の書式の定数（mso） || msoPattern60Percent || パターンの塗りつぶし「60%」。 || shp.Fill.Patterned msoPattern60Percent
+図形の書式の定数（mso） || msoPattern70Percent || パターンの塗りつぶし「70%」。 || shp.Fill.Patterned msoPattern70Percent
+図形の書式の定数（mso） || msoPattern75Percent || パターンの塗りつぶし「75%」。 || shp.Fill.Patterned msoPattern75Percent
+図形の書式の定数（mso） || msoPattern80Percent || パターンの塗りつぶし「80%」。 || shp.Fill.Patterned msoPattern80Percent
+図形の書式の定数（mso） || msoPattern90Percent || パターンの塗りつぶし「90%」。 || shp.Fill.Patterned msoPattern90Percent
+図形の書式の定数（mso） || msoPatternDarkHorizontal || パターンの塗りつぶし「濃い横線」。 || shp.Fill.Patterned msoPatternDarkHorizontal
+図形の書式の定数（mso） || msoPatternDarkVertical || パターンの塗りつぶし「濃い縦線」。 || shp.Fill.Patterned msoPatternDarkVertical
+図形の書式の定数（mso） || msoPatternDarkDownwardDiagonal || パターンの塗りつぶし「濃い右下がりの斜線」。 || shp.Fill.Patterned msoPatternDarkDownwardDiagonal
+図形の書式の定数（mso） || msoPatternDarkUpwardDiagonal || パターンの塗りつぶし「濃い右上がりの斜線」。 || shp.Fill.Patterned msoPatternDarkUpwardDiagonal
+図形の書式の定数（mso） || msoPatternSmallCheckerBoard || パターンの塗りつぶし「小さい市松模様」。 || shp.Fill.Patterned msoPatternSmallCheckerBoard
+図形の書式の定数（mso） || msoPatternTrellis || パターンの塗りつぶし「格子（トレリス）」。 || shp.Fill.Patterned msoPatternTrellis
+図形の書式の定数（mso） || msoPatternLightHorizontal || パターンの塗りつぶし「薄い横線」。 || shp.Fill.Patterned msoPatternLightHorizontal
+図形の書式の定数（mso） || msoPatternLightVertical || パターンの塗りつぶし「薄い縦線」。 || shp.Fill.Patterned msoPatternLightVertical
+図形の書式の定数（mso） || msoPatternLightDownwardDiagonal || パターンの塗りつぶし「薄い右下がりの斜線」。 || shp.Fill.Patterned msoPatternLightDownwardDiagonal
+図形の書式の定数（mso） || msoPatternLightUpwardDiagonal || パターンの塗りつぶし「薄い右上がりの斜線」。 || shp.Fill.Patterned msoPatternLightUpwardDiagonal
+図形の書式の定数（mso） || msoPatternSmallGrid || パターンの塗りつぶし「小さい格子」。 || shp.Fill.Patterned msoPatternSmallGrid
+図形の書式の定数（mso） || msoPatternDottedDiamond || パターンの塗りつぶし「点線のひし形」。 || shp.Fill.Patterned msoPatternDottedDiamond
+図形の書式の定数（mso） || msoPatternWideDownwardDiagonal || パターンの塗りつぶし「太い右下がりの斜線」。 || shp.Fill.Patterned msoPatternWideDownwardDiagonal
+図形の書式の定数（mso） || msoPatternWideUpwardDiagonal || パターンの塗りつぶし「太い右上がりの斜線」。 || shp.Fill.Patterned msoPatternWideUpwardDiagonal
+図形の書式の定数（mso） || msoPatternLargeConfetti || パターンの塗りつぶし「大きな紙吹雪」。 || shp.Fill.Patterned msoPatternLargeConfetti
+図形の書式の定数（mso） || msoPatternLargeGrid || パターンの塗りつぶし「大きい格子」。 || shp.Fill.Patterned msoPatternLargeGrid
+図形の書式の定数（mso） || msoPatternHorizontalBrick || パターンの塗りつぶし「横れんが」。 || shp.Fill.Patterned msoPatternHorizontalBrick
+図形の書式の定数（mso） || msoPatternLargeCheckerBoard || パターンの塗りつぶし「大きい市松模様」。 || shp.Fill.Patterned msoPatternLargeCheckerBoard
+図形の書式の定数（mso） || msoPatternSmallConfetti || パターンの塗りつぶし「小さな紙吹雪」。 || shp.Fill.Patterned msoPatternSmallConfetti
+図形の書式の定数（mso） || msoPatternZigZag || パターンの塗りつぶし「ジグザグ」。 || shp.Fill.Patterned msoPatternZigZag
+図形の書式の定数（mso） || msoPatternSolidDiamond || パターンの塗りつぶし「塗りつぶしひし形」。 || shp.Fill.Patterned msoPatternSolidDiamond
+図形の書式の定数（mso） || msoPatternDiagonalBrick || パターンの塗りつぶし「斜めれんが」。 || shp.Fill.Patterned msoPatternDiagonalBrick
+図形の書式の定数（mso） || msoPatternOutlinedDiamond || パターンの塗りつぶし「輪郭のひし形」。 || shp.Fill.Patterned msoPatternOutlinedDiamond
+図形の書式の定数（mso） || msoPatternPlaid || パターンの塗りつぶし「格子縞」。 || shp.Fill.Patterned msoPatternPlaid
+図形の書式の定数（mso） || msoPatternSphere || パターンの塗りつぶし「球」。 || shp.Fill.Patterned msoPatternSphere
+図形の書式の定数（mso） || msoPatternWeave || パターンの塗りつぶし「織り目」。 || shp.Fill.Patterned msoPatternWeave
+図形の書式の定数（mso） || msoPatternDottedGrid || パターンの塗りつぶし「点線の格子」。 || shp.Fill.Patterned msoPatternDottedGrid
+図形の書式の定数（mso） || msoPatternDivot || パターンの塗りつぶし「くぼみ」。 || shp.Fill.Patterned msoPatternDivot
+図形の書式の定数（mso） || msoPatternShingle || パターンの塗りつぶし「こけら板」。 || shp.Fill.Patterned msoPatternShingle
+図形の書式の定数（mso） || msoPatternWave || パターンの塗りつぶし「波」。 || shp.Fill.Patterned msoPatternWave
+図形の書式の定数（mso） || msoPatternHorizontal || パターンの塗りつぶし「横線」。 || shp.Fill.Patterned msoPatternHorizontal
+図形の書式の定数（mso） || msoPatternVertical || パターンの塗りつぶし「縦線」。 || shp.Fill.Patterned msoPatternVertical
+図形の書式の定数（mso） || msoPatternCross || パターンの塗りつぶし「十字」。 || shp.Fill.Patterned msoPatternCross
+図形の書式の定数（mso） || msoPatternDownwardDiagonal || パターンの塗りつぶし「右下がりの斜線」。 || shp.Fill.Patterned msoPatternDownwardDiagonal
+図形の書式の定数（mso） || msoPatternUpwardDiagonal || パターンの塗りつぶし「右上がりの斜線」。 || shp.Fill.Patterned msoPatternUpwardDiagonal
+図形の書式の定数（mso） || msoPatternDiagonalCross || パターンの塗りつぶし「斜め十字」。 || shp.Fill.Patterned msoPatternDiagonalCross
+図形の書式の定数（mso） || msoTexturePapyrus || プリセットの質感「パピルス」。 || shp.Fill.PresetTextured msoTexturePapyrus
+図形の書式の定数（mso） || msoTextureCanvas || プリセットの質感「キャンバス」。 || shp.Fill.PresetTextured msoTextureCanvas
+図形の書式の定数（mso） || msoTextureDenim || プリセットの質感「デニム」。 || shp.Fill.PresetTextured msoTextureDenim
+図形の書式の定数（mso） || msoTextureWovenMat || プリセットの質感「織りマット」。 || shp.Fill.PresetTextured msoTextureWovenMat
+図形の書式の定数（mso） || msoTextureWaterDroplets || プリセットの質感「水滴」。 || shp.Fill.PresetTextured msoTextureWaterDroplets
+図形の書式の定数（mso） || msoTexturePaperBag || プリセットの質感「紙袋」。 || shp.Fill.PresetTextured msoTexturePaperBag
+図形の書式の定数（mso） || msoTextureFishFossil || プリセットの質感「魚の化石」。 || shp.Fill.PresetTextured msoTextureFishFossil
+図形の書式の定数（mso） || msoTextureSand || プリセットの質感「砂」。 || shp.Fill.PresetTextured msoTextureSand
+図形の書式の定数（mso） || msoTextureGreenMarble || プリセットの質感「緑の大理石」。 || shp.Fill.PresetTextured msoTextureGreenMarble
+図形の書式の定数（mso） || msoTextureWhiteMarble || プリセットの質感「白い大理石」。 || shp.Fill.PresetTextured msoTextureWhiteMarble
+図形の書式の定数（mso） || msoTextureBrownMarble || プリセットの質感「茶色の大理石」。 || shp.Fill.PresetTextured msoTextureBrownMarble
+図形の書式の定数（mso） || msoTextureGranite || プリセットの質感「花こう岩」。 || shp.Fill.PresetTextured msoTextureGranite
+図形の書式の定数（mso） || msoTextureNewsprint || プリセットの質感「新聞紙」。 || shp.Fill.PresetTextured msoTextureNewsprint
+図形の書式の定数（mso） || msoTextureRecycledPaper || プリセットの質感「再生紙」。 || shp.Fill.PresetTextured msoTextureRecycledPaper
+図形の書式の定数（mso） || msoTextureParchment || プリセットの質感「羊皮紙」。 || shp.Fill.PresetTextured msoTextureParchment
+図形の書式の定数（mso） || msoTextureStationery || プリセットの質感「便箋」。 || shp.Fill.PresetTextured msoTextureStationery
+図形の書式の定数（mso） || msoTextureBlueTissuePaper || プリセットの質感「青い薄紙」。 || shp.Fill.PresetTextured msoTextureBlueTissuePaper
+図形の書式の定数（mso） || msoTexturePinkTissuePaper || プリセットの質感「ピンクの薄紙」。 || shp.Fill.PresetTextured msoTexturePinkTissuePaper
+図形の書式の定数（mso） || msoTexturePurpleMesh || プリセットの質感「紫のメッシュ」。 || shp.Fill.PresetTextured msoTexturePurpleMesh
+図形の書式の定数（mso） || msoTextureBouquet || プリセットの質感「花束」。 || shp.Fill.PresetTextured msoTextureBouquet
+図形の書式の定数（mso） || msoTextureCork || プリセットの質感「コルク」。 || shp.Fill.PresetTextured msoTextureCork
+図形の書式の定数（mso） || msoTextureWalnut || プリセットの質感「くるみ材」。 || shp.Fill.PresetTextured msoTextureWalnut
+図形の書式の定数（mso） || msoTextureOak || プリセットの質感「オーク材」。 || shp.Fill.PresetTextured msoTextureOak
+図形の書式の定数（mso） || msoTextureMediumWood || プリセットの質感「中間色の木材」。 || shp.Fill.PresetTextured msoTextureMediumWood
+図形の書式の定数（mso） || msoBevelNone || 面取りの種類「なし」。 || shp.ThreeD.BevelTopType = msoBevelNone
+図形の書式の定数（mso） || msoBevelRelaxedInset || 面取りの種類「ゆるやかな縁取り」。 || shp.ThreeD.BevelTopType = msoBevelRelaxedInset
+図形の書式の定数（mso） || msoBevelCircle || 面取りの種類「丸」。 || shp.ThreeD.BevelTopType = msoBevelCircle
+図形の書式の定数（mso） || msoBevelSlope || 面取りの種類「傾斜」。 || shp.ThreeD.BevelTopType = msoBevelSlope
+図形の書式の定数（mso） || msoBevelCross || 面取りの種類「十字」。 || shp.ThreeD.BevelTopType = msoBevelCross
+図形の書式の定数（mso） || msoBevelAngle || 面取りの種類「角度」。 || shp.ThreeD.BevelTopType = msoBevelAngle
+図形の書式の定数（mso） || msoBevelSoftRound || 面取りの種類「ソフトラウンド」。 || shp.ThreeD.BevelTopType = msoBevelSoftRound
+図形の書式の定数（mso） || msoBevelConvex || 面取りの種類「凸型」。 || shp.ThreeD.BevelTopType = msoBevelConvex
+図形の書式の定数（mso） || msoBevelCoolSlant || 面取りの種類「クールスラント」。 || shp.ThreeD.BevelTopType = msoBevelCoolSlant
+図形の書式の定数（mso） || msoBevelDivot || 面取りの種類「くぼみ」。 || shp.ThreeD.BevelTopType = msoBevelDivot
+図形の書式の定数（mso） || msoBevelRiblet || 面取りの種類「リブレット」。 || shp.ThreeD.BevelTopType = msoBevelRiblet
+図形の書式の定数（mso） || msoBevelHardEdge || 面取りの種類「ハードエッジ」。 || shp.ThreeD.BevelTopType = msoBevelHardEdge
+図形の書式の定数（mso） || msoBevelArtDeco || 面取りの種類「アールデコ」。 || shp.ThreeD.BevelTopType = msoBevelArtDeco

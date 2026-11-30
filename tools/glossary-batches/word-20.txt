@@ -1,0 +1,141 @@
+# Word 第20回：定数（文書・ページ・フィールド）
+Word定数（文書・ページ） || wdPageBreak || 区切りの種類「ページ区切り」。 || Selection.InsertBreak wdPageBreak
+Word定数（文書・ページ） || wdColumnBreak || 区切りの種類「段区切り」。 || Selection.InsertBreak wdColumnBreak
+Word定数（文書・ページ） || wdLineBreak || 区切りの種類「行区切り（段落内の改行）」。 || Selection.InsertBreak wdLineBreak
+Word定数（文書・ページ） || wdSectionBreakNextPage || 区切りの種類「セクション区切り（次のページから開始）」。 || Selection.InsertBreak wdSectionBreakNextPage
+Word定数（文書・ページ） || wdSectionBreakContinuous || 区切りの種類「セクション区切り（現在の位置から開始）」。 || Selection.InsertBreak wdSectionBreakContinuous
+Word定数（文書・ページ） || wdSectionBreakEvenPage || 区切りの種類「セクション区切り（偶数ページから開始）」。 || Selection.InsertBreak wdSectionBreakEvenPage
+Word定数（文書・ページ） || wdSectionBreakOddPage || 区切りの種類「セクション区切り（奇数ページから開始）」。 || Selection.InsertBreak wdSectionBreakOddPage
+Word定数（文書・ページ） || wdTextWrappingBreak || 区切りの種類「文字列の折り返しを解除する区切り」。 || Selection.InsertBreak wdTextWrappingBreak
+Word定数（文書・ページ） || wdSectionNewPage || セクションの開始「次のページ」。 || ActiveDocument.Sections(2).PageSetup.SectionStart = wdSectionNewPage
+Word定数（文書・ページ） || wdSectionContinuous || セクションの開始「連続」。 || ActiveDocument.Sections(2).PageSetup.SectionStart = wdSectionContinuous
+Word定数（文書・ページ） || wdSectionNewColumn || セクションの開始「次の段」。 || ActiveDocument.Sections(2).PageSetup.SectionStart = wdSectionNewColumn
+Word定数（文書・ページ） || wdSectionEvenPage || セクションの開始「偶数ページ」。 || ActiveDocument.Sections(2).PageSetup.SectionStart = wdSectionEvenPage
+Word定数（文書・ページ） || wdSectionOddPage || セクションの開始「奇数ページ」。 || ActiveDocument.Sections(2).PageSetup.SectionStart = wdSectionOddPage
+Word定数（文書・ページ） || wdOrientPortrait || 用紙の向き「縦」。 || ActiveDocument.PageSetup.Orientation = wdOrientPortrait
+Word定数（文書・ページ） || wdOrientLandscape || 用紙の向き「横」。 || ActiveDocument.PageSetup.Orientation = wdOrientLandscape
+Word定数（文書・ページ） || wdPaperA3 || 用紙サイズ「A3」。 || ActiveDocument.PageSetup.PaperSize = wdPaperA3
+Word定数（文書・ページ） || wdPaperA4 || 用紙サイズ「A4」。 || ActiveDocument.PageSetup.PaperSize = wdPaperA4
+Word定数（文書・ページ） || wdPaperA5 || 用紙サイズ「A5」。 || ActiveDocument.PageSetup.PaperSize = wdPaperA5
+Word定数（文書・ページ） || wdPaperB4 || 用紙サイズ「B4」。 || ActiveDocument.PageSetup.PaperSize = wdPaperB4
+Word定数（文書・ページ） || wdPaperB5 || 用紙サイズ「B5」。 || ActiveDocument.PageSetup.PaperSize = wdPaperB5
+Word定数（文書・ページ） || wdPaperLetter || 用紙サイズ「レター」。 || ActiveDocument.PageSetup.PaperSize = wdPaperLetter
+Word定数（文書・ページ） || wdPaperLegal || 用紙サイズ「リーガル」。 || ActiveDocument.PageSetup.PaperSize = wdPaperLegal
+Word定数（文書・ページ） || wdPaperCustom || 用紙サイズ「ユーザー設定」。 || ActiveDocument.PageSetup.PaperSize = wdPaperCustom
+Word定数（文書・ページ） || wdHeaderFooterPrimary || ヘッダー・フッターの種類「標準（奇数ページ、または全ページ）」。 || ActiveDocument.Sections(1).Headers(wdHeaderFooterPrimary).Range.Text = "見出し"
+Word定数（文書・ページ） || wdHeaderFooterFirstPage || ヘッダー・フッターの種類「先頭ページ」。 || ActiveDocument.Sections(1).Headers(wdHeaderFooterFirstPage).Range.Text = "表紙"
+Word定数（文書・ページ） || wdHeaderFooterEvenPages || ヘッダー・フッターの種類「偶数ページ」。 || ActiveDocument.Sections(1).Headers(wdHeaderFooterEvenPages).Range.Text = "偶数"
+Word定数（文書・ページ） || wdGutterPosLeft || とじしろの位置「左」。 || ActiveDocument.PageSetup.GutterPos = wdGutterPosLeft
+Word定数（文書・ページ） || wdGutterPosTop || とじしろの位置「上」。 || ActiveDocument.PageSetup.GutterPos = wdGutterPosTop
+Word定数（文書・ページ） || wdGutterPosRight || とじしろの位置「右」。 || ActiveDocument.PageSetup.GutterPos = wdGutterPosRight
+Word定数（文書・ページ） || wdAlignVerticalTop || ページの縦位置「上揃え」。 || ActiveDocument.PageSetup.VerticalAlignment = wdAlignVerticalTop
+Word定数（文書・ページ） || wdAlignVerticalCenter || ページの縦位置「中央揃え」。 || ActiveDocument.PageSetup.VerticalAlignment = wdAlignVerticalCenter
+Word定数（文書・ページ） || wdAlignVerticalJustify || ページの縦位置「両端揃え」。 || ActiveDocument.PageSetup.VerticalAlignment = wdAlignVerticalJustify
+Word定数（文書・ページ） || wdAlignVerticalBottom || ページの縦位置「下揃え」。 || ActiveDocument.PageSetup.VerticalAlignment = wdAlignVerticalBottom
+Word定数（文書・ページ） || wdLayoutModeDefault || 文字数と行数の設定「標準の文字送り」。 || ActiveDocument.PageSetup.LayoutMode = wdLayoutModeDefault
+Word定数（文書・ページ） || wdLayoutModeGrid || 文字数と行数の設定「文字数と行数を指定する」。 || ActiveDocument.PageSetup.LayoutMode = wdLayoutModeGrid
+Word定数（文書・ページ） || wdLayoutModeLineGrid || 文字数と行数の設定「行数だけを指定する」。 || ActiveDocument.PageSetup.LayoutMode = wdLayoutModeLineGrid
+Word定数（文書・ページ） || wdLayoutModeGenko || 文字数と行数の設定「原稿用紙の設定にする」。 || ActiveDocument.PageSetup.LayoutMode = wdLayoutModeGenko
+Word定数（文書・ページ） || wdFormatDocument || 保存形式「Word 97-2003 文書（.doc）」。 || ActiveDocument.SaveAs2 "C:\a.doc", wdFormatDocument
+Word定数（文書・ページ） || wdFormatDocumentDefault || 保存形式「Word 文書（.docx）」。既定の形式。 || ActiveDocument.SaveAs2 "C:\a.docx", wdFormatDocumentDefault
+Word定数（文書・ページ） || wdFormatXMLDocument || 保存形式「Word 文書（.docx）」。 || ActiveDocument.SaveAs2 "C:\a.docx", wdFormatXMLDocument
+Word定数（文書・ページ） || wdFormatXMLDocumentMacroEnabled || 保存形式「マクロ有効 Word 文書（.docm）」。 || ActiveDocument.SaveAs2 "C:\a.docm", wdFormatXMLDocumentMacroEnabled
+Word定数（文書・ページ） || wdFormatXMLTemplate || 保存形式「Word テンプレート（.dotx）」。 || ActiveDocument.SaveAs2 "C:\a.dotx", wdFormatXMLTemplate
+Word定数（文書・ページ） || wdFormatXMLTemplateMacroEnabled || 保存形式「マクロ有効 Word テンプレート（.dotm）」。 || ActiveDocument.SaveAs2 "C:\a.dotm", wdFormatXMLTemplateMacroEnabled
+Word定数（文書・ページ） || wdFormatTemplate || 保存形式「Word 97-2003 テンプレート（.dot）」。 || ActiveDocument.SaveAs2 "C:\a.dot", wdFormatTemplate
+Word定数（文書・ページ） || wdFormatText || 保存形式「テキスト（.txt）」。 || ActiveDocument.SaveAs2 "C:\a.txt", wdFormatText
+Word定数（文書・ページ） || wdFormatEncodedText || 保存形式「文字コードを指定したテキスト」。 || ActiveDocument.SaveAs2 "C:\a.txt", wdFormatEncodedText, Encoding:=msoEncodingUTF8
+Word定数（文書・ページ） || wdFormatUnicodeText || 保存形式「Unicode テキスト」。 || ActiveDocument.SaveAs2 "C:\a.txt", wdFormatUnicodeText
+Word定数（文書・ページ） || wdFormatRTF || 保存形式「リッチテキスト形式（.rtf）」。 || ActiveDocument.SaveAs2 "C:\a.rtf", wdFormatRTF
+Word定数（文書・ページ） || wdFormatHTML || 保存形式「HTML（.htm）」。 || ActiveDocument.SaveAs2 "C:\a.htm", wdFormatHTML
+Word定数（文書・ページ） || wdFormatFilteredHTML || 保存形式「フィルター後の HTML」。 || ActiveDocument.SaveAs2 "C:\a.htm", wdFormatFilteredHTML
+Word定数（文書・ページ） || wdFormatPDF || 保存形式「PDF（.pdf）」。 || ActiveDocument.SaveAs2 "C:\a.pdf", wdFormatPDF
+Word定数（文書・ページ） || wdFormatXPS || 保存形式「XPS（.xps）」。 || ActiveDocument.SaveAs2 "C:\a.xps", wdFormatXPS
+Word定数（文書・ページ） || wdFormatOpenDocumentText || 保存形式「OpenDocument テキスト（.odt）」。 || ActiveDocument.SaveAs2 "C:\a.odt", wdFormatOpenDocumentText
+Word定数（文書・ページ） || wdFormatFlatXML || 保存形式「フラット OPC の XML（.xml）」。 || ActiveDocument.SaveAs2 "C:\a.xml", wdFormatFlatXML
+Word定数（文書・ページ） || wdExportFormatPDF || ExportAsFixedFormat の形式「PDF」。 || ActiveDocument.ExportAsFixedFormat "C:\a.pdf", wdExportFormatPDF
+Word定数（文書・ページ） || wdExportFormatXPS || ExportAsFixedFormat の形式「XPS」。 || ActiveDocument.ExportAsFixedFormat "C:\a.xps", wdExportFormatXPS
+Word定数（文書・ページ） || wdSaveChanges || 閉じるときの保存「変更を保存する」。 || ActiveDocument.Close wdSaveChanges
+Word定数（文書・ページ） || wdDoNotSaveChanges || 閉じるときの保存「変更を保存しない」。 || ActiveDocument.Close wdDoNotSaveChanges
+Word定数（文書・ページ） || wdPromptToSaveChanges || 閉じるときの保存「保存するかを確認する」。 || ActiveDocument.Close wdPromptToSaveChanges
+Word定数（文書・ページ） || wdAlertsNone || DisplayAlerts の設定「警告を表示しない」。 || Application.DisplayAlerts = wdAlertsNone
+Word定数（文書・ページ） || wdAlertsAll || DisplayAlerts の設定「すべての警告を表示する」。 || Application.DisplayAlerts = wdAlertsAll
+Word定数（文書・ページ） || wdAlertsMessageBox || DisplayAlerts の設定「メッセージボックスだけ表示する」。 || Application.DisplayAlerts = wdAlertsMessageBox
+Word定数（文書・ページ） || wdPrintView || 表示の種類「印刷レイアウト」。 || ActiveWindow.View.Type = wdPrintView
+Word定数（文書・ページ） || wdNormalView || 表示の種類「下書き」。 || ActiveWindow.View.Type = wdNormalView
+Word定数（文書・ページ） || wdWebView || 表示の種類「Web レイアウト」。 || ActiveWindow.View.Type = wdWebView
+Word定数（文書・ページ） || wdOutlineView || 表示の種類「アウトライン」。 || ActiveWindow.View.Type = wdOutlineView
+Word定数（文書・ページ） || wdReadingView || 表示の種類「閲覧モード」。 || ActiveWindow.View.Type = wdReadingView
+Word定数（文書・ページ） || wdMasterView || 表示の種類「マスター文書」。 || ActiveWindow.View.Type = wdMasterView
+Word定数（文書・ページ） || wdAllowOnlyReading || 保護の種類「読み取り専用」。 || ActiveDocument.Protect wdAllowOnlyReading
+Word定数（文書・ページ） || wdAllowOnlyComments || 保護の種類「コメントのみ許可」。 || ActiveDocument.Protect wdAllowOnlyComments
+Word定数（文書・ページ） || wdAllowOnlyFormFields || 保護の種類「フォームの入力のみ許可」。 || ActiveDocument.Protect wdAllowOnlyFormFields
+Word定数（文書・ページ） || wdAllowOnlyRevisions || 保護の種類「変更履歴の記録のみ許可」。 || ActiveDocument.Protect wdAllowOnlyRevisions
+Word定数（文書・ページ） || wdNoProtection || 保護の種類「保護なし」。 || Debug.Print ActiveDocument.ProtectionType = wdNoProtection
+Word定数（文書・ページ） || wdStatisticWords || ComputeStatistics の種類「単語数」。 || Debug.Print ActiveDocument.ComputeStatistics(wdStatisticWords)
+Word定数（文書・ページ） || wdStatisticCharacters || ComputeStatistics の種類「文字数（スペースを含まない）」。 || Debug.Print ActiveDocument.ComputeStatistics(wdStatisticCharacters)
+Word定数（文書・ページ） || wdStatisticCharactersWithSpaces || ComputeStatistics の種類「文字数（スペースを含む）」。 || Debug.Print ActiveDocument.ComputeStatistics(wdStatisticCharactersWithSpaces)
+Word定数（文書・ページ） || wdStatisticLines || ComputeStatistics の種類「行数」。 || Debug.Print ActiveDocument.ComputeStatistics(wdStatisticLines)
+Word定数（文書・ページ） || wdStatisticPages || ComputeStatistics の種類「ページ数」。 || Debug.Print ActiveDocument.ComputeStatistics(wdStatisticPages)
+Word定数（文書・ページ） || wdStatisticParagraphs || ComputeStatistics の種類「段落数」。 || Debug.Print ActiveDocument.ComputeStatistics(wdStatisticParagraphs)
+Word定数（文書・ページ） || wdStatisticFarEastCharacters || ComputeStatistics の種類「アジア言語の文字数」。 || Debug.Print ActiveDocument.ComputeStatistics(wdStatisticFarEastCharacters)
+Word定数（文書・ページ） || wdMainTextStory || ストーリーの種類「本文」。 || Set rng = ActiveDocument.StoryRanges(wdMainTextStory)
+Word定数（文書・ページ） || wdFootnotesStory || ストーリーの種類「脚注」。 || Set rng = ActiveDocument.StoryRanges(wdFootnotesStory)
+Word定数（文書・ページ） || wdEndnotesStory || ストーリーの種類「文末脚注」。 || Set rng = ActiveDocument.StoryRanges(wdEndnotesStory)
+Word定数（文書・ページ） || wdCommentsStory || ストーリーの種類「コメント」。 || Set rng = ActiveDocument.StoryRanges(wdCommentsStory)
+Word定数（文書・ページ） || wdTextFrameStory || ストーリーの種類「テキストボックス」。 || Set rng = ActiveDocument.StoryRanges(wdTextFrameStory)
+Word定数（文書・ページ） || wdPrimaryHeaderStory || ストーリーの種類「標準のヘッダー」。 || Set rng = ActiveDocument.StoryRanges(wdPrimaryHeaderStory)
+Word定数（文書・ページ） || wdPrimaryFooterStory || ストーリーの種類「標準のフッター」。 || Set rng = ActiveDocument.StoryRanges(wdPrimaryFooterStory)
+Word定数（文書・ページ） || wdFirstPageHeaderStory || ストーリーの種類「先頭ページのヘッダー」。 || Set rng = ActiveDocument.StoryRanges(wdFirstPageHeaderStory)
+Word定数（文書・ページ） || wdEvenPagesHeaderStory || ストーリーの種類「偶数ページのヘッダー」。 || Set rng = ActiveDocument.StoryRanges(wdEvenPagesHeaderStory)
+Word定数（文書・ページ） || wdWrapInline || 図の折り返し「行内」。 || ActiveDocument.Shapes(1).WrapFormat.Type = wdWrapInline
+Word定数（文書・ページ） || wdWrapSquare || 図の折り返し「四角形」。 || ActiveDocument.Shapes(1).WrapFormat.Type = wdWrapSquare
+Word定数（文書・ページ） || wdWrapTight || 図の折り返し「外周」。 || ActiveDocument.Shapes(1).WrapFormat.Type = wdWrapTight
+Word定数（文書・ページ） || wdWrapThrough || 図の折り返し「内部」。 || ActiveDocument.Shapes(1).WrapFormat.Type = wdWrapThrough
+Word定数（文書・ページ） || wdWrapTopBottom || 図の折り返し「上下」。 || ActiveDocument.Shapes(1).WrapFormat.Type = wdWrapTopBottom
+Word定数（文書・ページ） || wdWrapBehind || 図の折り返し「背面」。 || ActiveDocument.Shapes(1).WrapFormat.Type = wdWrapBehind
+Word定数（文書・ページ） || wdWrapFront || 図の折り返し「前面」。 || ActiveDocument.Shapes(1).WrapFormat.Type = wdWrapFront
+Word定数（文書・ページ） || wdRelativeHorizontalPositionPage || 図の横位置の基準「ページ」。 || ActiveDocument.Shapes(1).RelativeHorizontalPosition = wdRelativeHorizontalPositionPage
+Word定数（文書・ページ） || wdRelativeHorizontalPositionMargin || 図の横位置の基準「余白」。 || ActiveDocument.Shapes(1).RelativeHorizontalPosition = wdRelativeHorizontalPositionMargin
+Word定数（文書・ページ） || wdRelativeVerticalPositionPage || 図の縦位置の基準「ページ」。 || ActiveDocument.Shapes(1).RelativeVerticalPosition = wdRelativeVerticalPositionPage
+Word定数（文書・ページ） || wdRelativeVerticalPositionMargin || 図の縦位置の基準「余白」。 || ActiveDocument.Shapes(1).RelativeVerticalPosition = wdRelativeVerticalPositionMargin
+Word定数（文書・ページ） || wdRelativeVerticalPositionParagraph || 図の縦位置の基準「段落」。 || ActiveDocument.Shapes(1).RelativeVerticalPosition = wdRelativeVerticalPositionParagraph
+Word定数（文書・ページ） || wdCellAlignVerticalTop || セルの縦位置「上揃え」。 || ActiveDocument.Tables(1).Cell(1, 1).VerticalAlignment = wdCellAlignVerticalTop
+Word定数（文書・ページ） || wdCellAlignVerticalCenter || セルの縦位置「中央揃え」。 || ActiveDocument.Tables(1).Cell(1, 1).VerticalAlignment = wdCellAlignVerticalCenter
+Word定数（文書・ページ） || wdCellAlignVerticalBottom || セルの縦位置「下揃え」。 || ActiveDocument.Tables(1).Cell(1, 1).VerticalAlignment = wdCellAlignVerticalBottom
+Word定数（文書・ページ） || wdAlignRowLeft || 表の行の配置「左揃え」。 || ActiveDocument.Tables(1).Rows.Alignment = wdAlignRowLeft
+Word定数（文書・ページ） || wdAlignRowCenter || 表の行の配置「中央揃え」。 || ActiveDocument.Tables(1).Rows.Alignment = wdAlignRowCenter
+Word定数（文書・ページ） || wdAlignRowRight || 表の行の配置「右揃え」。 || ActiveDocument.Tables(1).Rows.Alignment = wdAlignRowRight
+Word定数（文書・ページ） || wdRowHeightAuto || 行の高さの規則「自動」。 || ActiveDocument.Tables(1).Rows.HeightRule = wdRowHeightAuto
+Word定数（文書・ページ） || wdRowHeightAtLeast || 行の高さの規則「最小値」。 || ActiveDocument.Tables(1).Rows.HeightRule = wdRowHeightAtLeast
+Word定数（文書・ページ） || wdRowHeightExactly || 行の高さの規則「固定値」。 || ActiveDocument.Tables(1).Rows.HeightRule = wdRowHeightExactly
+Word定数（文書・ページ） || wdAutoFitContent || 表の自動調整「内容に合わせる」。 || ActiveDocument.Tables(1).AutoFitBehavior wdAutoFitContent
+Word定数（文書・ページ） || wdAutoFitWindow || 表の自動調整「ウィンドウ幅に合わせる」。 || ActiveDocument.Tables(1).AutoFitBehavior wdAutoFitWindow
+Word定数（文書・ページ） || wdAutoFitFixed || 表の自動調整「列の幅を固定する」。 || ActiveDocument.Tables(1).AutoFitBehavior wdAutoFitFixed
+Word定数（文書・ページ） || wdSeparateByTabs || 表への変換の区切り「タブ」。 || rng.ConvertToTable Separator:=wdSeparateByTabs
+Word定数（文書・ページ） || wdSeparateByCommas || 表への変換の区切り「カンマ」。 || rng.ConvertToTable Separator:=wdSeparateByCommas
+Word定数（文書・ページ） || wdSeparateByParagraphs || 表への変換の区切り「段落」。 || rng.ConvertToTable Separator:=wdSeparateByParagraphs
+Word定数（文書・ページ） || wdSortOrderAscending || 並べ替えの順序「昇順」。 || ActiveDocument.Tables(1).Sort SortOrder:=wdSortOrderAscending
+Word定数（文書・ページ） || wdSortOrderDescending || 並べ替えの順序「降順」。 || ActiveDocument.Tables(1).Sort SortOrder:=wdSortOrderDescending
+Word定数（文書・ページ） || wdContentControlText || コンテンツコントロールの種類「テキスト」。 || ActiveDocument.ContentControls.Add wdContentControlText
+Word定数（文書・ページ） || wdContentControlRichText || コンテンツコントロールの種類「リッチテキスト」。 || ActiveDocument.ContentControls.Add wdContentControlRichText
+Word定数（文書・ページ） || wdContentControlCheckBox || コンテンツコントロールの種類「チェックボックス」。 || ActiveDocument.ContentControls.Add wdContentControlCheckBox
+Word定数（文書・ページ） || wdContentControlDate || コンテンツコントロールの種類「日付ピッカー」。 || ActiveDocument.ContentControls.Add wdContentControlDate
+Word定数（文書・ページ） || wdContentControlDropdownList || コンテンツコントロールの種類「ドロップダウンリスト」。 || ActiveDocument.ContentControls.Add wdContentControlDropdownList
+Word定数（文書・ページ） || wdContentControlComboBox || コンテンツコントロールの種類「コンボボックス」。 || ActiveDocument.ContentControls.Add wdContentControlComboBox
+Word定数（文書・ページ） || wdContentControlPicture || コンテンツコントロールの種類「図」。 || ActiveDocument.ContentControls.Add wdContentControlPicture
+Word定数（文書・ページ） || wdFieldPage || フィールドの種類「ページ番号」。 || ActiveDocument.Fields.Add Selection.Range, wdFieldPage
+Word定数（文書・ページ） || wdFieldNumPages || フィールドの種類「総ページ数」。 || ActiveDocument.Fields.Add Selection.Range, wdFieldNumPages
+Word定数（文書・ページ） || wdFieldDate || フィールドの種類「日付」。 || ActiveDocument.Fields.Add Selection.Range, wdFieldDate
+Word定数（文書・ページ） || wdFieldTime || フィールドの種類「時刻」。 || ActiveDocument.Fields.Add Selection.Range, wdFieldTime
+Word定数（文書・ページ） || wdFieldEmpty || フィールドの種類「空（コードを自分で書く）」。 || ActiveDocument.Fields.Add Selection.Range, wdFieldEmpty, "PAGE", False
+Word定数（文書・ページ） || wdFieldRef || フィールドの種類「REF（参照）」。 || ActiveDocument.Fields.Add Selection.Range, wdFieldRef, "開始"
+Word定数（文書・ページ） || wdFieldPageRef || フィールドの種類「PAGEREF（ページ参照）」。 || ActiveDocument.Fields.Add Selection.Range, wdFieldPageRef, "開始"
+Word定数（文書・ページ） || wdFieldSequence || フィールドの種類「SEQ（連番）」。 || ActiveDocument.Fields.Add Selection.Range, wdFieldSequence, "図"
+Word定数（文書・ページ） || wdFieldHyperlink || フィールドの種類「HYPERLINK」。 || ActiveDocument.Fields.Add Selection.Range, wdFieldHyperlink, "https://example.com"
+Word定数（文書・ページ） || wdFieldTOC || フィールドの種類「目次」。 || ActiveDocument.Fields.Add Selection.Range, wdFieldTOC
+Word定数（文書・ページ） || wdFieldMergeField || フィールドの種類「差し込みフィールド」。 || ActiveDocument.Fields.Add Selection.Range, wdFieldMergeField, "氏名"
+Word定数（文書・ページ） || wdFieldFileName || フィールドの種類「ファイル名」。 || ActiveDocument.Fields.Add Selection.Range, wdFieldFileName
+Word定数（文書・ページ） || wdFieldAuthor || フィールドの種類「作成者」。 || ActiveDocument.Fields.Add Selection.Range, wdFieldAuthor
+Word定数（文書・ページ） || wdFieldIf || フィールドの種類「IF（条件）」。 || ActiveDocument.Fields.Add Selection.Range, wdFieldIf
+Word定数（文書・ページ） || wdFieldExpression || フィールドの種類「数式（=）」。 || ActiveDocument.Fields.Add Selection.Range, wdFieldExpression, "1+1"

@@ -1,0 +1,127 @@
+# Word 第23回：日本語組版・機能と設定・ファイル形式・Copilot
+Word 日本語組版 || 行頭禁則文字 || 行の先頭に置いてはいけない文字。句読点や閉じかっこなどが当たる。 || ［ファイル］→［オプション］→［文書校正］→［オートコレクトのオプション］
+Word 日本語組版 || 行末禁則文字 || 行の末尾に置いてはいけない文字。開きかっこなどが当たる。 || ［ファイル］→［オプション］→［詳細設定］→［禁則処理の文字指定］
+Word 日本語組版 || ぶら下げ || 行頭に来てはいけない句読点を行の右端の外側にはみ出して配置する方法。 || ［段落］ダイアログ→［体裁］→［句読点のぶら下げを行う］
+Word 日本語組版 || 追い込み処理 || 禁則文字を前の行に詰めて入れる方法。行末の文字間隔が少し詰まる。 || ［ファイル］→［オプション］→［詳細設定］→［禁則処理設定］
+Word 日本語組版 || 追い出し処理 || 禁則文字が行頭に来ないよう、前の行の文字を次の行へ送り出す方法。 || ［禁則処理設定］→［追い出し処理を行う］
+Word 日本語組版 || 文字グリッド線 || 文字数と行数を揃えるために表示される格子線。 || ［表示］タブ→［グリッド線］
+Word 日本語組版 || グリッド線に合わせる || 段落の行をグリッド線に揃えて配置する設定。 || ［段落］→［体裁］→［1ページの行数を指定時に文字を行グリッド線に合わせる］
+Word 日本語組版 || 1 行の字数 || 1 行に入る文字数。［ページ設定］の［文字数と行数］で指定する。 || ActiveDocument.PageSetup.CharsLine = 40
+Word 日本語組版 || 1 ページの行数 || 1 ページに入る行数。［ページ設定］の［文字数と行数］で指定する。 || ActiveDocument.PageSetup.LinesPage = 30
+Word 日本語組版 || 字送り || 文字の中心から次の文字の中心までの距離。 || ActiveDocument.PageSetup.CharsLine = 40
+Word 日本語組版 || 行送り || 行の中心から次の行の中心までの距離。 || ActiveDocument.PageSetup.LinesPage = 30
+Word 日本語組版 || 均等割り付け || 指定した幅の中に文字を等間隔で配置する機能。 || ［ホーム］→［均等割り付け］
+Word 日本語組版 || 圏点 || 文字の横や上に付ける強調用の点。傍点とも呼ぶ。 || Selection.Font.EmphasisMark = wdEmphasisMarkOverSolidCircle
+Word 日本語組版 || wdEmphasisMarkOverSolidCircle || 圏点の種類「上に黒丸」。 || Selection.Font.EmphasisMark = wdEmphasisMarkOverSolidCircle
+Word 日本語組版 || wdEmphasisMarkNone || 圏点の種類「なし」。 || Selection.Font.EmphasisMark = wdEmphasisMarkNone
+Word 日本語組版 || wdEmphasisMarkOverComma || 圏点の種類「上にごま」。 || Selection.Font.EmphasisMark = wdEmphasisMarkOverComma
+Word 日本語組版 || wdEmphasisMarkUnderSolidCircle || 圏点の種類「下に黒丸」。 || Selection.Font.EmphasisMark = wdEmphasisMarkUnderSolidCircle
+Word 日本語組版 || wdEmphasisMarkOverWhiteCircle || 圏点の種類「上に白丸」。 || Selection.Font.EmphasisMark = wdEmphasisMarkOverWhiteCircle
+Word 日本語組版 || 文字種の変換 || 全角と半角、ひらがなとカタカナなどを切り替える機能。 || Selection.Range.CharacterWidth = wdWidthHalfWidth
+Word 日本語組版 || wdWidthHalfWidth || 文字幅の種類「半角」。 || Selection.Range.CharacterWidth = wdWidthHalfWidth
+Word 日本語組版 || wdWidthFullWidth || 文字幅の種類「全角」。 || Selection.Range.CharacterWidth = wdWidthFullWidth
+Word 日本語組版 || wdKatakana || かなの種類「カタカナ」。 || Selection.Range.Kana = wdKatakana
+Word 日本語組版 || wdHiragana || かなの種類「ひらがな」。 || Selection.Range.Kana = wdHiragana
+Word 日本語組版 || 日本語と英字の間隔を自動調整する || 日本語と英字の間に小さな間隔を自動で入れる段落設定。 || ［段落］→［体裁］→［日本語と英字の間隔を自動調整する］
+Word 日本語組版 || 日本語と数字の間隔を自動調整する || 日本語と数字の間に小さな間隔を自動で入れる段落設定。 || ［段落］→［体裁］→［日本語と英数字の間隔を自動調整する］
+Word 日本語組版 || 句読点のぶら下げを行う || 句読点を行の右端の外側にはみ出して配置する段落設定。 || Selection.ParagraphFormat.Hanging = True
+Word 日本語組版 || 禁則処理を行う || 行頭・行末禁則文字のルールを適用する段落設定。 || Selection.ParagraphFormat.FarEastLineBreakControl = True
+Word 日本語組版 || 横書き || 文字を左から右へ行を上から下へ並べる文章の書き方。 || ［レイアウト］→［文字列の方向］→［横書き］
+Word 日本語組版 || 原稿用紙設定 || 原稿用紙の形式で文書を作成する機能。 || ［レイアウト］→［原稿用紙設定］
+Word 日本語組版 || 原稿用紙スタイル || 原稿用紙の升目に文字を 1 文字ずつ入れる形式。 || ActiveDocument.PageSetup.LayoutMode = wdLayoutModeGenko
+Word 日本語組版 || ふりがな || 漢字の上や横に付ける読み仮名。Word ではルビと呼ばれる。 || ［ホーム］→［ルビ］
+Word 日本語組版 || ルビの配置 || 親文字に対するルビの位置関係。 || ［ルビ］ダイアログ→［配置］
+Word 日本語組版 || 1-2-1 ルール || ルビの配置の 1 つ。親文字の両端に半分の余白を取り、ルビを均等に並べる。 || ［ルビ］ダイアログ→［配置］→［1-2-1］
+Word 日本語組版 || 均等割り || ルビの配置の 1 つ。親文字の幅いっぱいにルビを均等に割り付ける。 || ［ルビ］ダイアログ→［配置］→［均等割り付け］
+Word 日本語組版 || 全角スペース || 日本語の文字 1 文字分の幅を持つ空白。 || Selection.TypeText "　"
+Word 日本語組版 || 半角スペース || 英数字 1 文字分の幅を持つ空白。 || Selection.TypeText " "
+Word 日本語組版 || ノンブレークスペース || 行末で改行されない空白。Ctrl+Shift+Space で入力する。 || Selection.TypeText ChrW(160)
+Word 日本語組版 || 任意ハイフン || 単語の途中で改行してよい位置を指定する非表示のハイフン。 || Selection.TypeText Chr(31)
+Word 日本語組版 || 改行されないハイフン || 行末で改行されないハイフン。Ctrl+Shift+- で入力する。 || Selection.TypeText ChrW(30)
+Word 日本語組版 || 行区切り記号 || 段落内で改行する位置を示す編集記号。Shift+Enter で入力する。 || Selection.TypeText Chr(11)
+Word 日本語組版 || タブ記号 || タブ文字を示す編集記号（→）。 || ActiveWindow.View.ShowTabs = True
+Word 日本語組版 || スペース記号 || 空白文字を示す編集記号。 || ActiveWindow.View.ShowSpaces = True
+Word 日本語組版 || 編集記号の表示 || 段落記号やタブ記号などを画面に表示する設定。 || ActiveWindow.View.ShowAll = True
+Word 日本語組版 || 隠し文字 || 画面に表示するかどうかを切り替えられる文字書式。 || Selection.Font.Hidden = True
+Word 日本語組版 || 隠し文字を表示する || 隠し文字を画面や印刷に表示する設定。 || ActiveWindow.View.ShowHiddenText = True
+Word 日本語組版 || 孤立行制御 || 段落の最初の行や最後の行だけが別のページに離れないようにする設定。 || Selection.ParagraphFormat.WidowControl = True
+Word 日本語組版 || 行番号を表示しない || 特定の段落に行番号を付けない設定。 || Selection.ParagraphFormat.SuppressLineNumbers = True
+Word 日本語組版 || ハイフネーションしない || 特定の段落で自動ハイフネーションをしない設定。 || Selection.ParagraphFormat.NoHyphenation = True
+Word 日本語組版 || 自動ハイフネーション || 英単語を行末で自動的にハイフンで区切る機能。 || ActiveDocument.AutoHyphenation = True
+Word 日本語組版 || 見開きページ || 左右 2 ページを向かい合わせにする印刷形式。 || ActiveDocument.PageSetup.MirrorMargins = True
+Word 日本語組版 || 本のひだ || 1 枚の紙に複数ページを印刷して折るための設定。 || ActiveDocument.PageSetup.BookFoldPrinting = True
+Word 日本語組版 || 1 ページに複数ページを印刷 || 1 枚の用紙に複数ページを縮小して配置する印刷設定。 || ActiveDocument.PrintOut PrintZoomColumn:=2, PrintZoomRow:=1
+Word 日本語組版 || 2 ページ分を 1 枚に印刷 || 1 枚の用紙に 2 ページを並べて印刷する設定。 || ActiveDocument.PageSetup.TwoPagesOnOne = True
+Word 日本語組版 || とじしろ位置 || 製本のために余白に追加する、とじしろの位置。 || ActiveDocument.PageSetup.GutterPos = wdGutterPosLeft
+Word 日本語組版 || 狭い余白 || ［余白］の候補の 1 つ。余白を狭くして本文領域を広げる。 || ［レイアウト］→［余白］→［狭い］
+Word 機能・設定 || 自動回復用データ || Word が異常終了したときに文書を復元するため、一定間隔で保存されるデータ。 || ［ファイル］→［オプション］→［保存］→［次の間隔で自動回復用データを保存する］
+Word 機能・設定 || 共同編集 || 複数の人が同じ文書を同時に編集できる機能。 || ［共有］→［共有］
+Word 機能・設定 || 共有リンク || 文書を共有するための URL。閲覧のみ、編集可能などの権限を設定できる。 || ［共有］→［リンクのコピー］
+Word 機能・設定 || コメントの解決 || 対応が済んだコメントを「解決済み」にする機能。 || ActiveDocument.Comments(1).Done = True
+Word 機能・設定 || メンション || コメントで @ を付けて特定の人に通知する機能。 || コメントの本文に @名前 を入力
+Word 機能・設定 || 代替テキスト || 画像や図形の内容を文字で説明するテキスト。読み上げソフトが使う。 || ActiveDocument.InlineShapes(1).AlternativeText = "売上のグラフ"
+Word 機能・設定 || イマーシブリーダー || 文字間隔や読み上げなどで文書を読みやすく表示する機能。 || ［表示］→［イマーシブリーダー］
+Word 機能・設定 || 音声入力 || マイクで話した内容を文字に変換して入力する機能。 || ［ホーム］→［音声入力］
+Word 機能・設定 || 文章校正の波線 || 青や赤の波線で誤りの可能性がある箇所を示す表示。 || Options.CheckGrammarAsYouType = True
+Word 機能・設定 || オートコレクト || 入力ミスを自動的に正しい表記へ置き換える機能。 || Application.AutoCorrect.Entries.Add Name:="ほんじつ", Value:="本日"
+Word 機能・設定 || オートコレクトのオプション || 自動修正の対象や例外を設定するダイアログ。 || ［ファイル］→［オプション］→［文書校正］→［オートコレクトのオプション］
+Word 機能・設定 || 入力オートフォーマット || 入力中に箇条書きや罫線などを自動で整える機能。 || ［オートコレクトのオプション］→［入力オートフォーマット］
+Word 機能・設定 || オートフォーマット || 文書全体に書式やスタイルを自動で適用する機能。 || Selection.Range.AutoFormat
+Word 機能・設定 || ビルディングブロック || よく使う文章や書式の部品を保存して再利用する機能。 || Application.Templates(1).BuildingBlockEntries.Count
+Word 機能・設定 || テーマの効果 || 図形に付く影や面取りなどの効果のセット。 || ［デザイン］→［効果］
+Word 機能・設定 || 段の間隔 || 段と段の間の幅。 || ActiveDocument.PageSetup.TextColumns.Spacing = CentimetersToPoints(1)
+Word 機能・設定 || 境界線を引く（段組み） || 段と段の間に区切りの線を表示する設定。 || ActiveDocument.PageSetup.TextColumns.LineBetween = True
+Word 機能・設定 || 文書の検査 || 文書に含まれる個人情報や隠しデータを確認して削除する機能。 || ［ファイル］→［情報］→［問題のチェック］→［ドキュメント検査］
+Word 機能・設定 || 文書のプロパティ || 作成者、タイトル、タグなど文書に付ける情報。 || ActiveDocument.BuiltInDocumentProperties("Title") = "報告書"
+Word 機能・設定 || 最終版にする || 文書を読み取り専用にして、編集を完了した状態にする機能。 || ActiveDocument.Final = True
+Word 機能・設定 || 互換性チェック || 古い形式で保存するときに失われる機能を確認する機能。 || ［ファイル］→［情報］→［問題のチェック］→［互換性チェック］
+Word 機能・設定 || 保護ビュー || インターネットなどから受け取った文書を編集不可の状態で開く機能。 || ［ファイル］→［オプション］→［セキュリティセンター］
+Word 機能・設定 || 信頼済みドキュメント || 編集を有効にして、保護ビューが表示されなくなった文書。 || ［ファイル］→［オプション］→［セキュリティセンター］
+Word 機能・設定 || マクロの設定 || マクロの実行を許可するかを決める設定。 || ［ファイル］→［オプション］→［セキュリティセンター］→［マクロの設定］
+Word 機能・設定 || 信頼できる場所 || マクロ付きの文書でも警告なしで開ける、指定したフォルダー。 || ［セキュリティセンター］→［信頼できる場所］
+Word 機能・設定 || デジタル署名 || 文書の作成者を証明し、改ざんを検出するための電子的な署名。 || ActiveDocument.Signatures.Add
+Word 機能・設定 || アドイン || Word に機能を追加する小さなプログラム。 || AddIns.Add "C:\Add.dotm", True
+Word 機能・設定 || Word アドイン || Office アドインとして Word に追加される拡張機能。 || ［挿入］→［アドインを取得］
+Word 機能・設定 || リボンのユーザー設定 || リボンのタブやボタンを自分用に並べ替える機能。 || ［ファイル］→［オプション］→［リボンのユーザー設定］
+Word 機能・設定 || ミニツールバー || 文字を選択したときに近くに表示される小さな書式バー。 || 文字を選択すると自動で表示される
+Word 機能・設定 || ズームスライダー || 画面の拡大率を変更する、ステータスバー右下の部品。 || ActiveWindow.View.Zoom.Percentage = 120
+Word 機能・設定 || スクロールバー || 画面を縦や横に動かすためのバー。 || ActiveWindow.DisplayVerticalScrollBar = True
+Word 機能・設定 || 並べて表示 || 複数の文書を並べて同時に見る機能。 || Windows.Arrange wdTiled
+Word 機能・設定 || スクロールの同期 || 並べて表示した文書を同時にスクロールする機能。 || Windows.SyncScrollingSideBySide = True
+Word 機能・設定 || ウィンドウの分割 || 1 つの文書を上下に分割して別の場所を同時に見る機能。 || ActiveWindow.Split = True
+Word 機能・設定 || 全画面表示 || リボンなどを隠して文書だけを大きく表示する機能。 || ActiveWindow.View.FullScreen = True
+Word 機能・設定 || 文書の組み込み || 複数人の修正を 1 つの文書にまとめる機能。 || ［校閲］→［比較］→［組み込み］
+Word 機能・設定 || ドキュメントマップ || 文書の見出し構造を示す旧称の画面。現在はナビゲーションウィンドウと呼ぶ。 || ActiveWindow.DocumentMap = True
+Word 機能・設定 || サブドキュメント || マスター文書に含まれる、別ファイルとして管理される文書。 || ActiveDocument.Subdocuments.AddFromFile "C:\sub.docx"
+Word 機能・設定 || マスター文書 || 複数のサブドキュメントをまとめて管理する文書。 || ActiveWindow.View.Type = wdMasterView
+Word 機能・設定 || 下書き表示 || 文書の内容だけを簡易表示する画面。 || ActiveWindow.View.Type = wdNormalView
+Word 機能・設定 || Web レイアウト表示 || Web ページとして表示した状態を確認する画面。 || ActiveWindow.View.Type = wdWebView
+Word 機能・設定 || 印刷レイアウト表示 || 印刷結果に近い状態で確認する、既定の表示。 || ActiveWindow.View.Type = wdPrintView
+Word ファイル形式 || .docx 形式 || Word 2007 以降の標準のファイル形式。XML を ZIP で圧縮した構造。 || ActiveDocument.SaveAs2 "C:\a.docx", wdFormatXMLDocument
+Word ファイル形式 || .docm 形式 || マクロを含められる Word 文書のファイル形式。 || ActiveDocument.SaveAs2 "C:\a.docm", wdFormatXMLDocumentMacroEnabled
+Word ファイル形式 || .doc 形式 || Word 97-2003 の旧形式のファイル。 || ActiveDocument.SaveAs2 "C:\a.doc", wdFormatDocument
+Word ファイル形式 || .dotx 形式 || マクロを含まない Word テンプレートのファイル形式。 || ActiveDocument.SaveAs2 "C:\a.dotx", wdFormatXMLTemplate
+Word ファイル形式 || .dotm 形式 || マクロを含められる Word テンプレートのファイル形式。 || ActiveDocument.SaveAs2 "C:\a.dotm", wdFormatXMLTemplateMacroEnabled
+Word ファイル形式 || .dot 形式 || Word 97-2003 のテンプレートのファイル形式。 || ActiveDocument.SaveAs2 "C:\a.dot", wdFormatTemplate
+Word ファイル形式 || .rtf 形式 || 書式付きテキストのファイル形式。異なるソフト間でのやり取りに使う。 || ActiveDocument.SaveAs2 "C:\a.rtf", wdFormatRTF
+Word ファイル形式 || .txt 形式 || 書式を含まないテキストだけのファイル形式。 || ActiveDocument.SaveAs2 "C:\a.txt", wdFormatText
+Word ファイル形式 || .odt 形式 || OpenDocument テキストのファイル形式。 || ActiveDocument.SaveAs2 "C:\a.odt", wdFormatOpenDocumentText
+Word ファイル形式 || .pdf 形式 || レイアウトを固定して共有できるファイル形式。 || ActiveDocument.ExportAsFixedFormat "C:\a.pdf", wdExportFormatPDF
+Word ファイル形式 || .xps 形式 || Microsoft が開発した固定レイアウトのファイル形式。 || ActiveDocument.ExportAsFixedFormat "C:\a.xps", wdExportFormatXPS
+Word ファイル形式 || .thmx 形式 || Office テーマのファイル形式。 || ActiveDocument.ApplyDocumentTheme "C:\a.thmx"
+Word ファイル形式 || .wll 形式 || Word のアドインライブラリ（DLL 形式のアドイン）のファイル。 || AddIns.Add "C:\a.wll"
+Word ファイル形式 || .wbk 形式 || Word の自動バックアップのファイル。 || Options.CreateBackup = True
+Word ファイル形式 || .asd 形式 || Word の自動回復用ファイルの拡張子。 || C:\Users\名前\AppData\Roaming\Microsoft\Word
+Word ファイル形式 || ~$ で始まるファイル || 文書を開いている間に作られる一時的な所有者ファイル。 || ~$report.docx
+Word ファイル形式 || Normal.dotm || Word の既定のテンプレート。起動時に読み込まれ、新規文書の基になる。 || Debug.Print NormalTemplate.FullName
+Word ファイル形式 || Open XML || .docx などで使う、XML と ZIP をベースにした Office のファイル形式の規格。 || Rename a.docx to a.zip and extract
+Word ファイル形式 || document.xml || .docx の中に入っている、本文の内容を保存した XML ファイル。 || word/document.xml
+Word ファイル形式 || styles.xml || .docx の中に入っている、スタイル定義を保存した XML ファイル。 || word/styles.xml
+Word と Copilot || Copilot in Word || Word の中で下書き作成や要約などを支援する AI 機能。利用には対応する契約が必要。 || ［ホーム］→［Copilot］
+Word と Copilot || Copilot で下書きを作成 || 指示文を入力して、AI に文書の下書きを作らせる機能。 || Copilot のボタンから指示文を入力して実行
+Word と Copilot || Copilot で書き直し || 選択した文章を AI に言い換えさせる機能。 || 文章を選択して Copilot のボタンから実行
+Word と Copilot || Copilot で要約 || 文書の内容を AI に短くまとめさせる機能。 || Copilot のボタンから「要約」を選ぶ
+Word と Copilot || Copilot に質問 || 開いている文書の内容について AI に質問できる機能。 || Copilot のチャット欄に質問を入力
+Word と Copilot || プロンプト || AI に作業内容を伝える指示文。 || 「会議の議事録を 3 つの箇条書きで要約して」
+Word と Copilot || 参照ファイル（Copilot） || Copilot に下書きの材料として読み込ませる別の文書。 || 指示文の入力欄からファイルを参照に追加
+Word と Copilot || Copilot の生成結果の確認 || AI が作った文章は内容の正しさを人が確認してから使う必要がある。 || 生成結果を読み、事実や数字を確認する

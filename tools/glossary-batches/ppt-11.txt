@@ -1,0 +1,187 @@
+# PowerPoint 第11回：定数（レイアウト・保存形式・表示・スライドショー・印刷）
+スライドレイアウトの定数（ppLayout） || ppLayoutTitle || スライドレイアウトの種類「タイトル スライド」。 || ActivePresentation.Slides.Add 1, ppLayoutTitle
+スライドレイアウトの定数（ppLayout） || ppLayoutText || スライドレイアウトの種類「タイトルとテキスト」。 || ActivePresentation.Slides.Add 1, ppLayoutText
+スライドレイアウトの定数（ppLayout） || ppLayoutTwoColumnText || スライドレイアウトの種類「2 段組みのテキスト」。 || ActivePresentation.Slides.Add 1, ppLayoutTwoColumnText
+スライドレイアウトの定数（ppLayout） || ppLayoutTable || スライドレイアウトの種類「表」。 || ActivePresentation.Slides.Add 1, ppLayoutTable
+スライドレイアウトの定数（ppLayout） || ppLayoutTextAndChart || スライドレイアウトの種類「テキストとグラフ」。 || ActivePresentation.Slides.Add 1, ppLayoutTextAndChart
+スライドレイアウトの定数（ppLayout） || ppLayoutChartAndText || スライドレイアウトの種類「グラフとテキスト」。 || ActivePresentation.Slides.Add 1, ppLayoutChartAndText
+スライドレイアウトの定数（ppLayout） || ppLayoutOrgchart || スライドレイアウトの種類「組織図」。 || ActivePresentation.Slides.Add 1, ppLayoutOrgchart
+スライドレイアウトの定数（ppLayout） || ppLayoutChart || スライドレイアウトの種類「グラフ」。 || ActivePresentation.Slides.Add 1, ppLayoutChart
+スライドレイアウトの定数（ppLayout） || ppLayoutTextAndClipart || スライドレイアウトの種類「テキストとクリップアート」。 || ActivePresentation.Slides.Add 1, ppLayoutTextAndClipart
+スライドレイアウトの定数（ppLayout） || ppLayoutClipartAndText || スライドレイアウトの種類「クリップアートとテキスト」。 || ActivePresentation.Slides.Add 1, ppLayoutClipartAndText
+スライドレイアウトの定数（ppLayout） || ppLayoutTitleOnly || スライドレイアウトの種類「タイトルのみ」。 || ActivePresentation.Slides.Add 1, ppLayoutTitleOnly
+スライドレイアウトの定数（ppLayout） || ppLayoutBlank || スライドレイアウトの種類「白紙」。 || ActivePresentation.Slides.Add 1, ppLayoutBlank
+スライドレイアウトの定数（ppLayout） || ppLayoutTextAndObject || スライドレイアウトの種類「テキストとコンテンツ」。 || ActivePresentation.Slides.Add 1, ppLayoutTextAndObject
+スライドレイアウトの定数（ppLayout） || ppLayoutObjectAndText || スライドレイアウトの種類「コンテンツとテキスト」。 || ActivePresentation.Slides.Add 1, ppLayoutObjectAndText
+スライドレイアウトの定数（ppLayout） || ppLayoutLargeObject || スライドレイアウトの種類「大きなコンテンツ」。 || ActivePresentation.Slides.Add 1, ppLayoutLargeObject
+スライドレイアウトの定数（ppLayout） || ppLayoutObject || スライドレイアウトの種類「コンテンツ」。 || ActivePresentation.Slides.Add 1, ppLayoutObject
+スライドレイアウトの定数（ppLayout） || ppLayoutTextAndMediaClip || スライドレイアウトの種類「テキストとメディアクリップ」。 || ActivePresentation.Slides.Add 1, ppLayoutTextAndMediaClip
+スライドレイアウトの定数（ppLayout） || ppLayoutMediaClipAndText || スライドレイアウトの種類「メディアクリップとテキスト」。 || ActivePresentation.Slides.Add 1, ppLayoutMediaClipAndText
+スライドレイアウトの定数（ppLayout） || ppLayoutObjectOverText || スライドレイアウトの種類「コンテンツの下にテキスト」。 || ActivePresentation.Slides.Add 1, ppLayoutObjectOverText
+スライドレイアウトの定数（ppLayout） || ppLayoutTextOverObject || スライドレイアウトの種類「テキストの下にコンテンツ」。 || ActivePresentation.Slides.Add 1, ppLayoutTextOverObject
+スライドレイアウトの定数（ppLayout） || ppLayoutTextAndTwoObjects || スライドレイアウトの種類「テキストと 2 つのコンテンツ」。 || ActivePresentation.Slides.Add 1, ppLayoutTextAndTwoObjects
+スライドレイアウトの定数（ppLayout） || ppLayoutTwoObjectsAndText || スライドレイアウトの種類「2 つのコンテンツとテキスト」。 || ActivePresentation.Slides.Add 1, ppLayoutTwoObjectsAndText
+スライドレイアウトの定数（ppLayout） || ppLayoutTwoObjectsOverText || スライドレイアウトの種類「2 つのコンテンツの下にテキスト」。 || ActivePresentation.Slides.Add 1, ppLayoutTwoObjectsOverText
+スライドレイアウトの定数（ppLayout） || ppLayoutFourObjects || スライドレイアウトの種類「4 つのコンテンツ」。 || ActivePresentation.Slides.Add 1, ppLayoutFourObjects
+スライドレイアウトの定数（ppLayout） || ppLayoutVerticalText || スライドレイアウトの種類「縦書きテキスト」。 || ActivePresentation.Slides.Add 1, ppLayoutVerticalText
+スライドレイアウトの定数（ppLayout） || ppLayoutClipArtAndVerticalText || スライドレイアウトの種類「クリップアートと縦書きテキスト」。 || ActivePresentation.Slides.Add 1, ppLayoutClipArtAndVerticalText
+スライドレイアウトの定数（ppLayout） || ppLayoutVerticalTitleAndText || スライドレイアウトの種類「縦書きタイトルとテキスト」。 || ActivePresentation.Slides.Add 1, ppLayoutVerticalTitleAndText
+スライドレイアウトの定数（ppLayout） || ppLayoutVerticalTitleAndTextOverChart || スライドレイアウトの種類「縦書きタイトルとグラフの上のテキスト」。 || ActivePresentation.Slides.Add 1, ppLayoutVerticalTitleAndTextOverChart
+スライドレイアウトの定数（ppLayout） || ppLayoutTwoObjects || スライドレイアウトの種類「2 つのコンテンツ」。 || ActivePresentation.Slides.Add 1, ppLayoutTwoObjects
+スライドレイアウトの定数（ppLayout） || ppLayoutObjectAndTwoObjects || スライドレイアウトの種類「コンテンツと 2 つのコンテンツ」。 || ActivePresentation.Slides.Add 1, ppLayoutObjectAndTwoObjects
+スライドレイアウトの定数（ppLayout） || ppLayoutTwoObjectsAndObject || スライドレイアウトの種類「2 つのコンテンツとコンテンツ」。 || ActivePresentation.Slides.Add 1, ppLayoutTwoObjectsAndObject
+スライドレイアウトの定数（ppLayout） || ppLayoutCustom || スライドレイアウトの種類「ユーザー設定レイアウト」。 || ActivePresentation.Slides.Add 1, ppLayoutCustom
+スライドレイアウトの定数（ppLayout） || ppLayoutSectionHeader || スライドレイアウトの種類「セクション見出し」。 || ActivePresentation.Slides.Add 1, ppLayoutSectionHeader
+スライドレイアウトの定数（ppLayout） || ppLayoutComparison || スライドレイアウトの種類「2 つのコンテンツの比較」。 || ActivePresentation.Slides.Add 1, ppLayoutComparison
+スライドレイアウトの定数（ppLayout） || ppLayoutContentWithCaption || スライドレイアウトの種類「タイトル付きのコンテンツ」。 || ActivePresentation.Slides.Add 1, ppLayoutContentWithCaption
+スライドレイアウトの定数（ppLayout） || ppLayoutPictureWithCaption || スライドレイアウトの種類「タイトル付きの図」。 || ActivePresentation.Slides.Add 1, ppLayoutPictureWithCaption
+保存形式の定数（ppSaveAs） || ppSaveAsPresentation || SaveAs や SaveCopyAs で使う保存形式「プレゼンテーション（旧 .ppt 形式）」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsPresentation
+保存形式の定数（ppSaveAs） || ppSaveAsPowerPoint7 || SaveAs や SaveCopyAs で使う保存形式「PowerPoint 95 形式」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsPowerPoint7
+保存形式の定数（ppSaveAs） || ppSaveAsPowerPoint4 || SaveAs や SaveCopyAs で使う保存形式「PowerPoint 4.0 形式」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsPowerPoint4
+保存形式の定数（ppSaveAs） || ppSaveAsTemplate || SaveAs や SaveCopyAs で使う保存形式「デザインテンプレート（旧 .pot 形式）」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsTemplate
+保存形式の定数（ppSaveAs） || ppSaveAsRTF || SaveAs や SaveCopyAs で使う保存形式「アウトライン（RTF 形式）」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsRTF
+保存形式の定数（ppSaveAs） || ppSaveAsShow || SaveAs や SaveCopyAs で使う保存形式「スライドショー（旧 .pps 形式）」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsShow
+保存形式の定数（ppSaveAs） || ppSaveAsAddIn || SaveAs や SaveCopyAs で使う保存形式「アドイン（旧 .ppa 形式）」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsAddIn
+保存形式の定数（ppSaveAs） || ppSaveAsDefault || SaveAs や SaveCopyAs で使う保存形式「既定の形式」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsDefault
+保存形式の定数（ppSaveAs） || ppSaveAsHTML || SaveAs や SaveCopyAs で使う保存形式「HTML」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsHTML
+保存形式の定数（ppSaveAs） || ppSaveAsHTMLv3 || SaveAs や SaveCopyAs で使う保存形式「HTML v3」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsHTMLv3
+保存形式の定数（ppSaveAs） || ppSaveAsHTMLDual || SaveAs や SaveCopyAs で使う保存形式「HTML デュアル」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsHTMLDual
+保存形式の定数（ppSaveAs） || ppSaveAsMetaFile || SaveAs や SaveCopyAs で使う保存形式「Windows メタファイル」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsMetaFile
+保存形式の定数（ppSaveAs） || ppSaveAsGIF || SaveAs や SaveCopyAs で使う保存形式「GIF 画像」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsGIF
+保存形式の定数（ppSaveAs） || ppSaveAsJPG || SaveAs や SaveCopyAs で使う保存形式「JPEG 画像」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsJPG
+保存形式の定数（ppSaveAs） || ppSaveAsPNG || SaveAs や SaveCopyAs で使う保存形式「PNG 画像」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsPNG
+保存形式の定数（ppSaveAs） || ppSaveAsBMP || SaveAs や SaveCopyAs で使う保存形式「ビットマップ画像」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsBMP
+保存形式の定数（ppSaveAs） || ppSaveAsTIF || SaveAs や SaveCopyAs で使う保存形式「TIFF 画像」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsTIF
+保存形式の定数（ppSaveAs） || ppSaveAsEMF || SaveAs や SaveCopyAs で使う保存形式「拡張メタファイル」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsEMF
+保存形式の定数（ppSaveAs） || ppSaveAsWebArchive || SaveAs や SaveCopyAs で使う保存形式「Web アーカイブ」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsWebArchive
+保存形式の定数（ppSaveAs） || ppSaveAsPresForReview || SaveAs や SaveCopyAs で使う保存形式「レビュー用プレゼンテーション」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsPresForReview
+保存形式の定数（ppSaveAs） || ppSaveAsOpenXMLPresentation || SaveAs や SaveCopyAs で使う保存形式「PowerPoint プレゼンテーション（.pptx）」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsOpenXMLPresentation
+保存形式の定数（ppSaveAs） || ppSaveAsOpenXMLPresentationMacroEnabled || SaveAs や SaveCopyAs で使う保存形式「マクロ有効プレゼンテーション（.pptm）」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsOpenXMLPresentationMacroEnabled
+保存形式の定数（ppSaveAs） || ppSaveAsOpenXMLTemplate || SaveAs や SaveCopyAs で使う保存形式「PowerPoint テンプレート（.potx）」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsOpenXMLTemplate
+保存形式の定数（ppSaveAs） || ppSaveAsOpenXMLTemplateMacroEnabled || SaveAs や SaveCopyAs で使う保存形式「マクロ有効テンプレート（.potm）」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsOpenXMLTemplateMacroEnabled
+保存形式の定数（ppSaveAs） || ppSaveAsOpenXMLShow || SaveAs や SaveCopyAs で使う保存形式「PowerPoint スライドショー（.ppsx）」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsOpenXMLShow
+保存形式の定数（ppSaveAs） || ppSaveAsOpenXMLShowMacroEnabled || SaveAs や SaveCopyAs で使う保存形式「マクロ有効スライドショー（.ppsm）」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsOpenXMLShowMacroEnabled
+保存形式の定数（ppSaveAs） || ppSaveAsOpenXMLAddin || SaveAs や SaveCopyAs で使う保存形式「PowerPoint アドイン（.ppam）」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsOpenXMLAddin
+保存形式の定数（ppSaveAs） || ppSaveAsOpenXMLTheme || SaveAs や SaveCopyAs で使う保存形式「Office テーマ（.thmx）」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsOpenXMLTheme
+保存形式の定数（ppSaveAs） || ppSaveAsPDF || SaveAs や SaveCopyAs で使う保存形式「PDF」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsPDF
+保存形式の定数（ppSaveAs） || ppSaveAsXPS || SaveAs や SaveCopyAs で使う保存形式「XPS」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsXPS
+保存形式の定数（ppSaveAs） || ppSaveAsXMLPresentation || SaveAs や SaveCopyAs で使う保存形式「XML プレゼンテーション」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsXMLPresentation
+保存形式の定数（ppSaveAs） || ppSaveAsOpenDocumentPresentation || SaveAs や SaveCopyAs で使う保存形式「OpenDocument プレゼンテーション（.odp）」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsOpenDocumentPresentation
+保存形式の定数（ppSaveAs） || ppSaveAsAnimatedGIF || SaveAs や SaveCopyAs で使う保存形式「アニメーション GIF」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsAnimatedGIF
+保存形式の定数（ppSaveAs） || ppSaveAsMP4Video || SaveAs や SaveCopyAs で使う保存形式「MPEG-4 ビデオ（.mp4）」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsMP4Video
+保存形式の定数（ppSaveAs） || ppSaveAsWMV || SaveAs や SaveCopyAs で使う保存形式「Windows Media ビデオ（.wmv）」。 || ActivePresentation.SaveAs "C:\a", ppSaveAsWMV
+表示の種類の定数（ppView） || ppViewNormal || 表示モードの種類「標準」。 || ActiveWindow.ViewType = ppViewNormal
+表示の種類の定数（ppView） || ppViewSlide || 表示モードの種類「スライド」。 || ActiveWindow.ViewType = ppViewSlide
+表示の種類の定数（ppView） || ppViewSlideSorter || 表示モードの種類「スライド一覧」。 || ActiveWindow.ViewType = ppViewSlideSorter
+表示の種類の定数（ppView） || ppViewNotesPage || 表示モードの種類「ノート ページ」。 || ActiveWindow.ViewType = ppViewNotesPage
+表示の種類の定数（ppView） || ppViewOutline || 表示モードの種類「アウトライン」。 || ActiveWindow.ViewType = ppViewOutline
+表示の種類の定数（ppView） || ppViewSlideMaster || 表示モードの種類「スライドマスター」。 || ActiveWindow.ViewType = ppViewSlideMaster
+表示の種類の定数（ppView） || ppViewHandoutMaster || 表示モードの種類「配布資料マスター」。 || ActiveWindow.ViewType = ppViewHandoutMaster
+表示の種類の定数（ppView） || ppViewNotesMaster || 表示モードの種類「ノートマスター」。 || ActiveWindow.ViewType = ppViewNotesMaster
+表示の種類の定数（ppView） || ppViewTitleMaster || 表示モードの種類「タイトルマスター」。 || ActiveWindow.ViewType = ppViewTitleMaster
+表示の種類の定数（ppView） || ppViewThumbnails || 表示モードの種類「サムネイル」。 || ActiveWindow.ViewType = ppViewThumbnails
+表示の種類の定数（ppView） || ppViewMasterThumbnails || 表示モードの種類「マスターのサムネイル」。 || ActiveWindow.ViewType = ppViewMasterThumbnails
+表示の種類の定数（ppView） || ppViewPrintPreview || 表示モードの種類「印刷プレビュー」。 || ActiveWindow.ViewType = ppViewPrintPreview
+スライドショーの定数（ppShow） || ppShowTypeSpeaker || スライドショーの設定値「発表者として使用する（フルスクリーン）」。 || ActivePresentation.SlideShowSettings.ShowType = ppShowTypeSpeaker
+スライドショーの定数（ppShow） || ppShowTypeWindow || スライドショーの設定値「出席者として閲覧する（ウィンドウ）」。 || ActivePresentation.SlideShowSettings.ShowType = ppShowTypeWindow
+スライドショーの定数（ppShow） || ppShowTypeKiosk || スライドショーの設定値「自動プレゼンテーション（フルスクリーン）」。 || ActivePresentation.SlideShowSettings.ShowType = ppShowTypeKiosk
+スライドショーの定数（ppShow） || ppSlideShowManualAdvance || スライドショーの設定値「クリックで切り替える」。 || ActivePresentation.SlideShowSettings.AdvanceMode = ppSlideShowManualAdvance
+スライドショーの定数（ppShow） || ppSlideShowUseSlideTimings || スライドショーの設定値「保存済みのタイミングを使う」。 || ActivePresentation.SlideShowSettings.AdvanceMode = ppSlideShowUseSlideTimings
+スライドショーの定数（ppShow） || ppSlideShowRehearseNewTimings || スライドショーの設定値「リハーサルで新しいタイミングを記録する」。 || ActivePresentation.SlideShowSettings.AdvanceMode = ppSlideShowRehearseNewTimings
+スライドショーの定数（ppShow） || ppShowAll || スライドショーの設定値「すべてのスライドを表示」。 || ActivePresentation.SlideShowSettings.RangeType = ppShowAll
+スライドショーの定数（ppShow） || ppShowSlideRange || スライドショーの設定値「指定した範囲のスライドを表示」。 || ActivePresentation.SlideShowSettings.RangeType = ppShowSlideRange
+スライドショーの定数（ppShow） || ppShowNamedSlideShow || スライドショーの設定値「目的別スライドショーを表示」。 || ActivePresentation.SlideShowSettings.RangeType = ppShowNamedSlideShow
+スライドショーの定数（ppShow） || ppSlideShowRunning || スライドショーの設定値「実行中（スライドショーの状態）」。 || If SlideShowWindows(1).View.State = ppSlideShowRunning Then Debug.Print "該当"
+スライドショーの定数（ppShow） || ppSlideShowPaused || スライドショーの設定値「一時停止中（スライドショーの状態）」。 || If SlideShowWindows(1).View.State = ppSlideShowPaused Then Debug.Print "該当"
+スライドショーの定数（ppShow） || ppSlideShowBlackScreen || スライドショーの設定値「黒い画面（スライドショーの状態）」。 || If SlideShowWindows(1).View.State = ppSlideShowBlackScreen Then Debug.Print "該当"
+スライドショーの定数（ppShow） || ppSlideShowWhiteScreen || スライドショーの設定値「白い画面（スライドショーの状態）」。 || If SlideShowWindows(1).View.State = ppSlideShowWhiteScreen Then Debug.Print "該当"
+スライドショーの定数（ppShow） || ppSlideShowDone || スライドショーの設定値「終了（スライドショーの状態）」。 || If SlideShowWindows(1).View.State = ppSlideShowDone Then Debug.Print "該当"
+スライドショーの定数（ppShow） || ppSlideShowPointerNone || スライドショーの設定値「ポインターなし」。 || SlideShowWindows(1).View.PointerType = ppSlideShowPointerNone
+スライドショーの定数（ppShow） || ppSlideShowPointerArrow || スライドショーの設定値「矢印のポインター」。 || SlideShowWindows(1).View.PointerType = ppSlideShowPointerArrow
+スライドショーの定数（ppShow） || ppSlideShowPointerPen || スライドショーの設定値「ペンのポインター」。 || SlideShowWindows(1).View.PointerType = ppSlideShowPointerPen
+スライドショーの定数（ppShow） || ppSlideShowPointerAlwaysHidden || スライドショーの設定値「常に非表示のポインター」。 || SlideShowWindows(1).View.PointerType = ppSlideShowPointerAlwaysHidden
+スライドショーの定数（ppShow） || ppSlideShowPointerAutoArrow || スライドショーの設定値「自動で表示される矢印」。 || SlideShowWindows(1).View.PointerType = ppSlideShowPointerAutoArrow
+スライドショーの定数（ppShow） || ppSlideShowPointerEraser || スライドショーの設定値「消しゴムのポインター」。 || SlideShowWindows(1).View.PointerType = ppSlideShowPointerEraser
+その他の定数（pp） || ppAlertsNone || PowerPoint VBA の定数「警告を表示しない」。 || Application.DisplayAlerts = ppAlertsNone
+その他の定数（pp） || ppAlertsAll || PowerPoint VBA の定数「すべての警告を表示する」。 || Application.DisplayAlerts = ppAlertsAll
+その他の定数（pp） || ppAutoSizeNone || PowerPoint VBA の定数「自動調整なし」。 || ActivePresentation.Slides(1).Shapes(1).TextFrame.AutoSize = ppAutoSizeNone
+その他の定数（pp） || ppAutoSizeShapeToFitText || PowerPoint VBA の定数「図形をテキストに合わせて調整」。 || ActivePresentation.Slides(1).Shapes(1).TextFrame.AutoSize = ppAutoSizeShapeToFitText
+その他の定数（pp） || ppAutoSizeMixed || PowerPoint VBA の定数「自動調整が混在している状態」。 || ActivePresentation.Slides(1).Shapes(1).TextFrame.AutoSize = ppAutoSizeMixed
+その他の定数（pp） || ppAlignLeft || PowerPoint VBA の定数「左揃え」。 || ActivePresentation.Slides(1).Shapes(1).TextFrame.TextRange.ParagraphFormat.Alignment = ppAlignLeft
+その他の定数（pp） || ppAlignCenter || PowerPoint VBA の定数「中央揃え」。 || ActivePresentation.Slides(1).Shapes(1).TextFrame.TextRange.ParagraphFormat.Alignment = ppAlignCenter
+その他の定数（pp） || ppAlignRight || PowerPoint VBA の定数「右揃え」。 || ActivePresentation.Slides(1).Shapes(1).TextFrame.TextRange.ParagraphFormat.Alignment = ppAlignRight
+その他の定数（pp） || ppAlignJustify || PowerPoint VBA の定数「両端揃え」。 || ActivePresentation.Slides(1).Shapes(1).TextFrame.TextRange.ParagraphFormat.Alignment = ppAlignJustify
+その他の定数（pp） || ppAlignDistribute || PowerPoint VBA の定数「均等割り付け」。 || ActivePresentation.Slides(1).Shapes(1).TextFrame.TextRange.ParagraphFormat.Alignment = ppAlignDistribute
+その他の定数（pp） || ppDefaultStyle || PowerPoint VBA の定数「既定のスタイル」。 || ActivePresentation.SlideMaster.TextStyles(ppDefaultStyle).Levels(1).Font.Size = 24
+その他の定数（pp） || ppTitleStyle || PowerPoint VBA の定数「タイトルのスタイル」。 || ActivePresentation.SlideMaster.TextStyles(ppTitleStyle).Levels(1).Font.Size = 24
+その他の定数（pp） || ppBodyStyle || PowerPoint VBA の定数「本文のスタイル」。 || ActivePresentation.SlideMaster.TextStyles(ppBodyStyle).Levels(1).Font.Size = 24
+その他の定数（pp） || ppPlaceholderTitle || PowerPoint VBA の定数「タイトル」。 || If shp.PlaceholderFormat.Type = ppPlaceholderTitle Then Debug.Print "該当"
+その他の定数（pp） || ppPlaceholderBody || PowerPoint VBA の定数「本文」。 || If shp.PlaceholderFormat.Type = ppPlaceholderBody Then Debug.Print "該当"
+その他の定数（pp） || ppPlaceholderCenterTitle || PowerPoint VBA の定数「中央揃えのタイトル」。 || If shp.PlaceholderFormat.Type = ppPlaceholderCenterTitle Then Debug.Print "該当"
+その他の定数（pp） || ppPlaceholderSubtitle || PowerPoint VBA の定数「サブタイトル」。 || If shp.PlaceholderFormat.Type = ppPlaceholderSubtitle Then Debug.Print "該当"
+その他の定数（pp） || ppPlaceholderVerticalTitle || PowerPoint VBA の定数「縦書きタイトル」。 || If shp.PlaceholderFormat.Type = ppPlaceholderVerticalTitle Then Debug.Print "該当"
+その他の定数（pp） || ppPlaceholderVerticalBody || PowerPoint VBA の定数「縦書き本文」。 || If shp.PlaceholderFormat.Type = ppPlaceholderVerticalBody Then Debug.Print "該当"
+その他の定数（pp） || ppPlaceholderObject || PowerPoint VBA の定数「コンテンツ」。 || If shp.PlaceholderFormat.Type = ppPlaceholderObject Then Debug.Print "該当"
+その他の定数（pp） || ppPlaceholderChart || PowerPoint VBA の定数「グラフ」。 || If shp.PlaceholderFormat.Type = ppPlaceholderChart Then Debug.Print "該当"
+その他の定数（pp） || ppPlaceholderBitmap || PowerPoint VBA の定数「ビットマップ」。 || If shp.PlaceholderFormat.Type = ppPlaceholderBitmap Then Debug.Print "該当"
+その他の定数（pp） || ppPlaceholderMediaClip || PowerPoint VBA の定数「メディアクリップ」。 || If shp.PlaceholderFormat.Type = ppPlaceholderMediaClip Then Debug.Print "該当"
+その他の定数（pp） || ppPlaceholderOrgChart || PowerPoint VBA の定数「組織図」。 || If shp.PlaceholderFormat.Type = ppPlaceholderOrgChart Then Debug.Print "該当"
+その他の定数（pp） || ppPlaceholderTable || PowerPoint VBA の定数「表」。 || If shp.PlaceholderFormat.Type = ppPlaceholderTable Then Debug.Print "該当"
+その他の定数（pp） || ppPlaceholderSlideNumber || PowerPoint VBA の定数「スライド番号」。 || If shp.PlaceholderFormat.Type = ppPlaceholderSlideNumber Then Debug.Print "該当"
+その他の定数（pp） || ppPlaceholderHeader || PowerPoint VBA の定数「ヘッダー」。 || If shp.PlaceholderFormat.Type = ppPlaceholderHeader Then Debug.Print "該当"
+その他の定数（pp） || ppPlaceholderFooter || PowerPoint VBA の定数「フッター」。 || If shp.PlaceholderFormat.Type = ppPlaceholderFooter Then Debug.Print "該当"
+その他の定数（pp） || ppPlaceholderDate || PowerPoint VBA の定数「日付」。 || If shp.PlaceholderFormat.Type = ppPlaceholderDate Then Debug.Print "該当"
+その他の定数（pp） || ppPlaceholderVerticalObject || PowerPoint VBA の定数「縦書きコンテンツ」。 || If shp.PlaceholderFormat.Type = ppPlaceholderVerticalObject Then Debug.Print "該当"
+その他の定数（pp） || ppPlaceholderPicture || PowerPoint VBA の定数「図」。 || If shp.PlaceholderFormat.Type = ppPlaceholderPicture Then Debug.Print "該当"
+その他の定数（pp） || ppMouseClick || PowerPoint VBA の定数「クリックで動作」。 || shp.ActionSettings(ppMouseClick).Action = ppActionNextSlide
+その他の定数（pp） || ppMouseOver || PowerPoint VBA の定数「マウスを重ねたときに動作」。 || shp.ActionSettings(ppMouseOver).Action = ppActionNextSlide
+その他の定数（pp） || ppActionNone || PowerPoint VBA の定数「動作なし」。 || shp.ActionSettings(ppMouseClick).Action = ppActionNone
+その他の定数（pp） || ppActionNextSlide || PowerPoint VBA の定数「次のスライドへ」。 || shp.ActionSettings(ppMouseClick).Action = ppActionNextSlide
+その他の定数（pp） || ppActionPreviousSlide || PowerPoint VBA の定数「前のスライドへ」。 || shp.ActionSettings(ppMouseClick).Action = ppActionPreviousSlide
+その他の定数（pp） || ppActionFirstSlide || PowerPoint VBA の定数「最初のスライドへ」。 || shp.ActionSettings(ppMouseClick).Action = ppActionFirstSlide
+その他の定数（pp） || ppActionLastSlide || PowerPoint VBA の定数「最後のスライドへ」。 || shp.ActionSettings(ppMouseClick).Action = ppActionLastSlide
+その他の定数（pp） || ppActionLastSlideViewed || PowerPoint VBA の定数「最後に表示したスライドへ」。 || shp.ActionSettings(ppMouseClick).Action = ppActionLastSlideViewed
+その他の定数（pp） || ppActionEndShow || PowerPoint VBA の定数「スライドショーの終了」。 || shp.ActionSettings(ppMouseClick).Action = ppActionEndShow
+その他の定数（pp） || ppActionHyperlink || PowerPoint VBA の定数「ハイパーリンク」。 || shp.ActionSettings(ppMouseClick).Action = ppActionHyperlink
+その他の定数（pp） || ppActionRunMacro || PowerPoint VBA の定数「マクロの実行」。 || shp.ActionSettings(ppMouseClick).Action = ppActionRunMacro
+その他の定数（pp） || ppActionRunProgram || PowerPoint VBA の定数「プログラムの実行」。 || shp.ActionSettings(ppMouseClick).Action = ppActionRunProgram
+その他の定数（pp） || ppActionNamedSlideShow || PowerPoint VBA の定数「目的別スライドショーへ」。 || shp.ActionSettings(ppMouseClick).Action = ppActionNamedSlideShow
+その他の定数（pp） || ppActionOLEVerb || PowerPoint VBA の定数「OLE オブジェクトの動作」。 || shp.ActionSettings(ppMouseClick).Action = ppActionOLEVerb
+その他の定数（pp） || ppActionPlay || PowerPoint VBA の定数「再生」。 || shp.ActionSettings(ppMouseClick).Action = ppActionPlay
+その他の定数（pp） || ppWindowNormal || PowerPoint VBA の定数「ウィンドウの状態：標準」。 || ActiveWindow.WindowState = ppWindowNormal
+その他の定数（pp） || ppWindowMinimized || PowerPoint VBA の定数「ウィンドウの状態：最小化」。 || ActiveWindow.WindowState = ppWindowMinimized
+その他の定数（pp） || ppWindowMaximized || PowerPoint VBA の定数「ウィンドウの状態：最大化」。 || ActiveWindow.WindowState = ppWindowMaximized
+その他の定数（pp） || ppPrintOutputSlides || PowerPoint VBA の定数「印刷対象：スライド」。 || ActivePresentation.PrintOptions.OutputType = ppPrintOutputSlides
+その他の定数（pp） || ppPrintOutputOneSlideHandouts || PowerPoint VBA の定数「印刷対象：配布資料（1 スライド）」。 || ActivePresentation.PrintOptions.OutputType = ppPrintOutputOneSlideHandouts
+その他の定数（pp） || ppPrintOutputTwoSlideHandouts || PowerPoint VBA の定数「印刷対象：配布資料（2 スライド）」。 || ActivePresentation.PrintOptions.OutputType = ppPrintOutputTwoSlideHandouts
+その他の定数（pp） || ppPrintOutputThreeSlideHandouts || PowerPoint VBA の定数「印刷対象：配布資料（3 スライド）」。 || ActivePresentation.PrintOptions.OutputType = ppPrintOutputThreeSlideHandouts
+その他の定数（pp） || ppPrintOutputFourSlideHandouts || PowerPoint VBA の定数「印刷対象：配布資料（4 スライド）」。 || ActivePresentation.PrintOptions.OutputType = ppPrintOutputFourSlideHandouts
+その他の定数（pp） || ppPrintOutputSixSlideHandouts || PowerPoint VBA の定数「印刷対象：配布資料（6 スライド）」。 || ActivePresentation.PrintOptions.OutputType = ppPrintOutputSixSlideHandouts
+その他の定数（pp） || ppPrintOutputNineSlideHandouts || PowerPoint VBA の定数「印刷対象：配布資料（9 スライド）」。 || ActivePresentation.PrintOptions.OutputType = ppPrintOutputNineSlideHandouts
+その他の定数（pp） || ppPrintOutputNotesPages || PowerPoint VBA の定数「印刷対象：ノート ページ」。 || ActivePresentation.PrintOptions.OutputType = ppPrintOutputNotesPages
+その他の定数（pp） || ppPrintOutputOutline || PowerPoint VBA の定数「印刷対象：アウトライン」。 || ActivePresentation.PrintOptions.OutputType = ppPrintOutputOutline
+その他の定数（pp） || ppPrintOutputBuildSlides || PowerPoint VBA の定数「印刷対象：アニメーションの段階ごとのスライド」。 || ActivePresentation.PrintOptions.OutputType = ppPrintOutputBuildSlides
+その他の定数（pp） || ppPrintAll || PowerPoint VBA の定数「印刷範囲：すべて」。 || ActivePresentation.PrintOptions.RangeType = ppPrintAll
+その他の定数（pp） || ppPrintSelection || PowerPoint VBA の定数「印刷範囲：選択した部分」。 || ActivePresentation.PrintOptions.RangeType = ppPrintSelection
+その他の定数（pp） || ppPrintCurrent || PowerPoint VBA の定数「印刷範囲：現在のスライド」。 || ActivePresentation.PrintOptions.RangeType = ppPrintCurrent
+その他の定数（pp） || ppPrintSlideRange || PowerPoint VBA の定数「印刷範囲：スライド番号を指定」。 || ActivePresentation.PrintOptions.RangeType = ppPrintSlideRange
+その他の定数（pp） || ppPrintNamedSlideShow || PowerPoint VBA の定数「印刷範囲：目的別スライドショー」。 || ActivePresentation.PrintOptions.RangeType = ppPrintNamedSlideShow
+その他の定数（pp） || ppPrintColor || PowerPoint VBA の定数「カラーで印刷」。 || ActivePresentation.PrintOptions.PrintColorType = ppPrintColor
+その他の定数（pp） || ppPrintBlackAndWhite || PowerPoint VBA の定数「グレースケールで印刷」。 || ActivePresentation.PrintOptions.PrintColorType = ppPrintBlackAndWhite
+その他の定数（pp） || ppPrintPureBlackAndWhite || PowerPoint VBA の定数「単純な白黒で印刷」。 || ActivePresentation.PrintOptions.PrintColorType = ppPrintPureBlackAndWhite
+その他の定数（pp） || ppSlideSizeOnScreen || PowerPoint VBA の定数「スライドのサイズ：画面表示（4:3）」。 || ActivePresentation.PageSetup.SlideSize = ppSlideSizeOnScreen
+その他の定数（pp） || ppSlideSizeOnScreen16x9 || PowerPoint VBA の定数「スライドのサイズ：画面表示（16:9）」。 || ActivePresentation.PageSetup.SlideSize = ppSlideSizeOnScreen16x9
+その他の定数（pp） || ppSlideSizeOnScreen16x10 || PowerPoint VBA の定数「スライドのサイズ：画面表示（16:10）」。 || ActivePresentation.PageSetup.SlideSize = ppSlideSizeOnScreen16x10
+その他の定数（pp） || ppSlideSizeLetterPaper || PowerPoint VBA の定数「スライドのサイズ：レター」。 || ActivePresentation.PageSetup.SlideSize = ppSlideSizeLetterPaper
+その他の定数（pp） || ppSlideSizeA4Paper || PowerPoint VBA の定数「スライドのサイズ：A4」。 || ActivePresentation.PageSetup.SlideSize = ppSlideSizeA4Paper
+その他の定数（pp） || ppSlideSizeA3Paper || PowerPoint VBA の定数「スライドのサイズ：A3」。 || ActivePresentation.PageSetup.SlideSize = ppSlideSizeA3Paper
+その他の定数（pp） || ppSlideSizeB4ISOPaper || PowerPoint VBA の定数「スライドのサイズ：B4（ISO）」。 || ActivePresentation.PageSetup.SlideSize = ppSlideSizeB4ISOPaper
+その他の定数（pp） || ppSlideSizeB5ISOPaper || PowerPoint VBA の定数「スライドのサイズ：B5（ISO）」。 || ActivePresentation.PageSetup.SlideSize = ppSlideSizeB5ISOPaper
+その他の定数（pp） || ppSlideSizeB4JISPaper || PowerPoint VBA の定数「スライドのサイズ：B4（JIS）」。 || ActivePresentation.PageSetup.SlideSize = ppSlideSizeB4JISPaper
+その他の定数（pp） || ppSlideSizeB5JISPaper || PowerPoint VBA の定数「スライドのサイズ：B5（JIS）」。 || ActivePresentation.PageSetup.SlideSize = ppSlideSizeB5JISPaper
+その他の定数（pp） || ppSlideSizeHagakiCard || PowerPoint VBA の定数「スライドのサイズ：はがき」。 || ActivePresentation.PageSetup.SlideSize = ppSlideSizeHagakiCard
+その他の定数（pp） || ppSlideSize35MM || PowerPoint VBA の定数「スライドのサイズ：35 mm スライド」。 || ActivePresentation.PageSetup.SlideSize = ppSlideSize35MM
+その他の定数（pp） || ppSlideSizeOverhead || PowerPoint VBA の定数「スライドのサイズ：オーバーヘッド」。 || ActivePresentation.PageSetup.SlideSize = ppSlideSizeOverhead
+その他の定数（pp） || ppSlideSizeBanner || PowerPoint VBA の定数「スライドのサイズ：バナー」。 || ActivePresentation.PageSetup.SlideSize = ppSlideSizeBanner
+その他の定数（pp） || ppSlideSizeCustom || PowerPoint VBA の定数「スライドのサイズ：ユーザー設定」。 || ActivePresentation.PageSetup.SlideSize = ppSlideSizeCustom
+その他の定数（pp） || ppSlideSizeLedgerPaper || PowerPoint VBA の定数「スライドのサイズ：レジャー」。 || ActivePresentation.PageSetup.SlideSize = ppSlideSizeLedgerPaper

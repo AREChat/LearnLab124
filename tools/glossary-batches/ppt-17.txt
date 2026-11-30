@@ -1,0 +1,242 @@
+# PowerPoint 第17回：アニメーション（Effect・Sequence・msoAnimEffect）と画面切り替え定数
+PowerPoint VBA（アニメーション） || TimeLine.MainSequence || スライドのメインのアニメーションの順序（Sequence）。 || Debug.Print ActivePresentation.Slides(1).TimeLine.MainSequence.Count
+PowerPoint VBA（アニメーション） || TimeLine.InteractiveSequences || クリックなどのトリガーで動くアニメーションの順序の集まり。 || Debug.Print ActivePresentation.Slides(1).TimeLine.InteractiveSequences.Count
+PowerPoint VBA（アニメーション） || InteractiveSequences.Add || トリガー用のアニメーションの順序を追加する。 || Set seq = ActivePresentation.Slides(1).TimeLine.InteractiveSequences.Add
+PowerPoint VBA（アニメーション） || Sequence.AddEffect || 図形にアニメーション効果を追加する。 || Set eff = ActivePresentation.Slides(1).TimeLine.MainSequence.AddEffect(shp, msoAnimEffectFade, , msoAnimTriggerOnPageClick)
+PowerPoint VBA（アニメーション） || Sequence.Count || アニメーション効果の数。 || Debug.Print ActivePresentation.Slides(1).TimeLine.MainSequence.Count
+PowerPoint VBA（アニメーション） || Sequence.Item || 番号を指定してアニメーション効果を取り出す。 || Set eff = ActivePresentation.Slides(1).TimeLine.MainSequence.Item(1)
+PowerPoint VBA（アニメーション） || Sequence.Clone || アニメーション効果を複製する。 || Set eff2 = ActivePresentation.Slides(1).TimeLine.MainSequence.Clone(eff)
+PowerPoint VBA（アニメーション） || Sequence.ConvertToBuildLevel || テキストのアニメーションを段落のレベルごとに変換する。 || Set eff = seq.ConvertToBuildLevel(eff, msoAnimateTextByFirstLevel)
+PowerPoint VBA（アニメーション） || Sequence.ConvertToAfterEffect || アニメーション後の動作（非表示にするなど）を設定する。 || seq.ConvertToAfterEffect eff, msoAnimEffectAfterHold, msoFalse
+PowerPoint VBA（アニメーション） || Sequence.ConvertToAnimateBackground || 図形の背景もアニメーションさせる設定にする。 || seq.ConvertToAnimateBackground eff, msoTrue
+PowerPoint VBA（アニメーション） || Sequence.ConvertToAnimateInReverse || テキストを逆順にアニメーションさせる設定にする。 || seq.ConvertToAnimateInReverse eff, msoTrue
+PowerPoint VBA（アニメーション） || Sequence.ConvertToTextUnitEffect || アニメーションの単位を段落単語、文字から選ぶ。 || seq.ConvertToTextUnitEffect eff, msoAnimTextUnitEffectByWord
+PowerPoint VBA（アニメーション） || Sequence.AddTriggerEffect || 図形をクリックしたときに動くアニメーション効果を追加する。 || seq.AddTriggerEffect shp, msoAnimEffectFade, msoAnimTriggerOnShapeClick, trigShp
+PowerPoint VBA（アニメーション） || Sequence.FindFirstAnimationFor || 指定した図形で最初のアニメーション効果を探す。 || Set eff = seq.FindFirstAnimationFor(shp)
+PowerPoint VBA（アニメーション） || Effect.EffectType || アニメーション効果の種類（MsoAnimEffect）。 || eff.EffectType = msoAnimEffectFly
+PowerPoint VBA（アニメーション） || Effect.Shape || アニメーションを設定した図形。 || Debug.Print eff.Shape.Name
+PowerPoint VBA（アニメーション） || Effect.Timing || 開始方法・時間・遅延などのタイミング設定。 || eff.Timing.Duration = 1
+PowerPoint VBA（アニメーション） || Effect.EffectInformation || 効果の詳細（テキストの扱いなど）の情報。 || Debug.Print eff.EffectInformation.BuildByLevelEffect
+PowerPoint VBA（アニメーション） || Effect.EffectParameters || 効果の方向や色などの詳細設定。 || eff.EffectParameters.Direction = msoAnimDirectionLeft
+PowerPoint VBA（アニメーション） || Effect.Exit || 効果が終了（退場）効果かどうか。 || eff.Exit = msoTrue
+PowerPoint VBA（アニメーション） || Effect.Index || アニメーションの順序の中での位置の番号。 || Debug.Print eff.Index
+PowerPoint VBA（アニメーション） || Effect.Behaviors || 効果に含まれる動作（Behavior）の集まり。 || Debug.Print eff.Behaviors.Count
+PowerPoint VBA（アニメーション） || Effect.Paragraph || テキストアニメーションが対象にしている段落の番号。 || Debug.Print eff.Paragraph
+PowerPoint VBA（アニメーション） || Effect.Delete || アニメーション効果を削除する。 || eff.Delete
+PowerPoint VBA（アニメーション） || Effect.MoveTo || アニメーションの順序を指定した位置へ移動する。 || eff.MoveTo 1
+PowerPoint VBA（アニメーション） || Effect.MoveBefore || 指定した効果の前へ移動する。 || eff.MoveBefore seq(1)
+PowerPoint VBA（アニメーション） || Effect.MoveAfter || 指定した効果の後ろへ移動する。 || eff.MoveAfter seq(2)
+PowerPoint VBA（アニメーション） || Timing.TriggerType || アニメーションの開始方法（クリック時・直前・直後など）。 || eff.Timing.TriggerType = msoAnimTriggerAfterPrevious
+PowerPoint VBA（アニメーション） || Timing.Duration || アニメーションの継続時間（秒）。 || eff.Timing.Duration = 0.75
+PowerPoint VBA（アニメーション） || Timing.TriggerDelayTime || アニメーションを開始するまでの遅延時間（秒）。 || eff.Timing.TriggerDelayTime = 0.5
+PowerPoint VBA（アニメーション） || Timing.RepeatCount || アニメーションの繰り返し回数。 || eff.Timing.RepeatCount = 3
+PowerPoint VBA（アニメーション） || Timing.RepeatDuration || アニメーションを繰り返す合計時間（秒）。 || eff.Timing.RepeatDuration = 5
+PowerPoint VBA（アニメーション） || Timing.SmoothStart || 動き出しをなめらかにするかどうか。 || eff.Timing.SmoothStart = msoTrue
+PowerPoint VBA（アニメーション） || Timing.SmoothEnd || 終わりをなめらかにするかどうか。 || eff.Timing.SmoothEnd = msoTrue
+PowerPoint VBA（アニメーション） || Timing.AutoReverse || 終わった後に逆再生するかどうか。 || eff.Timing.AutoReverse = msoTrue
+PowerPoint VBA（アニメーション） || Timing.Speed || アニメーションの速度（倍率）。 || eff.Timing.Speed = 2
+PowerPoint VBA（アニメーション） || Timing.TriggerShape || トリガーとして使う図形。 || eff.Timing.TriggerShape = trigShp
+PowerPoint VBA（アニメーション） || Timing.Rewind || アニメーションの終了時に最初の状態へ戻すかどうか。 || eff.Timing.Rewind = msoTrue
+PowerPoint VBA（アニメーション） || Timing.BounceEnd || 終わりの動きにバウンド効果を付けるかどうか。 || eff.Timing.BounceEnd = msoTrue
+PowerPoint VBA（アニメーション） || EffectInformation.AfterEffect || アニメーション終了後の動作（そのまま・非表示など）。 || eff.EffectInformation.AfterEffect
+PowerPoint VBA（アニメーション） || EffectInformation.AnimateBackground || 図形の背景もアニメーションさせるかどうか。 || Debug.Print eff.EffectInformation.AnimateBackground
+PowerPoint VBA（アニメーション） || EffectInformation.AnimateTextInReverse || テキストを逆順にアニメーションさせるかどうか。 || Debug.Print eff.EffectInformation.AnimateTextInReverse
+PowerPoint VBA（アニメーション） || EffectInformation.BuildByLevelEffect || テキストをレベルごとにアニメーションさせる設定。 || Debug.Print eff.EffectInformation.BuildByLevelEffect
+PowerPoint VBA（アニメーション） || EffectInformation.TextUnitEffect || テキストのアニメーション単位（段落・単語・文字）。 || Debug.Print eff.EffectInformation.TextUnitEffect
+PowerPoint VBA（アニメーション） || EffectInformation.PlaySettings || メディアの再生設定。 || Debug.Print eff.EffectInformation.PlaySettings.PlayOnEntire
+PowerPoint VBA（アニメーション） || EffectParameters.Direction || 効果の方向。 || eff.EffectParameters.Direction = msoAnimDirectionUp
+PowerPoint VBA（アニメーション） || EffectParameters.Size || 効果の拡大率。 || eff.EffectParameters.Size = 2
+PowerPoint VBA（アニメーション） || EffectParameters.Color2 || 効果で使う 2 番目の色。 || eff.EffectParameters.Color2.RGB = RGB(255, 0, 0)
+PowerPoint VBA（アニメーション） || EffectParameters.Amount || 効果の量（回転角度など）。 || eff.EffectParameters.Amount = 90
+PowerPoint VBA（アニメーション） || EffectParameters.Relative || 効果の量を相対値にするかどうか。 || eff.EffectParameters.Relative = msoTrue
+PowerPoint VBA（アニメーション） || EffectParameters.FontBold || フォントの強調効果で太字にするかどうか。 || eff.EffectParameters.FontBold = msoTrue
+PowerPoint VBA（アニメーション） || AnimationBehavior.Type || 動作（Behavior）の種類（移動・回転・拡大縮小など）。 || Debug.Print eff.Behaviors(1).Type
+PowerPoint VBA（アニメーション） || AnimationBehavior.MotionEffect || 移動の動作を扱うオブジェクト。 || eff.Behaviors(1).MotionEffect.Path = "M 0 0 L 0.2 0 E"
+PowerPoint VBA（アニメーション） || MotionEffect.Path || 軌跡を表す文字列。 || eff.Behaviors(1).MotionEffect.Path = "M 0 0 L 0.2 0 E"
+PowerPoint VBA（アニメーション） || AnimationBehavior.RotationEffect || 回転の動作を扱うオブジェクト。 || eff.Behaviors.Add(msoAnimTypeRotation).RotationEffect.By = 90
+PowerPoint VBA（アニメーション） || AnimationBehavior.ScaleEffect || 拡大縮小の動作を扱うオブジェクト。 || eff.Behaviors.Add(msoAnimTypeScale).ScaleEffect.ByX = 150
+PowerPoint VBA（アニメーション） || AnimationBehavior.ColorEffect || 色の変化の動作を扱うオブジェクト。 || eff.Behaviors.Add(msoAnimTypeColor)
+PowerPoint VBA（アニメーション） || AnimationBehavior.PropertyEffect || 図形のプロパティを変化させる動作。 || eff.Behaviors.Add(msoAnimTypeProperty).PropertyEffect.Property = msoAnimShapeWidth
+PowerPoint VBA（アニメーション） || AnimationBehaviors.Add || 効果に新しい動作を追加する。 || eff.Behaviors.Add msoAnimTypeMotion
+PowerPoint VBA（アニメーション） || msoAnimTypeMotion || 動作の種類「移動」。 || eff.Behaviors.Add msoAnimTypeMotion
+PowerPoint VBA（アニメーション） || msoAnimTypeRotation || 動作の種類「回転」。 || eff.Behaviors.Add msoAnimTypeRotation
+PowerPoint VBA（アニメーション） || msoAnimTypeScale || 動作の種類「拡大縮小」。 || eff.Behaviors.Add msoAnimTypeScale
+PowerPoint VBA（アニメーション） || msoAnimTypeColor || 動作の種類「色」。 || eff.Behaviors.Add msoAnimTypeColor
+PowerPoint VBA（アニメーション） || msoAnimTypeProperty || 動作の種類「プロパティ」。 || eff.Behaviors.Add msoAnimTypeProperty
+PowerPoint VBA（アニメーション） || msoAnimTypeCommand || 動作の種類「コマンド」。 || eff.Behaviors.Add msoAnimTypeCommand
+PowerPoint VBA（アニメーション） || msoAnimTypeFilter || 動作の種類「フィルター」。 || eff.Behaviors.Add msoAnimTypeFilter
+PowerPoint VBA（アニメーション） || msoAnimTypeSet || 動作の種類「設定（値を即座に変更）」。 || eff.Behaviors.Add msoAnimTypeSet
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimTriggerOnPageClick || アニメーションの開始方法「クリック時」。 || eff.Timing.TriggerType = msoAnimTriggerOnPageClick
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimTriggerWithPrevious || アニメーションの開始方法「直前の動作と同時」。 || eff.Timing.TriggerType = msoAnimTriggerWithPrevious
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimTriggerAfterPrevious || アニメーションの開始方法「直前の動作の後」。 || eff.Timing.TriggerType = msoAnimTriggerAfterPrevious
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimTriggerOnShapeClick || アニメーションの開始方法「図形をクリックしたとき」。 || eff.Timing.TriggerType = msoAnimTriggerOnShapeClick
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimTriggerOnMediaBookmark || アニメーションの開始方法「メディアのブックマークの位置」。 || eff.Timing.TriggerType = msoAnimTriggerOnMediaBookmark
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimTriggerNone || アニメーションの開始方法「なし」。 || eff.Timing.TriggerType = msoAnimTriggerNone
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimEffectAfterFreeze || アニメーション後の動作「そのままにする」。 || seq.ConvertToAfterEffect eff, msoAnimEffectAfterFreeze, msoFalse
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimEffectAfterHold || アニメーション後の動作「非表示にしない」。 || seq.ConvertToAfterEffect eff, msoAnimEffectAfterHold, msoFalse
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimEffectAfterRemove || アニメーション後の動作「アニメーション後に非表示にする」。 || seq.ConvertToAfterEffect eff, msoAnimEffectAfterRemove, msoFalse
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimTextUnitEffectByParagraph || テキストのアニメーションの単位「段落ごと」。 || seq.ConvertToTextUnitEffect eff, msoAnimTextUnitEffectByParagraph
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimTextUnitEffectByCharacter || テキストのアニメーションの単位「文字ごと」。 || seq.ConvertToTextUnitEffect eff, msoAnimTextUnitEffectByCharacter
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimTextUnitEffectByWord || テキストのアニメーションの単位「単語ごと」。 || seq.ConvertToTextUnitEffect eff, msoAnimTextUnitEffectByWord
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimateLevelNone || アニメーションの対象レベル「レベルなし」。 || seq.ConvertToBuildLevel eff, msoAnimateLevelNone
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimateTextByAllLevels || アニメーションの対象レベル「すべてのレベル」。 || seq.ConvertToBuildLevel eff, msoAnimateTextByAllLevels
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimateTextByFirstLevel || アニメーションの対象レベル「第 1 レベル」。 || seq.ConvertToBuildLevel eff, msoAnimateTextByFirstLevel
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimateTextBySecondLevel || アニメーションの対象レベル「第 2 レベル」。 || seq.ConvertToBuildLevel eff, msoAnimateTextBySecondLevel
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimateTextByThirdLevel || アニメーションの対象レベル「第 3 レベル」。 || seq.ConvertToBuildLevel eff, msoAnimateTextByThirdLevel
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimateChartAllAtOnce || アニメーションの対象レベル「グラフ全体を同時に」。 || seq.ConvertToBuildLevel eff, msoAnimateChartAllAtOnce
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimateChartByCategory || アニメーションの対象レベル「グラフを項目別に」。 || seq.ConvertToBuildLevel eff, msoAnimateChartByCategory
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimateChartBySeries || アニメーションの対象レベル「グラフを系列別に」。 || seq.ConvertToBuildLevel eff, msoAnimateChartBySeries
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimateChartByCategoryElements || アニメーションの対象レベル「グラフを項目の要素別に」。 || seq.ConvertToBuildLevel eff, msoAnimateChartByCategoryElements
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimateChartBySeriesElements || アニメーションの対象レベル「グラフを系列の要素別に」。 || seq.ConvertToBuildLevel eff, msoAnimateChartBySeriesElements
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimateDiagramAllAtOnce || アニメーションの対象レベル「図表全体を同時に」。 || seq.ConvertToBuildLevel eff, msoAnimateDiagramAllAtOnce
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimateDiagramClockwise || アニメーションの対象レベル「図表を時計回りに」。 || seq.ConvertToBuildLevel eff, msoAnimateDiagramClockwise
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimateDiagramCounterClockwise || アニメーションの対象レベル「図表を反時計回りに」。 || seq.ConvertToBuildLevel eff, msoAnimateDiagramCounterClockwise
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimateDiagramInOutFromCenter || アニメーションの対象レベル「図表を中心から外側へ」。 || seq.ConvertToBuildLevel eff, msoAnimateDiagramInOutFromCenter
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimateDiagramOutInFromCenter || アニメーションの対象レベル「図表を外側から中心へ」。 || seq.ConvertToBuildLevel eff, msoAnimateDiagramOutInFromCenter
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimateDiagramUpFromBottom || アニメーションの対象レベル「図表を下から上へ」。 || seq.ConvertToBuildLevel eff, msoAnimateDiagramUpFromBottom
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimateDiagramDownFromTop || アニメーションの対象レベル「図表を上から下へ」。 || seq.ConvertToBuildLevel eff, msoAnimateDiagramDownFromTop
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionNone || アニメーションの方向「なし」。 || eff.EffectParameters.Direction = msoAnimDirectionNone
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionUp || アニメーションの方向「上」。 || eff.EffectParameters.Direction = msoAnimDirectionUp
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionRight || アニメーションの方向「右」。 || eff.EffectParameters.Direction = msoAnimDirectionRight
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionDown || アニメーションの方向「下」。 || eff.EffectParameters.Direction = msoAnimDirectionDown
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionLeft || アニメーションの方向「左」。 || eff.EffectParameters.Direction = msoAnimDirectionLeft
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionNorth || アニメーションの方向「北（上）」。 || eff.EffectParameters.Direction = msoAnimDirectionNorth
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionNorthEast || アニメーションの方向「北東（右上）」。 || eff.EffectParameters.Direction = msoAnimDirectionNorthEast
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionEast || アニメーションの方向「東（右）」。 || eff.EffectParameters.Direction = msoAnimDirectionEast
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionSouthEast || アニメーションの方向「南東（右下）」。 || eff.EffectParameters.Direction = msoAnimDirectionSouthEast
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionSouth || アニメーションの方向「南（下）」。 || eff.EffectParameters.Direction = msoAnimDirectionSouth
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionSouthWest || アニメーションの方向「南西（左下）」。 || eff.EffectParameters.Direction = msoAnimDirectionSouthWest
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionWest || アニメーションの方向「西（左）」。 || eff.EffectParameters.Direction = msoAnimDirectionWest
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionNorthWest || アニメーションの方向「北西（左上）」。 || eff.EffectParameters.Direction = msoAnimDirectionNorthWest
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionUpLeft || アニメーションの方向「左上」。 || eff.EffectParameters.Direction = msoAnimDirectionUpLeft
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionUpRight || アニメーションの方向「右上」。 || eff.EffectParameters.Direction = msoAnimDirectionUpRight
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionDownRight || アニメーションの方向「右下」。 || eff.EffectParameters.Direction = msoAnimDirectionDownRight
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionDownLeft || アニメーションの方向「左下」。 || eff.EffectParameters.Direction = msoAnimDirectionDownLeft
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionTop || アニメーションの方向「上端」。 || eff.EffectParameters.Direction = msoAnimDirectionTop
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionBottom || アニメーションの方向「下端」。 || eff.EffectParameters.Direction = msoAnimDirectionBottom
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionTopLeft || アニメーションの方向「左上端」。 || eff.EffectParameters.Direction = msoAnimDirectionTopLeft
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionTopRight || アニメーションの方向「右上端」。 || eff.EffectParameters.Direction = msoAnimDirectionTopRight
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionBottomRight || アニメーションの方向「右下端」。 || eff.EffectParameters.Direction = msoAnimDirectionBottomRight
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionBottomLeft || アニメーションの方向「左下端」。 || eff.EffectParameters.Direction = msoAnimDirectionBottomLeft
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionHorizontal || アニメーションの方向「水平」。 || eff.EffectParameters.Direction = msoAnimDirectionHorizontal
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionVertical || アニメーションの方向「垂直」。 || eff.EffectParameters.Direction = msoAnimDirectionVertical
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionAcross || アニメーションの方向「横断」。 || eff.EffectParameters.Direction = msoAnimDirectionAcross
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionIn || アニメーションの方向「内側へ」。 || eff.EffectParameters.Direction = msoAnimDirectionIn
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionOut || アニメーションの方向「外側へ」。 || eff.EffectParameters.Direction = msoAnimDirectionOut
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionClockwise || アニメーションの方向「時計回り」。 || eff.EffectParameters.Direction = msoAnimDirectionClockwise
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionCounterclockwise || アニメーションの方向「反時計回り」。 || eff.EffectParameters.Direction = msoAnimDirectionCounterclockwise
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionHorizontalIn || アニメーションの方向「水平（内側）」。 || eff.EffectParameters.Direction = msoAnimDirectionHorizontalIn
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionHorizontalOut || アニメーションの方向「水平（外側）」。 || eff.EffectParameters.Direction = msoAnimDirectionHorizontalOut
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionVerticalIn || アニメーションの方向「垂直（内側）」。 || eff.EffectParameters.Direction = msoAnimDirectionVerticalIn
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionVerticalOut || アニメーションの方向「垂直（外側）」。 || eff.EffectParameters.Direction = msoAnimDirectionVerticalOut
+アニメーションの定数（msoAnimTrigger・方向） || msoAnimDirectionCenter || アニメーションの方向「中央」。 || eff.EffectParameters.Direction = msoAnimDirectionCenter
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectAppear || アニメーション効果「アピール（Appear）」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectAppear, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectFly || アニメーション効果「スライドイン（Fly）」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectFly, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectBlinds || アニメーション効果「ブラインド（Blinds）」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectBlinds, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectBox || アニメーション効果「ボックス（Box）」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectBox, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectCheckerboard || アニメーション効果「チェッカーボード（Checkerboard）」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectCheckerboard, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectCircle || アニメーション効果「Circle」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectCircle, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectCrawl || アニメーション効果「Crawl」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectCrawl, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectDiamond || アニメーション効果「ひし形（Diamond）」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectDiamond, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectDissolve || アニメーション効果「ディゾルブ（Dissolve）」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectDissolve, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectFade || アニメーション効果「フェード（Fade）」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectFade, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectFlash || アニメーション効果「Flash」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectFlash, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectPeek || アニメーション効果「Peek」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectPeek, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectPlus || アニメーション効果「Plus」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectPlus, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectRandomBars || アニメーション効果「Random Bars」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectRandomBars, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectSpiral || アニメーション効果「Spiral」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectSpiral, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectSplit || アニメーション効果「Split」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectSplit, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectStretch || アニメーション効果「Stretch」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectStretch, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectStrips || アニメーション効果「Strips」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectStrips, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectSwivel || アニメーション効果「スイベル（Swivel）」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectSwivel, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectWedge || アニメーション効果「Wedge」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectWedge, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectWheel || アニメーション効果「ホイール（Wheel）」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectWheel, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectWipe || アニメーション効果「ワイプ（Wipe）」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectWipe, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectZoom || アニメーション効果「ズーム（Zoom）」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectZoom, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectRandomEffects || アニメーション効果「Random Effects」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectRandomEffects, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectBoomerang || アニメーション効果「ブーメラン（Boomerang）」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectBoomerang, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectBounce || アニメーション効果「バウンド（Bounce）」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectBounce, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectCredits || アニメーション効果「Credits」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectCredits, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectEaseIn || アニメーション効果「Ease In」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectEaseIn, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectFloat || アニメーション効果「フロート（Float）」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectFloat, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectGrowAndTurn || アニメーション効果「Grow & Turn」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectGrowAndTurn, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectLightSpeed || アニメーション効果「Light Speed」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectLightSpeed, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectPinwheel || アニメーション効果「Pinwheel」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectPinwheel, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectRiseUp || アニメーション効果「Rise Up」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectRiseUp, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectSwish || アニメーション効果「Swish」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectSwish, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectThinLine || アニメーション効果「Thin Line」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectThinLine, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectUnfold || アニメーション効果「Unfold」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectUnfold, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectWhip || アニメーション効果「Whip」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectWhip, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectAscend || アニメーション効果「Ascend」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectAscend, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectCenterRevolve || アニメーション効果「Center Revolve」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectCenterRevolve, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectFadedSwivel || アニメーション効果「Faded Swivel」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectFadedSwivel, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectDescend || アニメーション効果「Descend」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectDescend, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectSling || アニメーション効果「Sling」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectSling, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectSpinner || アニメーション効果「Spinner」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectSpinner, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectCompress || アニメーション効果「Compress」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectCompress, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectZip || アニメーション効果「Zip」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectZip, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectArcUp || アニメーション効果「Arc Up」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectArcUp, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectFadedZoom || アニメーション効果「Faded Zoom」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectFadedZoom, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectGlide || アニメーション効果「Glide」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectGlide, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectExpand || アニメーション効果「Expand」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectExpand, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectFlip || アニメーション効果「Flip」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectFlip, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectPulse || アニメーション効果「パルス（Pulse）」を表す定数。主に強調の効果として使う。 || Set eff = seq.AddEffect(shp, msoAnimEffectPulse, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectTeeter || アニメーション効果「Teeter」を表す定数。主に強調の効果として使う。 || Set eff = seq.AddEffect(shp, msoAnimEffectTeeter, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectSpin || アニメーション効果「スピン（Spin）」を表す定数。主に強調の効果として使う。 || Set eff = seq.AddEffect(shp, msoAnimEffectSpin, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectGrowShrink || アニメーション効果「Grow/Shrink」を表す定数。主に強調の効果として使う。 || Set eff = seq.AddEffect(shp, msoAnimEffectGrowShrink, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectTransparency || アニメーション効果「Transparency」を表す定数。主に強調の効果として使う。 || Set eff = seq.AddEffect(shp, msoAnimEffectTransparency, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectDarken || アニメーション効果「Darken」を表す定数。主に強調の効果として使う。 || Set eff = seq.AddEffect(shp, msoAnimEffectDarken, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectLighten || アニメーション効果「Lighten」を表す定数。主に強調の効果として使う。 || Set eff = seq.AddEffect(shp, msoAnimEffectLighten, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectDesaturate || アニメーション効果「Desaturate」を表す定数。主に強調の効果として使う。 || Set eff = seq.AddEffect(shp, msoAnimEffectDesaturate, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectComplementaryColor || アニメーション効果「Complementary Color」を表す定数。主に強調の効果として使う。 || Set eff = seq.AddEffect(shp, msoAnimEffectComplementaryColor, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectContrastingColor || アニメーション効果「Contrasting Color」を表す定数。主に強調の効果として使う。 || Set eff = seq.AddEffect(shp, msoAnimEffectContrastingColor, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectColorBlend || アニメーション効果「Color Blend」を表す定数。主に強調の効果として使う。 || Set eff = seq.AddEffect(shp, msoAnimEffectColorBlend, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectColorWave || アニメーション効果「Color Wave」を表す定数。主に強調の効果として使う。 || Set eff = seq.AddEffect(shp, msoAnimEffectColorWave, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectFlashBulb || アニメーション効果「Flash Bulb」を表す定数。主に強調の効果として使う。 || Set eff = seq.AddEffect(shp, msoAnimEffectFlashBulb, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectFlashOnce || アニメーション効果「Flash Once」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectFlashOnce, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectShimmer || アニメーション効果「Shimmer」を表す定数。主に強調の効果として使う。 || Set eff = seq.AddEffect(shp, msoAnimEffectShimmer, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectBlast || アニメーション効果「Blast」を表す定数。主に強調の効果として使う。 || Set eff = seq.AddEffect(shp, msoAnimEffectBlast, , msoAnimTriggerOnPageClick)
+アニメーション効果の種類（msoAnimEffect） || msoAnimEffectCustom || アニメーション効果の種類「ユーザー設定」を表す定数。 || Set eff = seq.AddEffect(shp, msoAnimEffectCustom, , msoAnimTriggerOnPageClick)
+画面切り替えの定数（ppEffect） || ppEffectNone || 画面切り替えの効果「なし」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectNone
+画面切り替えの定数（ppEffect） || ppEffectCut || 画面切り替えの効果「カット」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectCut
+画面切り替えの定数（ppEffect） || ppEffectCutThroughBlack || 画面切り替えの効果「黒いスクリーンを通してカット」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectCutThroughBlack
+画面切り替えの定数（ppEffect） || ppEffectRandom || 画面切り替えの効果「ランダム」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectRandom
+画面切り替えの定数（ppEffect） || ppEffectBlindsHorizontal || 画面切り替えの効果「ブラインド（横）」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectBlindsHorizontal
+画面切り替えの定数（ppEffect） || ppEffectBlindsVertical || 画面切り替えの効果「ブラインド（縦）」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectBlindsVertical
+画面切り替えの定数（ppEffect） || ppEffectCheckerboardAcross || 画面切り替えの効果「チェッカーボード（横）」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectCheckerboardAcross
+画面切り替えの定数（ppEffect） || ppEffectCheckerboardDown || 画面切り替えの効果「チェッカーボード（縦）」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectCheckerboardDown
+画面切り替えの定数（ppEffect） || ppEffectCoverLeft || 画面切り替えの効果「左へ覆う」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectCoverLeft
+画面切り替えの定数（ppEffect） || ppEffectCoverUp || 画面切り替えの効果「上へ覆う」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectCoverUp
+画面切り替えの定数（ppEffect） || ppEffectCoverRight || 画面切り替えの効果「右へ覆う」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectCoverRight
+画面切り替えの定数（ppEffect） || ppEffectCoverDown || 画面切り替えの効果「下へ覆う」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectCoverDown
+画面切り替えの定数（ppEffect） || ppEffectCoverLeftUp || 画面切り替えの効果「左上へ覆う」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectCoverLeftUp
+画面切り替えの定数（ppEffect） || ppEffectCoverRightUp || 画面切り替えの効果「右上へ覆う」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectCoverRightUp
+画面切り替えの定数（ppEffect） || ppEffectCoverLeftDown || 画面切り替えの効果「左下へ覆う」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectCoverLeftDown
+画面切り替えの定数（ppEffect） || ppEffectCoverRightDown || 画面切り替えの効果「右下へ覆う」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectCoverRightDown
+画面切り替えの定数（ppEffect） || ppEffectDissolve || 画面切り替えの効果「ディゾルブ」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectDissolve
+画面切り替えの定数（ppEffect） || ppEffectFade || 画面切り替えの効果「フェード」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectFade
+画面切り替えの定数（ppEffect） || ppEffectFadeSmoothly || 画面切り替えの効果「スムーズなフェード」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectFadeSmoothly
+画面切り替えの定数（ppEffect） || ppEffectUncoverLeft || 画面切り替えの効果「左へ表示」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectUncoverLeft
+画面切り替えの定数（ppEffect） || ppEffectUncoverUp || 画面切り替えの効果「上へ表示」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectUncoverUp
+画面切り替えの定数（ppEffect） || ppEffectUncoverRight || 画面切り替えの効果「右へ表示」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectUncoverRight
+画面切り替えの定数（ppEffect） || ppEffectUncoverDown || 画面切り替えの効果「下へ表示」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectUncoverDown
+画面切り替えの定数（ppEffect） || ppEffectUncoverLeftUp || 画面切り替えの効果「左上へ表示」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectUncoverLeftUp
+画面切り替えの定数（ppEffect） || ppEffectUncoverRightUp || 画面切り替えの効果「右上へ表示」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectUncoverRightUp
+画面切り替えの定数（ppEffect） || ppEffectUncoverLeftDown || 画面切り替えの効果「左下へ表示」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectUncoverLeftDown
+画面切り替えの定数（ppEffect） || ppEffectUncoverRightDown || 画面切り替えの効果「右下へ表示」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectUncoverRightDown
+画面切り替えの定数（ppEffect） || ppEffectRandomBarsHorizontal || 画面切り替えの効果「ランダムなバー（横）」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectRandomBarsHorizontal
+画面切り替えの定数（ppEffect） || ppEffectRandomBarsVertical || 画面切り替えの効果「ランダムなバー（縦）」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectRandomBarsVertical
+画面切り替えの定数（ppEffect） || ppEffectStripsUpLeft || 画面切り替えの効果「左上へ斜めのストリップ」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectStripsUpLeft
+画面切り替えの定数（ppEffect） || ppEffectStripsUpRight || 画面切り替えの効果「右上へ斜めのストリップ」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectStripsUpRight
+画面切り替えの定数（ppEffect） || ppEffectStripsDownLeft || 画面切り替えの効果「左下へ斜めのストリップ」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectStripsDownLeft
+画面切り替えの定数（ppEffect） || ppEffectStripsDownRight || 画面切り替えの効果「右下へ斜めのストリップ」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectStripsDownRight
+画面切り替えの定数（ppEffect） || ppEffectWipeLeft || 画面切り替えの効果「左へワイプ」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectWipeLeft
+画面切り替えの定数（ppEffect） || ppEffectWipeUp || 画面切り替えの効果「上へワイプ」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectWipeUp
+画面切り替えの定数（ppEffect） || ppEffectWipeRight || 画面切り替えの効果「右へワイプ」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectWipeRight
+画面切り替えの定数（ppEffect） || ppEffectWipeDown || 画面切り替えの効果「下へワイプ」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectWipeDown
+画面切り替えの定数（ppEffect） || ppEffectBoxOut || 画面切り替えの効果「ボックス（外側へ）」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectBoxOut
+画面切り替えの定数（ppEffect） || ppEffectBoxIn || 画面切り替えの効果「ボックス（内側へ）」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectBoxIn
+画面切り替えの定数（ppEffect） || ppEffectSplitHorizontalOut || 画面切り替えの効果「水平方向に外側へ分割」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectSplitHorizontalOut
+画面切り替えの定数（ppEffect） || ppEffectSplitHorizontalIn || 画面切り替えの効果「水平方向に内側へ分割」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectSplitHorizontalIn
+画面切り替えの定数（ppEffect） || ppEffectSplitVerticalOut || 画面切り替えの効果「垂直方向に外側へ分割」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectSplitVerticalOut
+画面切り替えの定数（ppEffect） || ppEffectSplitVerticalIn || 画面切り替えの効果「垂直方向に内側へ分割」。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectSplitVerticalIn

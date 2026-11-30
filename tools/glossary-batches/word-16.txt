@@ -1,0 +1,132 @@
+# Word 第16回：VBA（Find・Paragraph・ParagraphFormat・Font）
+Word VBA || Find.Execute || 検索を実行する。見つかると True を返す。 || Selection.Find.Execute FindText:="Word"
+Word VBA || Find.Text || 検索する、文字列を設定する。 || Selection.Find.Text = "Word"
+Word VBA || Find.Replacement || 置換後の文字列や書式を扱う Replacement オブジェクト。 || Selection.Find.Replacement.Text = "WORD"
+Word VBA || Find.Forward || 前方（文書の後ろの方向）に検索するか、設定する。 || Selection.Find.Forward = True
+Word VBA || Find.Wrap || 文書の端に達したときの動作（先頭に戻るなど）を設定する。 || Selection.Find.Wrap = wdFindContinue
+Word VBA || Find.MatchCase || 大文字と小文字を区別するか、設定する。 || Selection.Find.MatchCase = True
+Word VBA || Find.MatchWholeWord || 単語全体が一致するものだけを検索するか、設定する。 || Selection.Find.MatchWholeWord = True
+Word VBA || Find.MatchWildcards || ワイルドカードを使うか、設定する。 || Selection.Find.MatchWildcards = True
+Word VBA || Find.MatchByte || 全角と半角を区別するか、設定する。 || Selection.Find.MatchByte = True
+Word VBA || Find.MatchFuzzy || あいまい検索をするか、設定する（日本語）。 || Selection.Find.MatchFuzzy = False
+Word VBA || Find.Format || 書式を検索の条件にするか、設定する。 || Selection.Find.Format = True
+Word VBA || Find.Font || 検索する、フォントの書式を設定する。 || Selection.Find.Font.Bold = True
+Word VBA || Find.ParagraphFormat || 検索する、段落の書式を設定する。 || Selection.Find.ParagraphFormat.Alignment = wdAlignParagraphCenter
+Word VBA || Find.Style || 検索する、スタイルを設定する。 || Selection.Find.Style = "見出し 1"
+Word VBA || Find.ClearFormatting || 検索の書式の条件をクリアする。 || Selection.Find.ClearFormatting
+Word VBA || Find.Found || 検索で見つかったか、調べる。 || Debug.Print Selection.Find.Found
+Word VBA || Find.IgnoreSpace || 空白を無視して、検索するか、設定する。 || Selection.Find.IgnoreSpace = True
+Word VBA || Find.IgnorePunct || 句読点を無視して、検索するか、設定する。 || Selection.Find.IgnorePunct = True
+Word VBA || Find.CorrectHangulEndings || ハングルの語尾を修正するか、設定する。 || Selection.Find.CorrectHangulEndings = False
+Word VBA || Find.HitHighlight || 検索結果を強調表示する。 || Selection.Find.HitHighlight FindText:="Word"
+Word VBA || Replacement.Text || 置換後の文字列を設定する。 || Selection.Find.Replacement.Text = "WORD"
+Word VBA || Replacement.Font || 置換後のフォントの書式を設定する。 || Selection.Find.Replacement.Font.Color = wdColorRed
+Word VBA || Replacement.ClearFormatting || 置換後の書式をクリアする。 || Selection.Find.Replacement.ClearFormatting
+Word VBA || Replace オプション（wdReplaceAll） || Execute のReplace にwdReplaceAll を指定するとすべて、置換する。 || Selection.Find.Execute Replace:=wdReplaceAll
+Word VBA || Replace オプション（wdReplaceOne） || Execute のReplace にwdReplaceOne を指定すると1 つだけ、置換する。 || Selection.Find.Execute Replace:=wdReplaceOne
+Word VBA || Paragraph.Range || 段落の範囲を返す。 || Debug.Print ActiveDocument.Paragraphs(1).Range.Text
+Word VBA || Paragraph.Format || 段落の書式（ParagraphFormat）を扱う。 || ActiveDocument.Paragraphs(1).Format.Alignment = wdAlignParagraphCenter
+Word VBA || Paragraph.Alignment || 段落の配置（左・中央・右など）を設定する。 || ActiveDocument.Paragraphs(1).Alignment = wdAlignParagraphRight
+Word VBA || Paragraph.Style || 段落に適用する、スタイルを設定・取得する。 || ActiveDocument.Paragraphs(1).Style = "見出し 1"
+Word VBA || Paragraph.OutlineLevel || 段落のアウトラインレベルを設定する。 || ActiveDocument.Paragraphs(1).OutlineLevel = wdOutlineLevel1
+Word VBA || Paragraph.Next || 次の段落を返す。 || Set p = ActiveDocument.Paragraphs(1).Next
+Word VBA || Paragraph.Previous || 前の段落を返す。 || Set p = ActiveDocument.Paragraphs(2).Previous
+Word VBA || Paragraph.Borders || 段落の罫線の集まり。 || ActiveDocument.Paragraphs(1).Borders(wdBorderBottom).LineStyle = wdLineStyleSingle
+Word VBA || Paragraph.Shading || 段落の網かけを扱う。 || ActiveDocument.Paragraphs(1).Shading.BackgroundPatternColor = wdColorYellow
+Word VBA || Paragraph.TabStops || 段落のタブ位置の集まり。 || ActiveDocument.Paragraphs(1).TabStops.Add Position:=CentimetersToPoints(5)
+Word VBA || Paragraph.KeepTogether || 段落がページの途中で分かれないようにするか、設定する。 || ActiveDocument.Paragraphs(1).KeepTogether = True
+Word VBA || Paragraph.KeepWithNext || 段落と次の段落が別のページに分かれないようにするか、設定する。 || ActiveDocument.Paragraphs(1).KeepWithNext = True
+Word VBA || Paragraph.PageBreakBefore || 段落の前で改ページするか、設定する。 || ActiveDocument.Paragraphs(1).PageBreakBefore = True
+Word VBA || Paragraph.WidowControl || 段落の最初や最後の1 行が孤立しないようにするか設定する。 || ActiveDocument.Paragraphs(1).WidowControl = True
+Word VBA || Paragraph.Hyphenation || 段落でハイフネーションをするか、設定する。 || ActiveDocument.Paragraphs(1).Hyphenation = False
+Word VBA || Paragraph.Reset || 段落の手動で設定した、書式を元に戻す。 || ActiveDocument.Paragraphs(1).Reset
+Word VBA || Paragraph.CloseUp || 段落の前の間隔をなくす。 || ActiveDocument.Paragraphs(1).CloseUp
+Word VBA || Paragraph.OpenUp || 段落の前に12 ポイントの間隔を設ける。 || ActiveDocument.Paragraphs(1).OpenUp
+Word VBA || Paragraph.Indent || 段落のインデントを1 つ、増やす。 || ActiveDocument.Paragraphs(1).Indent
+Word VBA || Paragraph.Outdent || 段落のインデントを1 つ、減らす。 || ActiveDocument.Paragraphs(1).Outdent
+Word VBA || Paragraph.TabHangingIndent || 段落のぶら下げインデントをタブ位置の数だけ、動かす。 || ActiveDocument.Paragraphs(1).TabHangingIndent 1
+Word VBA || Paragraph.Space1 || 段落の行間を1 行にする。 || ActiveDocument.Paragraphs(1).Space1
+Word VBA || Paragraph.Space15 || 段落の行間を1.5 行にする。 || ActiveDocument.Paragraphs(1).Space15
+Word VBA || Paragraph.Space2 || 段落の行間を2 行にする。 || ActiveDocument.Paragraphs(1).Space2
+Word VBA || Paragraph.IsStyleSeparator || 段落がスタイルの区切りか、調べる。 || Debug.Print ActiveDocument.Paragraphs(1).IsStyleSeparator
+Word VBA || Paragraph.DropCap || 段落のドロップキャップを扱う。 || ActiveDocument.Paragraphs(1).DropCap.Enable
+Word VBA || Paragraph.Range.ListFormat || 段落の箇条書きや番号付きリストの書式を扱う。 || ActiveDocument.Paragraphs(1).Range.ListFormat.ApplyNumberDefault
+Word VBA || Paragraph.Range.ListFormat.ListString || 段落の番号や行頭文字の文字列を返す。 || Debug.Print ActiveDocument.Paragraphs(1).Range.ListFormat.ListString
+Word VBA || Paragraphs.Add || 文書に新しい、段落を追加する。 || ActiveDocument.Paragraphs.Add
+Word VBA || Paragraphs.Count || 段落の数を返す。 || Debug.Print ActiveDocument.Paragraphs.Count
+Word VBA || Paragraphs.First || 最初の段落を返す。 || Debug.Print ActiveDocument.Paragraphs.First.Range.Text
+Word VBA || Paragraphs.Last || 最後の段落を返す。 || Debug.Print ActiveDocument.Paragraphs.Last.Range.Text
+Word VBA || Paragraphs.Format || 段落の集まり、全体の書式を設定する。 || ActiveDocument.Paragraphs.Format.SpaceAfter = 6
+Word VBA || ParagraphFormat.Alignment || 段落の配置を設定する。 || ActiveDocument.Paragraphs(1).Format.Alignment = wdAlignParagraphJustify
+Word VBA || ParagraphFormat.LeftIndent || 段落の左のインデントを設定する（ポイント）。 || ActiveDocument.Paragraphs(1).Format.LeftIndent = CentimetersToPoints(1)
+Word VBA || ParagraphFormat.RightIndent || 段落の右のインデントを設定する（ポイント）。 || ActiveDocument.Paragraphs(1).Format.RightIndent = CentimetersToPoints(1)
+Word VBA || ParagraphFormat.FirstLineIndent || 段落の1 行目のインデント（字下げ・ぶら下げ）を設定する。 || ActiveDocument.Paragraphs(1).Format.FirstLineIndent = CentimetersToPoints(0.5)
+Word VBA || ParagraphFormat.CharacterUnitFirstLineIndent || 1 行目のインデントを文字数の単位で設定する。 || ActiveDocument.Paragraphs(1).Format.CharacterUnitFirstLineIndent = 1
+Word VBA || ParagraphFormat.CharacterUnitLeftIndent || 左のインデントを文字数の単位で設定する。 || ActiveDocument.Paragraphs(1).Format.CharacterUnitLeftIndent = 2
+Word VBA || ParagraphFormat.LineSpacing || 行間の値を設定する（ポイント）。 || ActiveDocument.Paragraphs(1).Format.LineSpacing = 18
+Word VBA || ParagraphFormat.LineSpacingRule || 行間の種類（固定値・最小値・倍数など）を設定する。 || ActiveDocument.Paragraphs(1).Format.LineSpacingRule = wdLineSpaceMultiple
+Word VBA || ParagraphFormat.SpaceBefore || 段落の前の間隔を設定する（ポイント）。 || ActiveDocument.Paragraphs(1).Format.SpaceBefore = 6
+Word VBA || ParagraphFormat.SpaceAfter || 段落の後の間隔を設定する（ポイント）。 || ActiveDocument.Paragraphs(1).Format.SpaceAfter = 6
+Word VBA || ParagraphFormat.LineUnitBefore || 段落の前の間隔を行の単位で設定する。 || ActiveDocument.Paragraphs(1).Format.LineUnitBefore = 0.5
+Word VBA || ParagraphFormat.LineUnitAfter || 段落の後の間隔を行の単位で設定する。 || ActiveDocument.Paragraphs(1).Format.LineUnitAfter = 0.5
+Word VBA || ParagraphFormat.SpaceBeforeAuto || 段落の前の間隔を自動にするか、設定する。 || ActiveDocument.Paragraphs(1).Format.SpaceBeforeAuto = False
+Word VBA || ParagraphFormat.SpaceAfterAuto || 段落の後の間隔を自動にするか、設定する。 || ActiveDocument.Paragraphs(1).Format.SpaceAfterAuto = False
+Word VBA || ParagraphFormat.KeepTogether || 段落が分かれないようにするか、設定する。 || ActiveDocument.Paragraphs(1).Format.KeepTogether = True
+Word VBA || ParagraphFormat.KeepWithNext || 次の段落と分離しないようにするか、設定する。 || ActiveDocument.Paragraphs(1).Format.KeepWithNext = True
+Word VBA || ParagraphFormat.WordWrap || 英単語の途中で改行するか、設定する（日本語の設定）。 || ActiveDocument.Paragraphs(1).Format.WordWrap = True
+Word VBA || ParagraphFormat.FarEastLineBreakControl || 日本語の禁則処理を適用するか、設定する。 || ActiveDocument.Paragraphs(1).Format.FarEastLineBreakControl = True
+Word VBA || ParagraphFormat.HangingPunctuation || 句読点のぶら下げをするか、設定する。 || ActiveDocument.Paragraphs(1).Format.HangingPunctuation = True
+Word VBA || ParagraphFormat.AutoAdjustRightIndent || 右のインデントを文字数の設定に合わせて、自動で調整するか、設定する。 || ActiveDocument.Paragraphs(1).Format.AutoAdjustRightIndent = True
+Word VBA || ParagraphFormat.DisableLineHeightGrid || 文字数と行数のグリッドに行を合わせないようにするか、設定する。 || ActiveDocument.Paragraphs(1).Format.DisableLineHeightGrid = True
+Word VBA || ParagraphFormat.SnapToGrid || 文字をグリッドに合わせるか、設定する。 || ActiveDocument.Paragraphs(1).Format.SnapToGrid = True
+Word VBA || ParagraphFormat.OutlineLevel || アウトラインレベルを設定する。 || ActiveDocument.Paragraphs(1).Format.OutlineLevel = wdOutlineLevelBodyText
+Word VBA || ParagraphFormat.TabStops || 段落のタブ位置の集まり。 || ActiveDocument.Paragraphs(1).Format.TabStops.ClearAll
+Word VBA || ParagraphFormat.Shading || 段落の網かけを扱う。 || ActiveDocument.Paragraphs(1).Format.Shading.BackgroundPatternColor = wdColorGray10
+Word VBA || ParagraphFormat.Borders || 段落の罫線の集まり。 || ActiveDocument.Paragraphs(1).Format.Borders.Enable = True
+Word VBA || ParagraphFormat.TextboxTightWrap || テキストボックスの周りの文字の折り返しを狭くするか、設定する。 || ActiveDocument.Paragraphs(1).Format.TextboxTightWrap = wdTightNone
+Word VBA || ParagraphFormat.MirrorIndents || 左右のインデントを見開きページで対称にするか、設定する。 || ActiveDocument.Paragraphs(1).Format.MirrorIndents = True
+Word VBA || Font.Name || フォントの名前を設定する。 || Selection.Font.Name = "游明朝"
+Word VBA || Font.NameAscii || 半角英数字のフォント名を設定する。 || Selection.Font.NameAscii = "Arial"
+Word VBA || Font.NameFarEast || 日本語のフォント名を設定する。 || Selection.Font.NameFarEast = "游明朝"
+Word VBA || Font.NameOther || その他の文字のフォント名を設定する。 || Selection.Font.NameOther = "Times New Roman"
+Word VBA || Font.NameBi || 右から左へ書く言語のフォント名を設定する。 || Selection.Font.NameBi = "Arial"
+Word VBA || Font.Size || フォントのサイズ（ポイント）を設定する。 || Selection.Font.Size = 12
+Word VBA || Font.SizeBi || 右から左へ書く言語のフォントのサイズを設定する。 || Selection.Font.SizeBi = 12
+Word VBA || Font.Bold || 太字にするか、設定する。 || Selection.Font.Bold = True
+Word VBA || Font.Italic || 斜体にするか、設定する。 || Selection.Font.Italic = True
+Word VBA || Font.Underline || 下線の種類を設定する。 || Selection.Font.Underline = wdUnderlineDouble
+Word VBA || Font.UnderlineColor || 下線の色を設定する。 || Selection.Font.UnderlineColor = wdColorRed
+Word VBA || Font.StrikeThrough || 取り消し線を付けるか、設定する。 || Selection.Font.StrikeThrough = True
+Word VBA || Font.DoubleStrikeThrough || 二重取り消し線を付けるか、設定する。 || Selection.Font.DoubleStrikeThrough = True
+Word VBA || Font.Color || 文字の色を設定する。 || Selection.Font.Color = wdColorBlue
+Word VBA || Font.TextColor || 文字の色を設定する（TextColor オブジェクト）。 || Selection.Font.TextColor.RGB = RGB(255, 0, 0)
+Word VBA || Font.ColorIndex || 文字の色を色番号で設定する。 || Selection.Font.ColorIndex = wdRed
+Word VBA || Font.Superscript || 上付き文字にするか、設定する。 || Selection.Font.Superscript = True
+Word VBA || Font.Subscript || 下付き文字にするか、設定する。 || Selection.Font.Subscript = True
+Word VBA || Font.SmallCaps || 英字を小さい大文字（スモールキャップス）にするか、設定する。 || Selection.Font.SmallCaps = True
+Word VBA || Font.AllCaps || 英字をすべて、大文字にするか、設定する。 || Selection.Font.AllCaps = True
+Word VBA || Font.Hidden || 文字を隠す（非表示）か、設定する。 || Selection.Font.Hidden = True
+Word VBA || Font.Outline || 文字を輪郭だけ（中抜き）にするか、設定する。 || Selection.Font.Outline = True
+Word VBA || Font.Shadow || 文字に影を付けるか、設定する。 || Selection.Font.Shadow = True
+Word VBA || Font.Emboss || 文字を浮き出しにするか、設定する。 || Selection.Font.Emboss = True
+Word VBA || Font.Engrave || 文字をくぼみにするか、設定する。 || Selection.Font.Engrave = True
+Word VBA || Font.Spacing || 文字の間隔を設定する（ポイント）。 || Selection.Font.Spacing = 1
+Word VBA || Font.Scaling || 文字の幅の倍率（%）を設定する。 || Selection.Font.Scaling = 90
+Word VBA || Font.Position || 文字の上下の位置を設定する（ポイント）。 || Selection.Font.Position = 2
+Word VBA || Font.Kerning || カーニングを行う、フォントの最小サイズを設定する。 || Selection.Font.Kerning = 12
+Word VBA || Font.Animation || 文字にアニメーションの効果を設定する。 || Selection.Font.Animation = wdAnimationNone
+Word VBA || Font.Reset || 文字の手動で設定した、書式を元に戻す。 || Selection.Font.Reset
+Word VBA || Font.Grow || フォントサイズを1 段階、大きくする。 || Selection.Font.Grow
+Word VBA || Font.Shrink || フォントサイズを1 段階、小さくする。 || Selection.Font.Shrink
+Word VBA || Font.Borders || 文字の囲み罫線の集まり。 || Selection.Font.Borders(1).LineStyle = wdLineStyleSingle
+Word VBA || Font.Shading || 文字の網かけを扱う。 || Selection.Font.Shading.BackgroundPatternColor = wdColorYellow
+Word VBA || Font.Ligatures || リガチャ（合字）の設定を扱う。 || Selection.Font.Ligatures = wdLigaturesStandard
+Word VBA || Font.NumberForm || OpenType の数字の形式（ライニング・オールドスタイル）を設定する。 || Selection.Font.NumberForm = wdNumberFormLining
+Word VBA || Font.NumberSpacing || OpenType の数字の間隔（等幅・プロポーショナル）を設定する。 || Selection.Font.NumberSpacing = wdNumberSpacingTabular
+Word VBA || Font.StylisticSet || OpenType のスタイルセットを設定する。 || Selection.Font.StylisticSet = wdStylisticSet01
+Word VBA || Font.ContextualAlternates || 文脈に応じた、代替の字形を使うか、設定する。 || Selection.Font.ContextualAlternates = True
+Word VBA || Font.Fill || 文字の塗りつぶしの書式を扱う（文字の効果）。 || Selection.Font.Fill.ForeColor.RGB = RGB(255, 0, 0)
+Word VBA || Font.Glow || 文字の光彩を扱う（文字の効果）。 || Selection.Font.Glow.Radius = 5
+Word VBA || Font.Line || 文字の輪郭の書式を扱う（文字の効果）。 || Selection.Font.Line.Weight = 1
+Word VBA || Font.Reflection || 文字の反射を扱う（文字の効果）。 || Selection.Font.Reflection.Type = msoReflectionType1
+Word VBA || Font.TextShadow || 文字の影を扱う（文字の効果）。 || Selection.Font.TextShadow.Visible = msoTrue

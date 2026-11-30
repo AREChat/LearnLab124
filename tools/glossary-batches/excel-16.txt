@@ -1,0 +1,126 @@
+# Excel 第16回：Power Query M言語（Record・データ取得・構文）
+Power Query M言語 || Record.Field || レコードから、名前を指定して値を取り出す。 || Record.Field([A=1,B=2], "A")
+Power Query M言語 || Record.FieldNames || レコードの項目名のリストを返す。 || Record.FieldNames([A=1,B=2])
+Power Query M言語 || Record.FieldValues || レコードの値のリストを返す。 || Record.FieldValues([A=1,B=2])
+Power Query M言語 || Record.FieldCount || レコードの項目数を返す。 || Record.FieldCount([A=1,B=2])
+Power Query M言語 || Record.HasFields || レコードに、指定した項目があるか調べる。 || Record.HasFields([A=1], "A")
+Power Query M言語 || Record.AddField || レコードに項目を追加する。 || Record.AddField([A=1], "B", 2)
+Power Query M言語 || Record.RemoveFields || レコードから、指定した項目を取り除く。 || Record.RemoveFields([A=1,B=2], "B")
+Power Query M言語 || Record.RenameFields || レコードの項目名を変える。 || Record.RenameFields([A=1], {{"A","X"}})
+Power Query M言語 || Record.ReorderFields || レコードの項目の順序を変える。 || Record.ReorderFields([A=1,B=2], {"B","A"})
+Power Query M言語 || Record.SelectFields || レコードから、指定した項目だけを残す。 || Record.SelectFields([A=1,B=2], {"A"})
+Power Query M言語 || Record.TransformFields || レコードの項目の値を変換する。 || Record.TransformFields([A=1], {{"A", each _ + 1}})
+Power Query M言語 || Record.Combine || 複数のレコードを 1 つにまとめる。 || Record.Combine({[A=1],[B=2]})
+Power Query M言語 || Record.FromList || リストから、レコードを作る。 || Record.FromList({1,2}, {"A","B"})
+Power Query M言語 || Record.ToList || レコードの値を、リストにする。 || Record.ToList([A=1,B=2])
+Power Query M言語 || Record.FromTable || 名前と値の列があるテーブルから、レコードを作る。 || Record.FromTable(Table)
+Power Query M言語 || Record.ToTable || レコードを、名前と値のテーブルにする。 || Record.ToTable([A=1,B=2])
+Power Query M言語 || Record.FieldOrDefault || 項目がなければ、既定値を返す。 || Record.FieldOrDefault([A=1], "B", 0)
+Power Query M言語 || Value.Type || 値の型を返す。 || Value.Type(1)
+Power Query M言語 || Value.Is || 値が、指定した型に合うか調べる。 || Value.Is(1, type number)
+Power Query M言語 || Value.As || 値を、指定した型として扱う。型が合わないとエラー。 || Value.As(1, type number)
+Power Query M言語 || Value.ReplaceType || 値の型の情報を、置き換える。 || Value.ReplaceType(Source, type table [A=number])
+Power Query M言語 || Value.NativeQuery || データソースのネイティブなクエリ（SQL など）を実行する。 || Value.NativeQuery(Source, "SELECT 1")
+Power Query M言語 || Value.Equals || 2 つの値が等しいか調べる。 || Value.Equals(1, 1)
+Power Query M言語 || Value.Compare || 2 つの値を比べて、大小を -1・0・1 で返す。 || Value.Compare(1, 2)
+Power Query M言語 || Value.Metadata || 値のメタデータ（付属情報）を返す。 || Value.Metadata(Source)
+Power Query M言語 || Value.RemoveMetadata || 値からメタデータを取り除く。 || Value.RemoveMetadata(Source)
+Power Query M言語 || Value.Versions || データソースのバージョンの一覧を返す。 || Value.Versions(Source)
+Power Query M言語 || Excel.Workbook || Excel のブックの、シートやテーブルの一覧を返す。 || Excel.Workbook(File.Contents("C:\a.xlsx"), true)
+Power Query M言語 || Excel.CurrentWorkbook || いま開いているブックの、テーブルや名前付き範囲の一覧を返す。 || Excel.CurrentWorkbook()
+Power Query M言語 || Excel.ShapeTable || シェイプの情報からテーブルを作る。 || Excel.ShapeTable(Source)
+Power Query M言語 || Csv.Document || CSV のファイルの内容を、テーブルとして読み込む。 || Csv.Document(File.Contents("C:\a.csv"), [Delimiter=",", Encoding=65001])
+Power Query M言語 || Json.Document || JSON のデータを読み込む。 || Json.Document(Web.Contents("https://example.com/a.json"))
+Power Query M言語 || Json.FromValue || 値を JSON のバイナリにする。 || Json.FromValue([A=1])
+Power Query M言語 || Xml.Document || XML のデータを読み込む。 || Xml.Document(File.Contents("C:\a.xml"))
+Power Query M言語 || Xml.Tables || XML のデータを、テーブルとして読み込む。 || Xml.Tables(File.Contents("C:\a.xml"))
+Power Query M言語 || Html.Table || HTML から、CSS セレクターで指定した部分をテーブルにする。 || Html.Table(Html, {{"見出し","h1"}})
+Power Query M言語 || Web.Page || Web ページから、表などを読み込む。 || Web.Page(Web.Contents("https://example.com"))
+Power Query M言語 || Web.Contents || Web やファイルの内容（バイナリ）を取得する。 || Web.Contents("https://example.com/a.csv")
+Power Query M言語 || Web.BrowserContents || ブラウザで描画したあとの Web ページの内容を取得する。 || Web.BrowserContents("https://example.com")
+Power Query M言語 || File.Contents || ローカルのファイルの内容を、バイナリで返す。 || File.Contents("C:\a.csv")
+Power Query M言語 || Folder.Files || フォルダー内のファイルを、サブフォルダーも含めて一覧にする。 || Folder.Files("C:\data")
+Power Query M言語 || Folder.Contents || フォルダー直下のファイルとフォルダーを一覧にする。 || Folder.Contents("C:\data")
+Power Query M言語 || Sql.Database || SQL Server のデータベースに接続する。 || Sql.Database("server", "db")
+Power Query M言語 || Sql.Databases || SQL Server のデータベースの一覧を返す。 || Sql.Databases("server")
+Power Query M言語 || OData.Feed || OData のフィードに接続する。 || OData.Feed("https://example.com/odata")
+Power Query M言語 || SharePoint.Files || SharePoint サイトのファイルを一覧にする。 || SharePoint.Files("https://contoso.sharepoint.com/sites/a")
+Power Query M言語 || SharePoint.Tables || SharePoint のリストを、テーブルとして読み込む。 || SharePoint.Tables("https://contoso.sharepoint.com/sites/a")
+Power Query M言語 || AzureStorage.Blobs || Azure Blob Storage のコンテナーを一覧にする。 || AzureStorage.Blobs("account")
+Power Query M言語 || Odbc.DataSource || ODBC のデータソースに接続する。 || Odbc.DataSource("dsn=name")
+Power Query M言語 || OleDb.DataSource || OLE DB のデータソースに接続する。 || OleDb.DataSource("provider=...")
+Power Query M言語 || Access.Database || Access のデータベースに接続する。 || Access.Database(File.Contents("C:\a.accdb"))
+Power Query M言語 || Pdf.Tables || PDF ファイルから、表を取り出す。 || Pdf.Tables(File.Contents("C:\a.pdf"))
+Power Query M言語 || Binary.Decompress || バイナリを解凍する。 || Binary.Decompress(Binary, Compression.GZip)
+Power Query M言語 || Binary.Length || バイナリのバイト数を返す。 || Binary.Length(Binary)
+Power Query M言語 || Binary.ToText || バイナリを文字列にする（16 進数や Base64）。 || Binary.ToText(Binary, BinaryEncoding.Base64)
+Power Query M言語 || Binary.FromText || 文字列を、バイナリにする。 || Binary.FromText("QQ==", BinaryEncoding.Base64)
+Power Query M言語 || Binary.Combine || 複数のバイナリを、つなぐ。 || Binary.Combine({B1, B2})
+Power Query M言語 || Splitter.SplitTextByDelimiter || 区切り文字で分割する関数を作る。 || Splitter.SplitTextByDelimiter(",")
+Power Query M言語 || Splitter.SplitTextByPositions || 位置を指定して分割する関数を作る。 || Splitter.SplitTextByPositions({0, 3})
+Power Query M言語 || Splitter.SplitTextByLengths || 長さを指定して分割する関数を作る。 || Splitter.SplitTextByLengths({2, 3})
+Power Query M言語 || Splitter.SplitTextByEachDelimiter || 区切り文字を順番に使って分割する関数を作る。 || Splitter.SplitTextByEachDelimiter({"-", "/"})
+Power Query M言語 || Splitter.SplitTextByCharacterTransition || 文字の種類が変わる位置で分割する関数を作る。 || Splitter.SplitTextByCharacterTransition({"0".."9"}, {"A".."Z"})
+Power Query M言語 || Splitter.SplitTextByRepeatedLengths || 同じ長さをくり返して分割する関数を作る。 || Splitter.SplitTextByRepeatedLengths(3)
+Power Query M言語 || Splitter.SplitByNothing || 分割しない（そのまま 1 つにする）関数を作る。 || Splitter.SplitByNothing()
+Power Query M言語 || Combiner.CombineTextByDelimiter || 区切り文字を入れて結合する関数を作る。 || Combiner.CombineTextByDelimiter(",")
+Power Query M言語 || Combiner.CombineTextByPositions || 位置をそろえて結合する関数を作る。 || Combiner.CombineTextByPositions({0, 5})
+Power Query M言語 || Combiner.CombineTextByLengths || 長さをそろえて結合する関数を作る。 || Combiner.CombineTextByLengths({5, 5})
+Power Query M言語 || Combiner.CombineTextByRanges || 範囲を指定して結合する関数を作る。 || Combiner.CombineTextByRanges({[Offset=0, Length=3]})
+Power Query M言語 || Replacer.ReplaceText || 文字列の一部を置き換える関数。 || Replacer.ReplaceText("abc", "b", "X")
+Power Query M言語 || Replacer.ReplaceValue || 値全体を置き換える関数。 || Replacer.ReplaceValue(1, 1, 9)
+Power Query M言語 || Comparer.Equals || 2 つの値が等しいか比べる関数。 || Comparer.Equals(Comparer.OrdinalIgnoreCase, "a", "A")
+Power Query M言語 || Comparer.Ordinal || 大文字小文字を区別して比べる比較方法。 || Comparer.Ordinal
+Power Query M言語 || Comparer.OrdinalIgnoreCase || 大文字小文字を区別せずに比べる比較方法。 || Comparer.OrdinalIgnoreCase
+Power Query M言語 || Comparer.FromCulture || 言語・地域に合わせた比較方法を作る。 || Comparer.FromCulture("ja-JP")
+Power Query M言語 || Expression.Evaluate || 文字列の M 式を、評価して実行する。 || Expression.Evaluate("1 + 1")
+Power Query M言語 || Expression.Identifier || 文字列を、M の識別子に変換する。 || Expression.Identifier("売上")
+Power Query M言語 || Function.Invoke || 関数を、引数のリストで呼び出す。 || Function.Invoke(Number.Round, {3.14, 1})
+Power Query M言語 || Function.InvokeAfter || 指定した時間だけ待ってから、関数を呼び出す。 || Function.InvokeAfter(() => 1, #duration(0,0,0,5))
+Power Query M言語 || Function.IsDataSource || 関数が、データソースの関数かどうか調べる。 || Function.IsDataSource(f)
+Power Query M言語 || Function.ScalarVector || スカラー関数を、ベクトル化して呼び出す。 || Function.ScalarVector(type, f)
+Power Query M言語 || Culture.Current || 現在の言語・地域（カルチャー）の名前を返す。 || Culture.Current
+Power Query M言語 || Diagnostics.Trace || クエリの実行中のトレース情報を出力する。 || Diagnostics.Trace(TraceLevel.Information, "msg", () => 1)
+Power Query M言語 || Error.Record || エラーのレコードを作る。 || Error.Record("理由", "メッセージ", "詳細")
+Power Query M言語 || Logical.From || 値を論理値に変換する。 || Logical.From(1)
+Power Query M言語 || Logical.ToText || 論理値を文字列にする。 || Logical.ToText(true)
+Power Query M言語 || Logical.FromText || 文字列を論理値に変換する。 || Logical.FromText("true")
+Power Query M言語 || Currency.From || 値を通貨型に変換する。 || Currency.From(1234.5)
+Power Query M言語 || Percentage.From || 値をパーセンテージ型に変換する。 || Percentage.From(0.12)
+Power Query M言語 || Int64.From || 値を整数（64 ビット）に変換する。 || Int64.From(3.5)
+Power Query M言語 || Int32.From || 値を整数（32 ビット）に変換する。 || Int32.From(3.5)
+Power Query M言語 || Decimal.From || 値を 10 進数に変換する。 || Decimal.From("1.5")
+Power Query M言語 || Double.From || 値を浮動小数点数に変換する。 || Double.From("1.5")
+Power Query M言語 || Single.From || 値を単精度の浮動小数点数に変換する。 || Single.From("1.5")
+Power Query M言語 || Uri.Parts || URL を、スキーム・ホストなどの部品に分ける。 || Uri.Parts("https://example.com/a?b=1")
+Power Query M言語 || Uri.BuildQueryString || レコードから、クエリ文字列を作る。 || Uri.BuildQueryString([a=1,b=2])
+Power Query M言語 || Uri.EscapeDataString || 文字列を、URL に使えるようにエスケープする。 || Uri.EscapeDataString("あ b")
+Power Query M言語 || Lines.FromText || 文字列を、行ごとのリストにする。 || Lines.FromText("a#(lf)b")
+Power Query M言語 || Lines.ToText || 行のリストを、改行でつないだ文字列にする。 || Lines.ToText({"a","b"})
+Power Query M言語 || #date || 日付の値を作るリテラル。 || #date(2026, 12, 1)
+Power Query M言語 || #time || 時刻の値を作るリテラル。 || #time(9, 30, 0)
+Power Query M言語 || #datetime || 日時の値を作るリテラル。 || #datetime(2026, 12, 1, 9, 30, 0)
+Power Query M言語 || #duration || 期間の値を作るリテラル。 || #duration(1, 2, 3, 4)
+Power Query M言語 || #table || テーブルを直接作るリテラル。 || #table({"A","B"}, {{1,2}})
+Power Query M言語 || #shared || 現在のクエリで使える、すべての関数・値の一覧を持つ環境。 || #shared
+Power Query M言語 || #sections || ドキュメントのセクションの一覧を持つ環境。 || #sections
+Power Query M言語 || #"名前" || 空白や日本語などを含む名前を、変数として使うときの書き方。 || #"変更された型"
+Power Query M言語 || let ... in || 変数（手順）を順に定義して、最後の値を結果として返す式。 || let a = 1, b = a + 1 in b
+Power Query M言語 || each || 引数（_）を 1 つとる関数の、短い書き方。 || each [売上] > 100
+Power Query M言語 || if ... then ... else || 条件によって値を切り替える式。else は省略できない。 || if [売上] > 100 then "多" else "少"
+Power Query M言語 || try ... otherwise || エラーのとき、代わりの値を返す式。 || try Number.From("a") otherwise 0
+Power Query M言語 || error || エラーを発生させる。 || error "入力が正しくありません"
+Power Query M言語 || null || 値がないことを表す。空白とは別もの。 || null
+Power Query M言語 || 型の宣言 type || M の型を表す。type text や type number などがある。 || type number
+Power Query M言語 || optional || 関数の引数を省略できるものにする。 || (x, optional y) => x
+Power Query M言語 || meta || 値に、メタデータ（付属情報）を付ける。 || 1 meta [Note = "メモ"]
+Power Query M言語 || & || M で、文字列やリスト・レコード・テーブルをつなぐ演算子。 || "a" & "b"
+Power Query M言語 || => || 関数を定義するときの記号。引数 => 結果。 || (x) => x * 2
+Power Query M言語 || @ || 関数が、自分自身を再帰的に呼び出すための記号。 || @f(n - 1)
+Power Query M言語 || .. || 連続した範囲を作る記号。 || {1..5}
+Power Query M言語 || クエリの折りたたみ || M の処理を、データソース側（SQL など）の処理に変換して、速くする仕組み。 || Table.SelectRows(Source, each [売上] > 100)
+Power Query M言語 || プライバシーレベル || データソース間でデータが漏れないように、ソースごとに設定する区分。 || 
+Power Query M言語 || パラメーター || クエリの値を、外から変えられるようにした変数。 || Parameter
+Power Query M言語 || カスタム関数 || 自分で作って、クエリから何度も呼び出せる関数。 || (x) => x + 1
+Power Query M言語 || 詳細エディター || クエリの M のコードを、まとめて見たり編集したりする画面。 || let Source = ... in Source
+Power Query M言語 || 適用したステップ || クエリで行った手順を、順に並べたもの。クリックして途中の状態を見られる。 || Source

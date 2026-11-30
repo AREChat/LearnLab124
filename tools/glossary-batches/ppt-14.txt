@@ -1,0 +1,189 @@
+# PowerPoint 第14回：VBA（Shapes・Shape・ShapeRange・定数）
+PowerPoint VBA（図形） || Shapes.AddShape || オートシェイプを追加する。図形の種類・位置・大きさを指定する。 || Set shp = ActivePresentation.Slides(1).Shapes.AddShape(msoShapeRectangle, 50, 50, 200, 100)
+PowerPoint VBA（図形） || Shapes.AddTextbox || テキストボックスを追加する。 || Set shp = ActivePresentation.Slides(1).Shapes.AddTextbox(msoTextOrientationHorizontal, 50, 50, 300, 40)
+PowerPoint VBA（図形） || Shapes.AddLine || 直線を追加する。始点と終点の座標を指定する。 || ActivePresentation.Slides(1).Shapes.AddLine 50, 50, 300, 50
+PowerPoint VBA（図形） || Shapes.AddConnector || コネクタ（接続線）を追加する。 || ActivePresentation.Slides(1).Shapes.AddConnector msoConnectorStraight, 50, 50, 300, 150
+PowerPoint VBA（図形） || Shapes.AddPicture || 画像ファイルを挿入する。 || ActivePresentation.Slides(1).Shapes.AddPicture "C:\a.png", msoFalse, msoTrue, 50, 50
+PowerPoint VBA（図形） || Shapes.AddPicture2 || 圧縮の設定を指定して画像ファイルを挿入する。 || ActivePresentation.Slides(1).Shapes.AddPicture2 "C:\a.png", msoFalse, msoTrue, 50, 50, -1, -1, msoPictureCompressTrue
+PowerPoint VBA（図形） || Shapes.AddOLEObject || OLE オブジェクト（Excel の表など）を挿入する。 || ActivePresentation.Slides(1).Shapes.AddOLEObject 50, 50, 400, 300, "Excel.Sheet.12"
+PowerPoint VBA（図形） || Shapes.AddMediaObject2 || 動画や音声のファイルを挿入する。 || ActivePresentation.Slides(1).Shapes.AddMediaObject2 "C:\a.mp4", msoFalse, msoTrue, 50, 50, 480, 270
+PowerPoint VBA（図形） || Shapes.AddTable || 表を追加する。行数と列数を指定する。 || ActivePresentation.Slides(1).Shapes.AddTable 3, 4, 50, 100, 600, 200
+PowerPoint VBA（図形） || Shapes.AddChart2 || グラフを追加する。スタイルと種類を指定する。 || ActivePresentation.Slides(1).Shapes.AddChart2 201, xlColumnClustered, 50, 100, 500, 300
+PowerPoint VBA（図形） || Shapes.AddSmartArt || SmartArt を追加する。レイアウトを指定する。 || ActivePresentation.Slides(1).Shapes.AddSmartArt Application.SmartArtLayouts(1), 50, 100, 500, 300
+PowerPoint VBA（図形） || Shapes.AddCurve || ベジェ曲線を追加する。 || ActivePresentation.Slides(1).Shapes.AddCurve SafeArrayOfPoints
+PowerPoint VBA（図形） || Shapes.AddPolyline || 折れ線または多角形を追加する。 || ActivePresentation.Slides(1).Shapes.AddPolyline SafeArrayOfPoints
+PowerPoint VBA（図形） || Shapes.AddLabel || ラベル（文字だけの図形）を追加する。 || ActivePresentation.Slides(1).Shapes.AddLabel msoTextOrientationHorizontal, 50, 50, 200, 30
+PowerPoint VBA（図形） || Shapes.AddTextEffect || ワードアートを追加する。 || ActivePresentation.Slides(1).Shapes.AddTextEffect msoTextEffect1, "Hello", "Arial", 40, msoFalse, msoFalse, 50, 50
+PowerPoint VBA（図形） || Shapes.AddPlaceholder || 削除されたプレースホルダーを復元する。 || ActivePresentation.Slides(1).Shapes.AddPlaceholder ppPlaceholderTitle
+PowerPoint VBA（図形） || Shapes.AddTitle || 削除されたタイトルを復元する。 || ActivePresentation.Slides(1).Shapes.AddTitle
+PowerPoint VBA（図形） || Shapes.AddCallout || 吹き出し線（コールアウト）を追加する。 || ActivePresentation.Slides(1).Shapes.AddCallout msoCalloutTwo, 50, 50, 100, 50
+PowerPoint VBA（図形） || Shapes.BuildFreeform || フリーフォーム（自由な形）を作る準備をする。 || Set ff = ActivePresentation.Slides(1).Shapes.BuildFreeform(msoEditingAuto, 50, 50)
+PowerPoint VBA（図形） || FreeformBuilder.AddNodes || フリーフォームに点を追加する。 || ff.AddNodes msoSegmentLine, msoEditingAuto, 200, 50
+PowerPoint VBA（図形） || FreeformBuilder.ConvertToShape || 作成中のフリーフォームを図形として確定する。 || Set shp = ff.ConvertToShape
+PowerPoint VBA（図形） || Shapes.Range || 指定した図形の範囲（ShapeRange）を返す。 || Set sr = ActivePresentation.Slides(1).Shapes.Range(Array("図 1", "図 2"))
+PowerPoint VBA（図形） || Shapes.SelectAll || スライド上の図形をすべて選択する。 || ActivePresentation.Slides(1).Shapes.SelectAll
+PowerPoint VBA（図形） || Shapes.Paste || クリップボードの図形を貼り付ける。 || ActivePresentation.Slides(1).Shapes.Paste
+PowerPoint VBA（図形） || Shapes.PasteSpecial || 形式を指定して貼り付ける。 || ActivePresentation.Slides(1).Shapes.PasteSpecial ppPastePNG
+PowerPoint VBA（図形） || Shapes.Count || スライド上の図形の数。 || Debug.Print ActivePresentation.Slides(1).Shapes.Count
+PowerPoint VBA（図形） || Shapes.Item || 番号または名前を指定して図形を取り出す。 || Set shp = ActivePresentation.Slides(1).Shapes.Item("図 1")
+PowerPoint VBA（図形） || Shapes.Title || スライドのタイトルの図形を返す。 || Debug.Print ActivePresentation.Slides(1).Shapes.Title.TextFrame.TextRange.Text
+PowerPoint VBA（図形） || Shapes.HasTitle || スライドにタイトルがあるかどうか。 || Debug.Print ActivePresentation.Slides(1).Shapes.HasTitle
+PowerPoint VBA（図形） || Shapes.Placeholders || スライド上のプレースホルダーの集まり。 || Debug.Print ActivePresentation.Slides(1).Shapes.Placeholders.Count
+PowerPoint VBA（図形） || Shapes.Placeholders.Count || プレースホルダーの数。 || Debug.Print ActivePresentation.Slides(1).Shapes.Placeholders.Count
+PowerPoint VBA（図形） || Shape.Name || 図形の名前。選択ウィンドウに表示される。 || shp.Name = "売上グラフ"
+PowerPoint VBA（図形） || Shape.Id || 図形に割り当てられた固有の ID。 || Debug.Print shp.Id
+PowerPoint VBA（図形） || Shape.Type || 図形の種類（MsoShapeType）。 || Debug.Print shp.Type
+PowerPoint VBA（図形） || Shape.AutoShapeType || オートシェイプの形の種類。 || shp.AutoShapeType = msoShapeOval
+PowerPoint VBA（図形） || Shape.Left || 図形の左端の位置（ポイント）。 || shp.Left = 100
+PowerPoint VBA（図形） || Shape.Top || 図形の上端の位置（ポイント）。 || shp.Top = 100
+PowerPoint VBA（図形） || Shape.Width || 図形の幅（ポイント）。 || shp.Width = 200
+PowerPoint VBA（図形） || Shape.Height || 図形の高さ（ポイント）。 || shp.Height = 100
+PowerPoint VBA（図形） || Shape.Rotation || 図形の回転角度（度）。 || shp.Rotation = 45
+PowerPoint VBA（図形） || Shape.Visible || 図形を表示するかどうか。 || shp.Visible = msoFalse
+PowerPoint VBA（図形） || Shape.ZOrder || 図形の重なり順を変更する。 || shp.ZOrder msoBringToFront
+PowerPoint VBA（図形） || Shape.ZOrderPosition || 図形の重なり順の位置（1 が最背面）。 || Debug.Print shp.ZOrderPosition
+PowerPoint VBA（図形） || Shape.LockAspectRatio || 縦横比を固定するかどうか。 || shp.LockAspectRatio = msoTrue
+PowerPoint VBA（図形） || Shape.Fill || 図形の塗りつぶしを扱うオブジェクト。 || shp.Fill.ForeColor.RGB = RGB(0, 112, 192)
+PowerPoint VBA（図形） || Shape.Line || 図形の線を扱うオブジェクト。 || shp.Line.Weight = 2
+PowerPoint VBA（図形） || Shape.Shadow || 図形の影を扱うオブジェクト。 || shp.Shadow.Visible = msoTrue
+PowerPoint VBA（図形） || Shape.Glow || 図形の光彩を扱うオブジェクト。 || shp.Glow.Radius = 8
+PowerPoint VBA（図形） || Shape.SoftEdge || 図形のぼかしを扱うオブジェクト。 || shp.SoftEdge.Radius = 5
+PowerPoint VBA（図形） || Shape.Reflection || 図形の反射を扱うオブジェクト。 || shp.Reflection.Type = msoReflectionType1
+PowerPoint VBA（図形） || Shape.ThreeD || 図形の 3-D 書式を扱うオブジェクト。 || shp.ThreeD.BevelTopType = msoBevelCircle
+PowerPoint VBA（図形） || Shape.TextFrame || 図形内のテキストの枠（TextFrame）を返す。 || shp.TextFrame.TextRange.Text = "こんにちは"
+PowerPoint VBA（図形） || Shape.TextFrame2 || 図形内のテキストの枠（TextFrame2）を返す。新しい書式に対応する。 || shp.TextFrame2.TextRange.Font.Size = 18
+PowerPoint VBA（図形） || Shape.HasTextFrame || 図形がテキストを入れられるかどうか。 || Debug.Print shp.HasTextFrame
+PowerPoint VBA（図形） || Shape.HasTable || 図形が表かどうか。 || Debug.Print shp.HasTable
+PowerPoint VBA（図形） || Shape.HasChart || 図形がグラフかどうか。 || Debug.Print shp.HasChart
+PowerPoint VBA（図形） || Shape.HasSmartArt || 図形が SmartArt かどうか。 || Debug.Print shp.HasSmartArt
+PowerPoint VBA（図形） || Shape.Table || 図形が表の場合の Table オブジェクト。 || Debug.Print shp.Table.Rows.Count
+PowerPoint VBA（図形） || Shape.Chart || 図形がグラフの場合の Chart オブジェクト。 || shp.Chart.HasTitle = True
+PowerPoint VBA（図形） || Shape.SmartArt || 図形が SmartArt の場合の SmartArt オブジェクト。 || Debug.Print shp.SmartArt.AllNodes.Count
+PowerPoint VBA（図形） || Shape.PictureFormat || 画像の書式を扱うオブジェクト。 || shp.PictureFormat.CropLeft = 10
+PowerPoint VBA（図形） || Shape.Adjustments || 図形の形の調整ハンドルの値。 || shp.Adjustments(1) = 0.3
+PowerPoint VBA（図形） || Shape.AlternativeText || 図形の代替テキスト。 || shp.AlternativeText = "売上の推移を示す棒グラフ"
+PowerPoint VBA（図形） || Shape.Title || 図形の代替テキストのタイトル。 || shp.Title = "売上グラフ"
+PowerPoint VBA（図形） || Shape.Tags || 図形に付けるタグの集まり。 || shp.Tags.Add "種類", "グラフ"
+PowerPoint VBA（図形） || Shape.ActionSettings || 図形をクリックしたときの動作の設定。 || shp.ActionSettings(ppMouseClick).Action = ppActionNextSlide
+PowerPoint VBA（図形） || Shape.AnimationSettings || 旧形式のアニメーション設定。新しい形式では TimeLine を使う。 || shp.AnimationSettings.Animate = msoTrue
+PowerPoint VBA（図形） || Shape.Copy || 図形をコピーする。 || shp.Copy
+PowerPoint VBA（図形） || Shape.Cut || 図形を切り取る。 || shp.Cut
+PowerPoint VBA（図形） || Shape.Delete || 図形を削除する。 || shp.Delete
+PowerPoint VBA（図形） || Shape.Duplicate || 図形を複製する。 || Set dup = shp.Duplicate(1)
+PowerPoint VBA（図形） || Shape.Select || 図形を選択する。 || shp.Select
+PowerPoint VBA（図形） || Shape.Flip || 図形を左右または上下に反転する。 || shp.Flip msoFlipHorizontal
+PowerPoint VBA（図形） || Shape.IncrementLeft || 図形を左右に指定した量だけ動かす。 || shp.IncrementLeft 10
+PowerPoint VBA（図形） || Shape.IncrementTop || 図形を上下に指定した量だけ動かす。 || shp.IncrementTop 10
+PowerPoint VBA（図形） || Shape.IncrementRotation || 図形を指定した角度だけ回転する。 || shp.IncrementRotation 15
+PowerPoint VBA（図形） || Shape.ScaleHeight || 図形の高さを倍率で変更する。 || shp.ScaleHeight 1.5, msoTrue
+PowerPoint VBA（図形） || Shape.ScaleWidth || 図形の幅を倍率で変更する。 || shp.ScaleWidth 1.5, msoTrue
+PowerPoint VBA（図形） || Shape.Export || 図形を画像ファイルとして書き出す。 || shp.Export "C:\shape.png", ppShapeFormatPNG
+PowerPoint VBA（図形） || Shape.GroupItems || グループ内の図形の集まり。 || Debug.Print shp.GroupItems.Count
+PowerPoint VBA（図形） || Shape.ParentGroup || 図形が属するグループを返す。 || Debug.Print shp.ParentGroup.Name
+PowerPoint VBA（図形） || Shape.Nodes || フリーフォームの頂点（ノード）の集まり。 || Debug.Print shp.Nodes.Count
+PowerPoint VBA（図形） || Shape.Connector || 図形がコネクタかどうか。 || Debug.Print shp.Connector
+PowerPoint VBA（図形） || Shape.ConnectorFormat || コネクタの接続情報を扱うオブジェクト。 || shp.ConnectorFormat.BeginConnect shpA, 1
+PowerPoint VBA（図形） || ConnectorFormat.BeginConnect || コネクタの始点を図形の接続点に結ぶ。 || shp.ConnectorFormat.BeginConnect shpA, 1
+PowerPoint VBA（図形） || ConnectorFormat.EndConnect || コネクタの終点を図形の接続点に結ぶ。 || shp.ConnectorFormat.EndConnect shpB, 1
+PowerPoint VBA（図形） || ConnectorFormat.BeginDisconnect || コネクタの始点の接続を外す。 || shp.ConnectorFormat.BeginDisconnect
+PowerPoint VBA（図形） || ConnectorFormat.EndDisconnect || コネクタの終点の接続を外す。 || shp.ConnectorFormat.EndDisconnect
+PowerPoint VBA（図形） || ConnectorFormat.Type || コネクタの種類（直線・カギ線・曲線）。 || shp.ConnectorFormat.Type = msoConnectorElbow
+PowerPoint VBA（図形） || Shape.ConnectionSiteCount || 図形の接続点の数。 || Debug.Print shp.ConnectionSiteCount
+PowerPoint VBA（図形） || Shape.PlaceholderFormat || プレースホルダーの情報を扱うオブジェクト。 || Debug.Print shp.PlaceholderFormat.Type
+PowerPoint VBA（図形） || Shape.MediaType || メディアの種類（ビデオか音声か）。 || Debug.Print shp.MediaType
+PowerPoint VBA（図形） || Shape.MediaFormat || メディアの設定を扱うオブジェクト。 || shp.MediaFormat.Volume = 0.5
+PowerPoint VBA（図形） || Shape.OLEFormat || OLE オブジェクトの情報を扱うオブジェクト。 || Debug.Print shp.OLEFormat.ProgID
+PowerPoint VBA（図形） || Shape.LinkFormat || リンクされたオブジェクトの情報を扱うオブジェクト。 || shp.LinkFormat.Update
+PowerPoint VBA（図形） || Shape.HorizontalFlip || 図形が左右反転しているかどうか。 || Debug.Print shp.HorizontalFlip
+PowerPoint VBA（図形） || Shape.VerticalFlip || 図形が上下反転しているかどうか。 || Debug.Print shp.VerticalFlip
+PowerPoint VBA（図形） || Shape.ShapeStyle || 図形に適用されているスタイル。 || shp.ShapeStyle = msoShapeStylePreset1
+PowerPoint VBA（図形） || Shape.Parent || 図形が置かれているスライドを返す。 || Debug.Print shp.Parent.SlideIndex
+PowerPoint VBA（図形） || Shape.Application || 図形が属するアプリケーションを返す。 || Debug.Print shp.Application.Name
+PowerPoint VBA（図形） || Shape.TextEffect || ワードアートの設定を扱うオブジェクト。 || shp.TextEffect.Text = "ワードアート"
+PowerPoint VBA（図形） || Shape.Callout || 吹き出し線の設定を扱うオブジェクト。 || shp.Callout.Type = msoCalloutTwo
+PowerPoint VBA（図形） || Shape.BackgroundStyle || 図形の背景のスタイル。 || shp.BackgroundStyle = msoBackgroundStylePreset1
+PowerPoint VBA（図形の範囲・整列・グループ） || ShapeRange.Count || 範囲に含まれる図形の数。 || Debug.Print ActiveWindow.Selection.ShapeRange.Count
+PowerPoint VBA（図形の範囲・整列・グループ） || ShapeRange.Align || 範囲内の図形をそろえる。 || sr.Align msoAlignLefts, msoFalse
+PowerPoint VBA（図形の範囲・整列・グループ） || ShapeRange.Distribute || 範囲内の図形を等間隔に配置する。 || sr.Distribute msoDistributeHorizontally, msoFalse
+PowerPoint VBA（図形の範囲・整列・グループ） || ShapeRange.Group || 範囲内の図形をグループ化する。 || Set grp = sr.Group
+PowerPoint VBA（図形の範囲・整列・グループ） || ShapeRange.Regroup || グループ解除した図形を元のグループに戻す。 || Set grp = sr.Regroup
+PowerPoint VBA（図形の範囲・整列・グループ） || ShapeRange.Ungroup || グループを解除する。 || sr.Ungroup
+PowerPoint VBA（図形の範囲・整列・グループ） || ShapeRange.MergeShapes || 図形を結合する（統合、型抜き/合成、重なり抽出など）。 || sr.MergeShapes msoMergeUnion
+PowerPoint VBA（図形の範囲・整列・グループ） || ShapeRange.ZOrder || 範囲内の図形の重なり順を変更する。 || sr.ZOrder msoSendToBack
+PowerPoint VBA（図形の範囲・整列・グループ） || ShapeRange.Duplicate || 範囲内の図形を複製する。 || sr.Duplicate
+PowerPoint VBA（図形の範囲・整列・グループ） || ShapeRange.Delete || 範囲内の図形を削除する。 || sr.Delete
+PowerPoint VBA（図形の範囲・整列・グループ） || ShapeRange.Select || 範囲内の図形を選択する。 || sr.Select
+PowerPoint VBA（図形の範囲・整列・グループ） || ShapeRange.Flip || 範囲内の図形を反転する。 || sr.Flip msoFlipHorizontal
+PowerPoint VBA（図形の範囲・整列・グループ） || Shape.PickUp || 図形の書式を記憶する。 || shp.PickUp
+PowerPoint VBA（図形の範囲・整列・グループ） || Shape.Apply || 記憶した書式を図形に適用する。 || shp2.Apply
+PowerPoint VBA（図形の範囲・整列・グループ） || msoAlignLefts || 整列の種類「左揃え」。 || sr.Align msoAlignLefts, msoFalse
+PowerPoint VBA（図形の範囲・整列・グループ） || msoAlignCenters || 整列の種類「左右中央揃え」。 || sr.Align msoAlignCenters, msoFalse
+PowerPoint VBA（図形の範囲・整列・グループ） || msoAlignRights || 整列の種類「右揃え」。 || sr.Align msoAlignRights, msoFalse
+PowerPoint VBA（図形の範囲・整列・グループ） || msoAlignTops || 整列の種類「上揃え」。 || sr.Align msoAlignTops, msoFalse
+PowerPoint VBA（図形の範囲・整列・グループ） || msoAlignMiddles || 整列の種類「上下中央揃え」。 || sr.Align msoAlignMiddles, msoFalse
+PowerPoint VBA（図形の範囲・整列・グループ） || msoAlignBottoms || 整列の種類「下揃え」。 || sr.Align msoAlignBottoms, msoFalse
+PowerPoint VBA（図形の範囲・整列・グループ） || msoDistributeHorizontally || 配置の種類「左右に整列」。 || sr.Distribute msoDistributeHorizontally, msoFalse
+PowerPoint VBA（図形の範囲・整列・グループ） || msoDistributeVertically || 配置の種類「上下に整列」。 || sr.Distribute msoDistributeVertically, msoFalse
+PowerPoint VBA（図形の範囲・整列・グループ） || msoMergeUnion || 図形の結合の種類「接合（統合）」。 || sr.MergeShapes msoMergeUnion
+PowerPoint VBA（図形の範囲・整列・グループ） || msoMergeCombine || 図形の結合の種類「合成」。 || sr.MergeShapes msoMergeCombine
+PowerPoint VBA（図形の範囲・整列・グループ） || msoMergeIntersect || 図形の結合の種類「交差」。 || sr.MergeShapes msoMergeIntersect
+PowerPoint VBA（図形の範囲・整列・グループ） || msoMergeSubtract || 図形の結合の種類「型抜き」。 || sr.MergeShapes msoMergeSubtract
+PowerPoint VBA（図形の範囲・整列・グループ） || msoMergeFragment || 図形の結合の種類「切り出し」。 || sr.MergeShapes msoMergeFragment
+PowerPoint VBA（図形の範囲・整列・グループ） || msoBringToFront || 重なり順「最前面へ移動」。 || shp.ZOrder msoBringToFront
+PowerPoint VBA（図形の範囲・整列・グループ） || msoSendToBack || 重なり順「最背面へ移動」。 || shp.ZOrder msoSendToBack
+PowerPoint VBA（図形の範囲・整列・グループ） || msoBringForward || 重なり順「前面へ移動」。 || shp.ZOrder msoBringForward
+PowerPoint VBA（図形の範囲・整列・グループ） || msoSendBackward || 重なり順「背面へ移動」。 || shp.ZOrder msoSendBackward
+PowerPoint VBA（図形の範囲・整列・グループ） || msoFlipHorizontal || 反転の向き「左右反転」。 || shp.Flip msoFlipHorizontal
+PowerPoint VBA（図形の範囲・整列・グループ） || msoFlipVertical || 反転の向き「上下反転」。 || shp.Flip msoFlipVertical
+PowerPoint VBA（図形の範囲・整列・グループ） || msoTrue || 真を表す MsoTriState の値（-1）。 || shp.Visible = msoTrue
+PowerPoint VBA（図形の範囲・整列・グループ） || msoFalse || 偽を表す MsoTriState の値（0）。 || shp.Visible = msoFalse
+PowerPoint VBA（図形の範囲・整列・グループ） || msoCTrue || 真を表すもう 1 つの値（1）。一部の読み取りで返る。 || Debug.Print msoCTrue
+PowerPoint VBA（図形の範囲・整列・グループ） || msoTriStateToggle || 現在の値を反転させる MsoTriState の値。 || shp.Visible = msoTriStateToggle
+PowerPoint VBA（図形の範囲・整列・グループ） || msoTriStateMixed || 複数の値が混在していることを示す MsoTriState の値。 || If shp.TextFrame2.TextRange.Font.Bold = msoTriStateMixed Then Debug.Print "混在"
+PowerPoint VBA（図形の範囲・整列・グループ） || msoAutoShape || 図形の種類「オートシェイプ」。 || If shp.Type = msoAutoShape Then Debug.Print "オートシェイプ"
+PowerPoint VBA（図形の範囲・整列・グループ） || msoCallout || 図形の種類「吹き出し線」。 || If shp.Type = msoCallout Then Debug.Print "吹き出し線"
+PowerPoint VBA（図形の範囲・整列・グループ） || msoChart || 図形の種類「グラフ」。 || If shp.Type = msoChart Then Debug.Print "グラフ"
+PowerPoint VBA（図形の範囲・整列・グループ） || msoComment || 図形の種類「コメント」。 || If shp.Type = msoComment Then Debug.Print "コメント"
+PowerPoint VBA（図形の範囲・整列・グループ） || msoFreeform || 図形の種類「フリーフォーム」。 || If shp.Type = msoFreeform Then Debug.Print "フリーフォーム"
+PowerPoint VBA（図形の範囲・整列・グループ） || msoGroup || 図形の種類「グループ」。 || If shp.Type = msoGroup Then Debug.Print "グループ"
+PowerPoint VBA（図形の範囲・整列・グループ） || msoEmbeddedOLEObject || 図形の種類「埋め込み OLE オブジェクト」。 || If shp.Type = msoEmbeddedOLEObject Then Debug.Print "埋め込み OLE"
+PowerPoint VBA（図形の範囲・整列・グループ） || msoLinkedOLEObject || 図形の種類「リンク OLE オブジェクト」。 || If shp.Type = msoLinkedOLEObject Then Debug.Print "リンク OLE"
+PowerPoint VBA（図形の範囲・整列・グループ） || msoLine || 図形の種類「線」。 || If shp.Type = msoLine Then Debug.Print "線"
+PowerPoint VBA（図形の範囲・整列・グループ） || msoPicture || 図形の種類「図」。 || If shp.Type = msoPicture Then Debug.Print "図"
+PowerPoint VBA（図形の範囲・整列・グループ） || msoLinkedPicture || 図形の種類「リンクされた図」。 || If shp.Type = msoLinkedPicture Then Debug.Print "リンク画像"
+PowerPoint VBA（図形の範囲・整列・グループ） || msoPlaceholder || 図形の種類「プレースホルダー」。 || If shp.Type = msoPlaceholder Then Debug.Print "プレースホルダー"
+PowerPoint VBA（図形の範囲・整列・グループ） || msoTextEffect || 図形の種類「ワードアート」。 || If shp.Type = msoTextEffect Then Debug.Print "ワードアート"
+PowerPoint VBA（図形の範囲・整列・グループ） || msoMedia || 図形の種類「メディア（動画・音声）」。 || If shp.Type = msoMedia Then Debug.Print "メディア"
+PowerPoint VBA（図形の範囲・整列・グループ） || msoTextBox || 図形の種類「テキストボックス」。 || If shp.Type = msoTextBox Then Debug.Print "テキストボックス"
+PowerPoint VBA（図形の範囲・整列・グループ） || msoTable || 図形の種類「表」。 || If shp.Type = msoTable Then Debug.Print "表"
+PowerPoint VBA（図形の範囲・整列・グループ） || msoCanvas || 図形の種類「描画キャンバス」。 || If shp.Type = msoCanvas Then Debug.Print "キャンバス"
+PowerPoint VBA（図形の範囲・整列・グループ） || msoDiagram || 図形の種類「ダイアグラム（旧式）」。 || If shp.Type = msoDiagram Then Debug.Print "ダイアグラム"
+PowerPoint VBA（図形の範囲・整列・グループ） || msoInk || 図形の種類「インク」。 || If shp.Type = msoInk Then Debug.Print "インク"
+PowerPoint VBA（図形の範囲・整列・グループ） || msoSmartArt || 図形の種類「SmartArt」。 || If shp.Type = msoSmartArt Then Debug.Print "SmartArt"
+PowerPoint VBA（図形の範囲・整列・グループ） || msoWebVideo || 図形の種類「Web ビデオ」。 || If shp.Type = msoWebVideo Then Debug.Print "Web ビデオ"
+PowerPoint VBA（図形の範囲・整列・グループ） || msoGraphic || 図形の種類「グラフィック（SVG など）」。 || If shp.Type = msoGraphic Then Debug.Print "グラフィック"
+PowerPoint VBA（図形の範囲・整列・グループ） || mso3DModel || 図形の種類「3D モデル」。 || If shp.Type = mso3DModel Then Debug.Print "3D モデル"
+PowerPoint VBA（図形の範囲・整列・グループ） || msoConnectorStraight || コネクタの種類「直線」。 || shp.ConnectorFormat.Type = msoConnectorStraight
+PowerPoint VBA（図形の範囲・整列・グループ） || msoConnectorElbow || コネクタの種類「カギ線」。 || shp.ConnectorFormat.Type = msoConnectorElbow
+PowerPoint VBA（図形の範囲・整列・グループ） || msoConnectorCurve || コネクタの種類「曲線」。 || shp.ConnectorFormat.Type = msoConnectorCurve
+PowerPoint VBA（図形の範囲・整列・グループ） || msoSegmentLine || フリーフォームの線分の種類「直線」。 || ff.AddNodes msoSegmentLine, msoEditingAuto, 200, 50
+PowerPoint VBA（図形の範囲・整列・グループ） || msoSegmentCurve || フリーフォームの線分の種類「曲線」。 || ff.AddNodes msoSegmentCurve, msoEditingCorner, 100, 0, 150, 50, 200, 50
+PowerPoint VBA（図形の範囲・整列・グループ） || msoEditingAuto || ノードの編集方法「自動」。 || ff.AddNodes msoSegmentLine, msoEditingAuto, 200, 50
+PowerPoint VBA（図形の範囲・整列・グループ） || msoEditingCorner || ノードの編集方法「コーナー」。 || ff.AddNodes msoSegmentCurve, msoEditingCorner, 100, 0, 150, 50, 200, 50
+PowerPoint VBA（図形の範囲・整列・グループ） || ppShapeFormatPNG || 図形の書き出し形式「PNG」。 || shp.Export "C:\shape.png", ppShapeFormatPNG
+PowerPoint VBA（図形の範囲・整列・グループ） || ppShapeFormatJPG || 図形の書き出し形式「JPEG」。 || shp.Export "C:\shape.jpg", ppShapeFormatJPG
+PowerPoint VBA（図形の範囲・整列・グループ） || ppShapeFormatGIF || 図形の書き出し形式「GIF」。 || shp.Export "C:\shape.gif", ppShapeFormatGIF
+PowerPoint VBA（図形の範囲・整列・グループ） || ppShapeFormatBMP || 図形の書き出し形式「BMP」。 || shp.Export "C:\shape.bmp", ppShapeFormatBMP
+PowerPoint VBA（図形の範囲・整列・グループ） || ppShapeFormatWMF || 図形の書き出し形式「Windows メタファイル」。 || shp.Export "C:\shape.wmf", ppShapeFormatWMF
+PowerPoint VBA（図形の範囲・整列・グループ） || ppPastePNG || 貼り付け形式「PNG」。 || ActiveWindow.View.PasteSpecial ppPastePNG
+PowerPoint VBA（図形の範囲・整列・グループ） || ppPasteJPG || 貼り付け形式「JPEG」。 || ActiveWindow.View.PasteSpecial ppPasteJPG
+PowerPoint VBA（図形の範囲・整列・グループ） || ppPasteGIF || 貼り付け形式「GIF」。 || ActiveWindow.View.PasteSpecial ppPasteGIF
+PowerPoint VBA（図形の範囲・整列・グループ） || ppPasteBitmap || 貼り付け形式「ビットマップ」。 || ActiveWindow.View.PasteSpecial ppPasteBitmap
+PowerPoint VBA（図形の範囲・整列・グループ） || ppPasteEnhancedMetafile || 貼り付け形式「拡張メタファイル」。 || ActiveWindow.View.PasteSpecial ppPasteEnhancedMetafile
+PowerPoint VBA（図形の範囲・整列・グループ） || ppPasteHTML || 貼り付け形式「HTML」。 || ActiveWindow.View.PasteSpecial ppPasteHTML
+PowerPoint VBA（図形の範囲・整列・グループ） || ppPasteRTF || 貼り付け形式「リッチテキスト」。 || ActiveWindow.View.PasteSpecial ppPasteRTF
+PowerPoint VBA（図形の範囲・整列・グループ） || ppPasteText || 貼り付け形式「テキスト」。 || ActiveWindow.View.PasteSpecial ppPasteText
+PowerPoint VBA（図形の範囲・整列・グループ） || ppPasteOLEObject || 貼り付け形式「OLE オブジェクト」。 || ActiveWindow.View.PasteSpecial ppPasteOLEObject
+PowerPoint VBA（図形の範囲・整列・グループ） || ppPasteDefault || 貼り付け形式「既定」。 || ActiveWindow.View.PasteSpecial ppPasteDefault
+PowerPoint VBA（図形の範囲・整列・グループ） || msoShapeStylePreset1 || 図形スタイルのプリセット 1。 || shp.ShapeStyle = msoShapeStylePreset1
+PowerPoint VBA（図形の範囲・整列・グループ） || msoBackgroundStylePreset1 || 背景スタイルのプリセット 1。 || ActivePresentation.Slides(1).BackgroundStyle = msoBackgroundStylePreset1

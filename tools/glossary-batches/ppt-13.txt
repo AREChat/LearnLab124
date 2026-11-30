@@ -1,0 +1,187 @@
+# PowerPoint 第13回：VBA（スライド・マスター・テーマ・セクション・コメント）
+PowerPoint VBA（スライド） || Slides.Add || 指定した位置にレイアウトの種類を選んで新しいスライドを追加する。 || ActivePresentation.Slides.Add 2, ppLayoutTitleOnly
+PowerPoint VBA（スライド） || Slides.AddSlide || 指定した位置にカスタムレイアウトを使って新しいスライドを追加する。 || ActivePresentation.Slides.AddSlide 2, ActivePresentation.SlideMaster.CustomLayouts(2)
+PowerPoint VBA（スライド） || Slides.Count || スライドの数。 || Debug.Print ActivePresentation.Slides.Count
+PowerPoint VBA（スライド） || Slides.Item || 番号または名前を指定してスライドを取り出す。 || Set sld = ActivePresentation.Slides.Item(1)
+PowerPoint VBA（スライド） || Slides.FindBySlideID || スライド ID を指定してスライドを取り出す。 || Set sld = ActivePresentation.Slides.FindBySlideID(256)
+PowerPoint VBA（スライド） || Slides.InsertFromFile || 別のプレゼンテーションからスライドを挿入する。 || ActivePresentation.Slides.InsertFromFile "C:\a.pptx", 1, 2, 4
+PowerPoint VBA（スライド） || Slides.Paste || クリップボードのスライドを貼り付ける。 || ActivePresentation.Slides.Paste 3
+PowerPoint VBA（スライド） || Slides.Range || 指定したスライドの範囲（SlideRange）を返す。 || Set rng = ActivePresentation.Slides.Range(Array(1, 3))
+PowerPoint VBA（スライド） || Slide.SlideIndex || スライドの現在の位置（番号）。 || Debug.Print ActivePresentation.Slides(2).SlideIndex
+PowerPoint VBA（スライド） || Slide.SlideID || スライドに割り当てられた固有の ID。位置が変わっても変わらない。 || Debug.Print ActivePresentation.Slides(2).SlideID
+PowerPoint VBA（スライド） || Slide.SlideNumber || スライドに表示される番号。開始番号の設定に影響される。 || Debug.Print ActivePresentation.Slides(2).SlideNumber
+PowerPoint VBA（スライド） || Slide.Name || スライドの名前。 || ActivePresentation.Slides(1).Name = "表紙"
+PowerPoint VBA（スライド） || Slide.Shapes || スライド上の図形の集まり。 || Debug.Print ActivePresentation.Slides(1).Shapes.Count
+PowerPoint VBA（スライド） || Slide.Layout || スライドのレイアウトの種類（ppSlideLayout）。 || ActivePresentation.Slides(1).Layout = ppLayoutTitleOnly
+PowerPoint VBA（スライド） || Slide.CustomLayout || スライドに適用されているカスタムレイアウト。 || Set ActivePresentation.Slides(1).CustomLayout = ActivePresentation.SlideMaster.CustomLayouts(2)
+PowerPoint VBA（スライド） || Slide.Design || スライドに適用されているデザイン。 || Debug.Print ActivePresentation.Slides(1).Design.Name
+PowerPoint VBA（スライド） || Slide.Master || スライドに適用されているマスター。 || Debug.Print ActivePresentation.Slides(1).Master.Name
+PowerPoint VBA（スライド） || Slide.Background || スライドの背景を扱うオブジェクト。 || ActivePresentation.Slides(1).Background.Fill.ForeColor.RGB = RGB(240, 240, 240)
+PowerPoint VBA（スライド） || Slide.FollowMasterBackground || マスターの背景に従うかどうか。 || ActivePresentation.Slides(1).FollowMasterBackground = msoFalse
+PowerPoint VBA（スライド） || Slide.DisplayMasterShapes || マスター上の図形をスライドに表示するかどうか。 || ActivePresentation.Slides(1).DisplayMasterShapes = msoFalse
+PowerPoint VBA（スライド） || Slide.NotesPage || スライドのノートページ。 || Debug.Print ActivePresentation.Slides(1).NotesPage.Shapes.Count
+PowerPoint VBA（スライド） || Slide.HeadersFooters || ヘッダー・フッター・日付・スライド番号の設定。 || ActivePresentation.Slides(1).HeadersFooters.Footer.Visible = msoTrue
+PowerPoint VBA（スライド） || Slide.TimeLine || スライドのアニメーション（タイムライン）を扱うオブジェクト。 || Debug.Print ActivePresentation.Slides(1).TimeLine.MainSequence.Count
+PowerPoint VBA（スライド） || Slide.SlideShowTransition || スライドの画面切り替え効果を扱うオブジェクト。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectFade
+PowerPoint VBA（スライド） || Slide.Comments || スライドのコメントの集まり。 || Debug.Print ActivePresentation.Slides(1).Comments.Count
+PowerPoint VBA（スライド） || Slide.Tags || スライドに付けるタグの集まり。 || ActivePresentation.Slides(1).Tags.Add "状態", "確認済み"
+PowerPoint VBA（スライド） || Slide.Hyperlinks || スライド上のハイパーリンクの集まり。 || Debug.Print ActivePresentation.Slides(1).Hyperlinks.Count
+PowerPoint VBA（スライド） || Slide.ThemeColorScheme || スライドに適用されているテーマの配色。 || Debug.Print ActivePresentation.Slides(1).ThemeColorScheme.Colors(msoThemeAccent1).RGB
+PowerPoint VBA（スライド） || Slide.Duplicate || スライドを複製して、直後に挿入する。 || ActivePresentation.Slides(1).Duplicate
+PowerPoint VBA（スライド） || Slide.Delete || スライドを削除する。 || ActivePresentation.Slides(3).Delete
+PowerPoint VBA（スライド） || Slide.Copy || スライドをクリップボードにコピーする。 || ActivePresentation.Slides(1).Copy
+PowerPoint VBA（スライド） || Slide.Cut || スライドを切り取ってクリップボードに入れる。 || ActivePresentation.Slides(1).Cut
+PowerPoint VBA（スライド） || Slide.MoveTo || スライドを指定した位置に移動する。 || ActivePresentation.Slides(1).MoveTo 3
+PowerPoint VBA（スライド） || Slide.MoveToSectionStart || スライドを指定したセクションの先頭に移動する。 || ActivePresentation.Slides(4).MoveToSectionStart 2
+PowerPoint VBA（スライド） || Slide.sectionIndex || スライドが属するセクションの番号。 || Debug.Print ActivePresentation.Slides(2).sectionIndex
+PowerPoint VBA（スライド） || Slide.Export || スライドを画像ファイルとして書き出す。 || ActivePresentation.Slides(1).Export "C:\s1.png", "PNG", 1920, 1080
+PowerPoint VBA（スライド） || Slide.ApplyTemplate || スライドに別のテンプレートのデザインを適用する。 || ActivePresentation.Slides(1).ApplyTemplate "C:\a.potx"
+PowerPoint VBA（スライド） || Slide.Select || スライドを選択する。 || ActivePresentation.Slides(1).Select
+PowerPoint VBA（スライド） || Slide.CustomerData || スライドに保存するユーザー定義のデータ。 || Debug.Print ActivePresentation.Slides(1).CustomerData.Count
+PowerPoint VBA（スライド） || Slide.PrintSteps || アニメーションの段階ごとに印刷した場合のスライド数。 || Debug.Print ActivePresentation.Slides(1).PrintSteps
+PowerPoint VBA（スライド） || SlideRange.Count || スライドの範囲に含まれるスライドの数。 || Debug.Print ActiveWindow.Selection.SlideRange.Count
+PowerPoint VBA（スライド） || SlideRange.Delete || 範囲内のスライドをまとめて削除する。 || ActiveWindow.Selection.SlideRange.Delete
+PowerPoint VBA（スライド） || SlideRange.Duplicate || 範囲内のスライドをまとめて複製する。 || ActiveWindow.Selection.SlideRange.Duplicate
+PowerPoint VBA（スライド） || SlideRange.MoveTo || 範囲内のスライドをまとめて移動する。 || ActiveWindow.Selection.SlideRange.MoveTo 1
+PowerPoint VBA（スライド） || SlideRange.Shapes || 範囲内のスライドの図形をまとめて扱う。 || Debug.Print ActiveWindow.Selection.SlideRange.Shapes.Count
+PowerPoint VBA（スライド） || SlideRange.Export || 範囲内の最初のスライドを画像として書き出す。 || ActiveWindow.Selection.SlideRange.Export "C:\s.png", "PNG"
+PowerPoint VBA（マスター・デザイン・テーマ） || Presentation.SlideMaster.CustomLayouts || スライドマスターに含まれるカスタムレイアウトの集まり。 || Debug.Print ActivePresentation.SlideMaster.CustomLayouts.Count
+PowerPoint VBA（マスター・デザイン・テーマ） || CustomLayouts.Add || 指定した位置に新しいカスタムレイアウトを追加する。 || ActivePresentation.SlideMaster.CustomLayouts.Add 3
+PowerPoint VBA（マスター・デザイン・テーマ） || CustomLayouts.Paste || コピーしたレイアウトを貼り付ける。 || ActivePresentation.SlideMaster.CustomLayouts.Paste
+PowerPoint VBA（マスター・デザイン・テーマ） || CustomLayout.Name || カスタムレイアウトの名前。 || Debug.Print ActivePresentation.SlideMaster.CustomLayouts(1).Name
+PowerPoint VBA（マスター・デザイン・テーマ） || CustomLayout.Delete || カスタムレイアウトを削除する。 || ActivePresentation.SlideMaster.CustomLayouts(10).Delete
+PowerPoint VBA（マスター・デザイン・テーマ） || CustomLayout.MoveTo || カスタムレイアウトを指定した位置に移動する。 || ActivePresentation.SlideMaster.CustomLayouts(3).MoveTo 1
+PowerPoint VBA（マスター・デザイン・テーマ） || CustomLayout.Duplicate || カスタムレイアウトを複製する。 || ActivePresentation.SlideMaster.CustomLayouts(2).Duplicate
+PowerPoint VBA（マスター・デザイン・テーマ） || CustomLayout.Index || レイアウトの位置の番号。 || Debug.Print ActivePresentation.SlideMaster.CustomLayouts(2).Index
+PowerPoint VBA（マスター・デザイン・テーマ） || CustomLayout.Shapes || レイアウト上の図形の集まり。 || Debug.Print ActivePresentation.SlideMaster.CustomLayouts(1).Shapes.Count
+PowerPoint VBA（マスター・デザイン・テーマ） || CustomLayout.Design || レイアウトが属するデザイン。 || Debug.Print ActivePresentation.SlideMaster.CustomLayouts(1).Design.Name
+PowerPoint VBA（マスター・デザイン・テーマ） || CustomLayout.FollowMasterBackground || レイアウトがマスターの背景に従うかどうか。 || ActivePresentation.SlideMaster.CustomLayouts(1).FollowMasterBackground = msoTrue
+PowerPoint VBA（マスター・デザイン・テーマ） || CustomLayout.DisplayMasterShapes || マスター上の図形をレイアウトに表示するかどうか。 || ActivePresentation.SlideMaster.CustomLayouts(1).DisplayMasterShapes = msoTrue
+PowerPoint VBA（マスター・デザイン・テーマ） || CustomLayout.MatchingName || レイアウトの一致に使う名前。 || Debug.Print ActivePresentation.SlideMaster.CustomLayouts(1).MatchingName
+PowerPoint VBA（マスター・デザイン・テーマ） || CustomLayout.Preserved || レイアウトを削除されないよう保持するかどうか。 || ActivePresentation.SlideMaster.CustomLayouts(1).Preserved = msoTrue
+PowerPoint VBA（マスター・デザイン・テーマ） || SlideMaster.Shapes || スライドマスター上の図形の集まり。 || Debug.Print ActivePresentation.SlideMaster.Shapes.Count
+PowerPoint VBA（マスター・デザイン・テーマ） || SlideMaster.Theme || スライドマスターのテーマ（Theme オブジェクト）。 || Debug.Print ActivePresentation.SlideMaster.Theme.ThemeColorScheme.Colors(msoThemeAccent1).RGB
+PowerPoint VBA（マスター・デザイン・テーマ） || SlideMaster.TextStyles || タイトルや本文などの文字スタイルの集まり。 || ActivePresentation.SlideMaster.TextStyles(ppBodyStyle).Levels(1).Font.Size = 24
+PowerPoint VBA（マスター・デザイン・テーマ） || SlideMaster.Background || マスターの背景を扱うオブジェクト。 || ActivePresentation.SlideMaster.Background.Fill.ForeColor.RGB = RGB(255, 255, 255)
+PowerPoint VBA（マスター・デザイン・テーマ） || SlideMaster.HeadersFooters || マスターのヘッダー・フッターの設定。 || ActivePresentation.SlideMaster.HeadersFooters.SlideNumber.Visible = msoTrue
+PowerPoint VBA（マスター・デザイン・テーマ） || SlideMaster.Name || スライドマスターの名前。 || Debug.Print ActivePresentation.SlideMaster.Name
+PowerPoint VBA（マスター・デザイン・テーマ） || SlideMaster.Width || スライドマスターの幅。 || Debug.Print ActivePresentation.SlideMaster.Width
+PowerPoint VBA（マスター・デザイン・テーマ） || SlideMaster.Height || スライドマスターの高さ。 || Debug.Print ActivePresentation.SlideMaster.Height
+PowerPoint VBA（マスター・デザイン・テーマ） || Design.Name || デザインの名前。 || ActivePresentation.Designs(1).Name = "標準デザイン"
+PowerPoint VBA（マスター・デザイン・テーマ） || Design.SlideMaster || デザインのスライドマスターを返す。 || Debug.Print ActivePresentation.Designs(1).SlideMaster.Name
+PowerPoint VBA（マスター・デザイン・テーマ） || Design.Delete || デザインを削除する。 || ActivePresentation.Designs(2).Delete
+PowerPoint VBA（マスター・デザイン・テーマ） || Design.Preserved || デザインを使われなくなっても残すかどうか。 || ActivePresentation.Designs(1).Preserved = msoTrue
+PowerPoint VBA（マスター・デザイン・テーマ） || Design.Index || デザインの位置の番号。 || Debug.Print ActivePresentation.Designs(1).Index
+PowerPoint VBA（マスター・デザイン・テーマ） || Design.HasTitleMaster || デザインにタイトルマスターがあるかどうか。 || Debug.Print ActivePresentation.Designs(1).HasTitleMaster
+PowerPoint VBA（マスター・デザイン・テーマ） || Design.AddTitleMaster || デザインにタイトルマスターを追加する。 || ActivePresentation.Designs(1).AddTitleMaster
+PowerPoint VBA（マスター・デザイン・テーマ） || Designs.Add || 新しいデザインを追加する。 || ActivePresentation.Designs.Add "新デザイン"
+PowerPoint VBA（マスター・デザイン・テーマ） || Designs.Load || テンプレートファイルからデザインを読み込む。 || ActivePresentation.Designs.Load "C:\a.potx"
+PowerPoint VBA（マスター・デザイン・テーマ） || Designs.Clone || 既存のデザインを複製する。 || ActivePresentation.Designs.Clone ActivePresentation.Designs(1)
+PowerPoint VBA（マスター・デザイン・テーマ） || Theme.ThemeColorScheme || テーマの配色（ThemeColorScheme）。 || Debug.Print ActivePresentation.SlideMaster.Theme.ThemeColorScheme.Colors(1).RGB
+PowerPoint VBA（マスター・デザイン・テーマ） || Theme.ThemeFontScheme || テーマのフォントのセット。 || Debug.Print ActivePresentation.SlideMaster.Theme.ThemeFontScheme.MajorFont(msoThemeLatin).Name
+PowerPoint VBA（マスター・デザイン・テーマ） || Theme.ThemeEffectScheme || テーマの効果のセット。 || ActivePresentation.SlideMaster.Theme.ThemeEffectScheme.Load "C:\a.eftx"
+PowerPoint VBA（マスター・デザイン・テーマ） || ThemeColorScheme.Colors || テーマの 12 色を番号または名前で扱う。 || ActivePresentation.SlideMaster.Theme.ThemeColorScheme.Colors(msoThemeAccent1).RGB = RGB(0, 112, 192)
+PowerPoint VBA（マスター・デザイン・テーマ） || ThemeColorScheme.Load || 配色ファイル（.xml）からテーマの配色を読み込む。 || ActivePresentation.SlideMaster.Theme.ThemeColorScheme.Load "C:\colors.xml"
+PowerPoint VBA（マスター・デザイン・テーマ） || ThemeColorScheme.Save || 現在のテーマの配色をファイルに保存する。 || ActivePresentation.SlideMaster.Theme.ThemeColorScheme.Save "C:\colors.xml"
+PowerPoint VBA（マスター・デザイン・テーマ） || ThemeFontScheme.MajorFont || 見出し用フォントのセット。 || ActivePresentation.SlideMaster.Theme.ThemeFontScheme.MajorFont(msoThemeLatin).Name = "Arial"
+PowerPoint VBA（マスター・デザイン・テーマ） || ThemeFontScheme.MinorFont || 本文用フォントのセット。 || ActivePresentation.SlideMaster.Theme.ThemeFontScheme.MinorFont(msoThemeLatin).Name = "Arial"
+PowerPoint VBA（マスター・デザイン・テーマ） || msoThemeLatin || テーマフォントの種類「英数字」。 || ThemeFontScheme.MajorFont(msoThemeLatin)
+PowerPoint VBA（マスター・デザイン・テーマ） || msoThemeEastAsian || テーマフォントの種類「日本語などの東アジア言語」。 || ThemeFontScheme.MajorFont(msoThemeEastAsian).Name = "游ゴシック"
+PowerPoint VBA（マスター・デザイン・テーマ） || msoThemeComplexScript || テーマフォントの種類「複雑な文字（アラビア語など）」。 || ThemeFontScheme.MajorFont(msoThemeComplexScript)
+PowerPoint VBA（マスター・デザイン・テーマ） || msoThemeDark1 || テーマの色「テキスト 1（濃色 1）」。 || ThemeColorScheme.Colors(msoThemeDark1).RGB
+PowerPoint VBA（マスター・デザイン・テーマ） || msoThemeLight1 || テーマの色「背景 1（淡色 1）」。 || ThemeColorScheme.Colors(msoThemeLight1).RGB
+PowerPoint VBA（マスター・デザイン・テーマ） || msoThemeDark2 || テーマの色「テキスト 2（濃色 2）」。 || ThemeColorScheme.Colors(msoThemeDark2).RGB
+PowerPoint VBA（マスター・デザイン・テーマ） || msoThemeLight2 || テーマの色「背景 2（淡色 2）」。 || ThemeColorScheme.Colors(msoThemeLight2).RGB
+PowerPoint VBA（マスター・デザイン・テーマ） || msoThemeAccent1 || テーマの色「アクセント 1」。 || ThemeColorScheme.Colors(msoThemeAccent1).RGB
+PowerPoint VBA（マスター・デザイン・テーマ） || msoThemeAccent2 || テーマの色「アクセント 2」。 || ThemeColorScheme.Colors(msoThemeAccent2).RGB
+PowerPoint VBA（マスター・デザイン・テーマ） || msoThemeAccent3 || テーマの色「アクセント 3」。 || ThemeColorScheme.Colors(msoThemeAccent3).RGB
+PowerPoint VBA（マスター・デザイン・テーマ） || msoThemeAccent4 || テーマの色「アクセント 4」。 || ThemeColorScheme.Colors(msoThemeAccent4).RGB
+PowerPoint VBA（マスター・デザイン・テーマ） || msoThemeAccent5 || テーマの色「アクセント 5」。 || ThemeColorScheme.Colors(msoThemeAccent5).RGB
+PowerPoint VBA（マスター・デザイン・テーマ） || msoThemeAccent6 || テーマの色「アクセント 6」。 || ThemeColorScheme.Colors(msoThemeAccent6).RGB
+PowerPoint VBA（マスター・デザイン・テーマ） || msoThemeHyperlink || テーマの色「ハイパーリンク」。 || ThemeColorScheme.Colors(msoThemeHyperlink).RGB
+PowerPoint VBA（マスター・デザイン・テーマ） || msoThemeFollowedHyperlink || テーマの色「表示済みのハイパーリンク」。 || ThemeColorScheme.Colors(msoThemeFollowedHyperlink).RGB
+PowerPoint VBA（マスター・デザイン・テーマ） || msoThemeColorText1 || オブジェクトの色の種類「テーマの色：テキスト 1」。 || shp.Fill.ForeColor.ObjectThemeColor = msoThemeColorText1
+PowerPoint VBA（マスター・デザイン・テーマ） || msoThemeColorBackground1 || オブジェクトの色の種類「テーマの色：背景 1」。 || shp.Fill.ForeColor.ObjectThemeColor = msoThemeColorBackground1
+PowerPoint VBA（マスター・デザイン・テーマ） || msoThemeColorAccent1 || オブジェクトの色の種類「テーマの色：アクセント 1」。 || shp.Fill.ForeColor.ObjectThemeColor = msoThemeColorAccent1
+PowerPoint VBA（マスター・デザイン・テーマ） || msoThemeColorAccent2 || オブジェクトの色の種類「テーマの色：アクセント 2」。 || shp.Fill.ForeColor.ObjectThemeColor = msoThemeColorAccent2
+PowerPoint VBA（マスター・デザイン・テーマ） || msoThemeColorAccent3 || オブジェクトの色の種類「テーマの色：アクセント 3」。 || shp.Fill.ForeColor.ObjectThemeColor = msoThemeColorAccent3
+PowerPoint VBA（マスター・デザイン・テーマ） || msoThemeColorAccent4 || オブジェクトの色の種類「テーマの色：アクセント 4」。 || shp.Fill.ForeColor.ObjectThemeColor = msoThemeColorAccent4
+PowerPoint VBA（マスター・デザイン・テーマ） || msoThemeColorAccent5 || オブジェクトの色の種類「テーマの色：アクセント 5」。 || shp.Fill.ForeColor.ObjectThemeColor = msoThemeColorAccent5
+PowerPoint VBA（マスター・デザイン・テーマ） || msoThemeColorAccent6 || オブジェクトの色の種類「テーマの色：アクセント 6」。 || shp.Fill.ForeColor.ObjectThemeColor = msoThemeColorAccent6
+PowerPoint VBA（マスター・デザイン・テーマ） || msoThemeColorHyperlink || オブジェクトの色の種類「テーマの色：ハイパーリンク」。 || shp.Fill.ForeColor.ObjectThemeColor = msoThemeColorHyperlink
+PowerPoint VBA（マスター・デザイン・テーマ） || ColorFormat.ObjectThemeColor || テーマの色を使って色を指定する。 || shp.Fill.ForeColor.ObjectThemeColor = msoThemeColorAccent1
+PowerPoint VBA（マスター・デザイン・テーマ） || ColorFormat.TintAndShade || 色を明るく、または暗くする度合い（-1〜1）。 || shp.Fill.ForeColor.TintAndShade = 0.4
+PowerPoint VBA（マスター・デザイン・テーマ） || ColorFormat.Brightness || 色の明るさの調整値（-1〜1）。 || shp.Fill.ForeColor.Brightness = 0.4
+PowerPoint VBA（マスター・デザイン・テーマ） || ColorFormat.RGB || 赤・緑・青の組み合わせで色を指定する。 || shp.Fill.ForeColor.RGB = RGB(255, 0, 0)
+PowerPoint VBA（マスター・デザイン・テーマ） || ColorFormat.Type || 色の種類（RGB、スキームなど）。 || Debug.Print shp.Fill.ForeColor.Type
+PowerPoint VBA（マスター・デザイン・テーマ） || ColorFormat.SchemeColor || 旧式のスキームの色を指定する。 || shp.Fill.ForeColor.SchemeColor = ppAccent1
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || HeadersFooters.Footer || フッターの設定（Visible と Text）。 || ActivePresentation.Slides(1).HeadersFooters.Footer.Text = "社外秘"
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || HeadersFooters.DateAndTime || 日付と時刻の設定。 || ActivePresentation.Slides(1).HeadersFooters.DateAndTime.Visible = msoTrue
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || HeadersFooters.SlideNumber || スライド番号の設定。 || ActivePresentation.Slides(1).HeadersFooters.SlideNumber.Visible = msoTrue
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || HeadersFooters.Header || ヘッダーの設定（ノートや配布資料で使う）。 || ActivePresentation.NotesMaster.HeadersFooters.Header.Text = "議事メモ"
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || HeadersFooters.DisplayOnTitleSlide || タイトルスライドにもヘッダー・フッターを表示するかどうか。 || ActivePresentation.SlideMaster.HeadersFooters.DisplayOnTitleSlide = msoFalse
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || HeadersFooters.Clear || ヘッダー・フッターの設定を消去する。 || ActivePresentation.Slides(1).HeadersFooters.Clear
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || HeadersFooters.Footer.Visible || フッターを表示するかどうか。 || ActivePresentation.Slides(1).HeadersFooters.Footer.Visible = msoTrue
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || HeadersFooters.Footer.Text || フッターに表示する文字列。 || ActivePresentation.Slides(1).HeadersFooters.Footer.Text = "社外秘"
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || DateAndTime.UseFormat || 日付を自動更新（True）か固定（False）かを決める。 || ActivePresentation.Slides(1).HeadersFooters.DateAndTime.UseFormat = msoTrue
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || DateAndTime.Format || 自動更新する日付の形式。 || ActivePresentation.Slides(1).HeadersFooters.DateAndTime.Format = ppDateTimeMdyy
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || DateAndTime.Text || 固定の日付として表示する文字列。 || ActivePresentation.Slides(1).HeadersFooters.DateAndTime.Text = "2026年12月1日"
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || ppDateTimeMdyy || 日付と時刻の形式「月/日/年」。 || HeadersFooters.DateAndTime.Format = ppDateTimeMdyy
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || ppDateTimeddddMMMMddyyyy || 日付と時刻の形式「曜日, 月 日, 年」。 || HeadersFooters.DateAndTime.Format = ppDateTimeddddMMMMddyyyy
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || ppDateTimedMMMMyyyy || 日付と時刻の形式「日 月 年」。 || HeadersFooters.DateAndTime.Format = ppDateTimedMMMMyyyy
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || ppDateTimeMMMMdyyyy || 日付と時刻の形式「月 日, 年」。 || HeadersFooters.DateAndTime.Format = ppDateTimeMMMMdyyyy
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || ppDateTimeHmm || 日付と時刻の形式「時:分（24 時間）」。 || HeadersFooters.DateAndTime.Format = ppDateTimeHmm
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || ppDateTimeHmmss || 日付と時刻の形式「時:分:秒（24 時間）」。 || HeadersFooters.DateAndTime.Format = ppDateTimeHmmss
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || ppDateTimehmmAMPM || 日付と時刻の形式「時:分 午前／午後」。 || HeadersFooters.DateAndTime.Format = ppDateTimehmmAMPM
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || ppDateTimeFigureOut || 日付と時刻の形式「言語に合わせた既定の形式」。 || HeadersFooters.DateAndTime.Format = ppDateTimeFigureOut
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || SlideShowTransition.EntryEffect || 画面切り替えの効果の種類。 || ActivePresentation.Slides(1).SlideShowTransition.EntryEffect = ppEffectFade
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || SlideShowTransition.Speed || 画面切り替えの速度（遅い・標準・速い）。 || ActivePresentation.Slides(1).SlideShowTransition.Speed = ppTransitionSpeedFast
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || SlideShowTransition.Duration || 画面切り替えにかかる時間（秒）。 || ActivePresentation.Slides(1).SlideShowTransition.Duration = 1.5
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || SlideShowTransition.AdvanceOnClick || クリックでスライドを進めるかどうか。 || ActivePresentation.Slides(1).SlideShowTransition.AdvanceOnClick = msoTrue
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || SlideShowTransition.AdvanceOnTime || 一定時間後に自動でスライドを進めるかどうか。 || ActivePresentation.Slides(1).SlideShowTransition.AdvanceOnTime = msoTrue
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || SlideShowTransition.AdvanceTime || 自動でスライドを進めるまでの時間（秒）。 || ActivePresentation.Slides(1).SlideShowTransition.AdvanceTime = 5
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || SlideShowTransition.Hidden || スライドショーでスライドを非表示にするかどうか。 || ActivePresentation.Slides(2).SlideShowTransition.Hidden = msoTrue
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || SlideShowTransition.SoundEffect || 画面切り替え時のサウンド効果。 || ActivePresentation.Slides(1).SlideShowTransition.SoundEffect.ImportFromFile "C:\a.wav"
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || SlideShowTransition.LoopSoundUntilNext || 次の音が鳴るまでサウンドを繰り返すかどうか。 || ActivePresentation.Slides(1).SlideShowTransition.LoopSoundUntilNext = msoTrue
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || ppTransitionSpeedSlow || 画面切り替えの速度「遅い」。 || SlideShowTransition.Speed = ppTransitionSpeedSlow
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || ppTransitionSpeedMedium || 画面切り替えの速度「標準」。 || SlideShowTransition.Speed = ppTransitionSpeedMedium
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || ppTransitionSpeedFast || 画面切り替えの速度「速い」。 || SlideShowTransition.Speed = ppTransitionSpeedFast
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || SectionProperties.AddBeforeSlide || 指定したスライドの前にセクションを追加する。 || ActivePresentation.SectionProperties.AddBeforeSlide 3, "まとめ"
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || SectionProperties.Count || セクションの数。 || Debug.Print ActivePresentation.SectionProperties.Count
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || SectionProperties.Name || 指定した番号のセクションの名前。 || Debug.Print ActivePresentation.SectionProperties.Name(1)
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || SectionProperties.Rename || セクションの名前を変更する。 || ActivePresentation.SectionProperties.Rename 1, "導入部"
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || SectionProperties.Delete || セクションを削除する。スライドを一緒に削除するかを指定できる。 || ActivePresentation.SectionProperties.Delete 2, False
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || SectionProperties.FirstSlide || セクションの最初のスライドの番号。 || Debug.Print ActivePresentation.SectionProperties.FirstSlide(2)
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || SectionProperties.SlidesCount || セクションに含まれるスライドの数。 || Debug.Print ActivePresentation.SectionProperties.SlidesCount(2)
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || SectionProperties.Move || セクションを別の位置に移動する。 || ActivePresentation.SectionProperties.Move 3, 1
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || SectionProperties.SectionID || セクションに割り当てられた固有の ID。 || Debug.Print ActivePresentation.SectionProperties.SectionID(1)
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || NotesPage.Shapes.Placeholders || ノートページのプレースホルダーの集まり。 || ActivePresentation.Slides(1).NotesPage.Shapes.Placeholders(2).TextFrame.TextRange.Text = "ここで一呼吸"
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || Slide.NotesPage.Shapes.Placeholders(2) || ノートの本文が入る 2 番目のプレースホルダー。 || Debug.Print ActivePresentation.Slides(1).NotesPage.Shapes.Placeholders(2).TextFrame.TextRange.Text
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || Comment.Author || コメントの作成者名。 || Debug.Print ActivePresentation.Slides(1).Comments(1).Author
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || Comment.Text || コメントの本文。 || Debug.Print ActivePresentation.Slides(1).Comments(1).Text
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || Comment.DateTime || コメントが作成された日時。 || Debug.Print ActivePresentation.Slides(1).Comments(1).DateTime
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || Comment.Delete || コメントを削除する。 || ActivePresentation.Slides(1).Comments(1).Delete
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || Comment.Replies || コメントへの返信の集まり。 || Debug.Print ActivePresentation.Slides(1).Comments(1).Replies.Count
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || Comments.Add2 || スライドにコメントを追加する（返信を扱える新しい形式）。 || ActivePresentation.Slides(1).Comments.Add2 100, 100, "確認者", "KK", "ここを確認して", "AD", "id"
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || Comment.Left || コメントマーカーの左位置。 || Debug.Print ActivePresentation.Slides(1).Comments(1).Left
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || Comment.Top || コメントマーカーの上位置。 || Debug.Print ActivePresentation.Slides(1).Comments(1).Top
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || Tags.Add || 名前と値の組でタグを追加する。 || ActivePresentation.Slides(1).Tags.Add "部署", "営業"
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || Tags.Name || 指定した番号のタグの名前。 || Debug.Print ActivePresentation.Slides(1).Tags.Name(1)
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || Tags.Value || 指定した番号のタグの値。 || Debug.Print ActivePresentation.Slides(1).Tags.Value(1)
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || Tags.Delete || 指定した名前のタグを削除する。 || ActivePresentation.Slides(1).Tags.Delete "部署"
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || Tags.Count || タグの数。 || Debug.Print ActivePresentation.Slides(1).Tags.Count
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || Hyperlink.Address || ハイパーリンクの宛先 URL またはファイルパス。 || Debug.Print ActivePresentation.Slides(1).Hyperlinks(1).Address
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || Hyperlink.SubAddress || ハイパーリンクの宛先内の位置（スライド番号など）。 || Debug.Print ActivePresentation.Slides(1).Hyperlinks(1).SubAddress
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || Hyperlink.ScreenTip || ハイパーリンクにマウスを重ねたときに表示するヒント。 || ActivePresentation.Slides(1).Hyperlinks(1).ScreenTip = "詳細ページ"
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || Hyperlink.Follow || ハイパーリンクを開く。 || ActivePresentation.Slides(1).Hyperlinks(1).Follow
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || Hyperlink.Delete || ハイパーリンクを削除する。 || ActivePresentation.Slides(1).Hyperlinks(1).Delete
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || Hyperlink.TextToDisplay || ハイパーリンクとして表示する文字列。 || ActivePresentation.Slides(1).Hyperlinks(1).TextToDisplay = "詳しくはこちら"
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || Hyperlink.EmailSubject || メールリンクを開いたときの件名。 || ActivePresentation.Slides(1).Hyperlinks(1).EmailSubject = "お問い合わせ"
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || Hyperlink.Type || ハイパーリンクの種類（図形かテキストか）。 || Debug.Print ActivePresentation.Slides(1).Hyperlinks(1).Type
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || ActionSettings.Action || クリックやマウスオーバー時の動作の種類。 || shp.ActionSettings(ppMouseClick).Action = ppActionNextSlide
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || ActionSettings.Hyperlink || 動作設定で使うハイパーリンク。 || shp.ActionSettings(ppMouseClick).Hyperlink.Address = "https://example.com"
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || ActionSettings.Run || 動作設定で実行するマクロ名。 || shp.ActionSettings(ppMouseClick).Run = "Main"
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || ActionSettings.SoundEffect || 動作設定で再生するサウンド。 || shp.ActionSettings(ppMouseClick).SoundEffect.ImportFromFile "C:\a.wav"
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || ActionSettings.AnimateAction || 動作を実行したときにクリックの動きを見せるかどうか。 || shp.ActionSettings(ppMouseClick).AnimateAction = msoTrue
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || ActionSettings.ActionVerb || OLE オブジェクトを開いたときのアクション。 || shp.ActionSettings(ppMouseClick).ActionVerb = "Open"
+PowerPoint VBA（ヘッダー・フッター・切り替え・セクション） || ActionSetting.ShowAndReturn || 移動先のスライドを表示した後に元のスライドへ戻るかどうか。 || shp.ActionSettings(ppMouseClick).ShowAndReturn = msoTrue

@@ -1,0 +1,183 @@
+# PowerPoint 第10回：図形の種類（msoShape）
+図形の種類（msoShape） || msoShapeRectangle || AutoShapeType の値。図形「四角形（長方形）」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeRectangle, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeParallelogram || AutoShapeType の値。図形「平行四辺形」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeParallelogram, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeTrapezoid || AutoShapeType の値。図形「台形」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeTrapezoid, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeDiamond || AutoShapeType の値。図形「ひし形」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeDiamond, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeRoundedRectangle || AutoShapeType の値。図形「角丸四角形」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeRoundedRectangle, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeOctagon || AutoShapeType の値。図形「八角形」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeOctagon, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeIsoscelesTriangle || AutoShapeType の値。図形「二等辺三角形」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeIsoscelesTriangle, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeRightTriangle || AutoShapeType の値。図形「直角三角形」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeRightTriangle, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeOval || AutoShapeType の値。図形「楕円」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeOval, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeHexagon || AutoShapeType の値。図形「六角形」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeHexagon, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeCross || AutoShapeType の値。図形「十字形」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeCross, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeRegularPentagon || AutoShapeType の値。図形「正五角形」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeRegularPentagon, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeCan || AutoShapeType の値。図形「円柱」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeCan, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeCube || AutoShapeType の値。図形「立方体」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeCube, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeBevel || AutoShapeType の値。図形「面取り」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeBevel, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFoldedCorner || AutoShapeType の値。図形「四角形（左下を折り曲げた形）」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFoldedCorner, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeSmileyFace || AutoShapeType の値。図形「スマイル」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeSmileyFace, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeDonut || AutoShapeType の値。図形「ドーナツ」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeDonut, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeNoSymbol || AutoShapeType の値。図形「禁止マーク」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeNoSymbol, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeBlockArc || AutoShapeType の値。図形「ブロック円弧」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeBlockArc, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeHeart || AutoShapeType の値。図形「ハート」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeHeart, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLightningBolt || AutoShapeType の値。図形「稲妻」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLightningBolt, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeSun || AutoShapeType の値。図形「太陽」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeSun, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeMoon || AutoShapeType の値。図形「月」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeMoon, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeArc || AutoShapeType の値。図形「円弧」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeArc, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeDoubleBracket || AutoShapeType の値。図形「二重かっこ」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeDoubleBracket, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeDoubleBrace || AutoShapeType の値。図形「二重中かっこ」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeDoubleBrace, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapePlaque || AutoShapeType の値。図形「飾り枠」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapePlaque, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLeftBracket || AutoShapeType の値。図形「左大かっこ」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLeftBracket, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeRightBracket || AutoShapeType の値。図形「右大かっこ」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeRightBracket, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLeftBrace || AutoShapeType の値。図形「左中かっこ」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLeftBrace, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeRightBrace || AutoShapeType の値。図形「右中かっこ」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeRightBrace, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeRightArrow || AutoShapeType の値。図形「右矢印」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeRightArrow, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLeftArrow || AutoShapeType の値。図形「左矢印」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLeftArrow, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeUpArrow || AutoShapeType の値。図形「上矢印」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeUpArrow, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeDownArrow || AutoShapeType の値。図形「下矢印」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeDownArrow, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLeftRightArrow || AutoShapeType の値。図形「左右矢印」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLeftRightArrow, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeUpDownArrow || AutoShapeType の値。図形「上下矢印」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeUpDownArrow, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeQuadArrow || AutoShapeType の値。図形「四方向矢印」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeQuadArrow, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLeftRightUpArrow || AutoShapeType の値。図形「左右上矢印」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLeftRightUpArrow, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeBentArrow || AutoShapeType の値。図形「屈折矢印」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeBentArrow, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeUTurnArrow || AutoShapeType の値。図形「U ターン矢印」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeUTurnArrow, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLeftUpArrow || AutoShapeType の値。図形「左上矢印」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLeftUpArrow, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeBentUpArrow || AutoShapeType の値。図形「折り曲げ矢印」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeBentUpArrow, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeCurvedRightArrow || AutoShapeType の値。図形「右カーブ矢印」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeCurvedRightArrow, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeCurvedLeftArrow || AutoShapeType の値。図形「左カーブ矢印」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeCurvedLeftArrow, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeCurvedUpArrow || AutoShapeType の値。図形「上カーブ矢印」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeCurvedUpArrow, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeCurvedDownArrow || AutoShapeType の値。図形「下カーブ矢印」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeCurvedDownArrow, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeStripedRightArrow || AutoShapeType の値。図形「ストライプ矢印」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeStripedRightArrow, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeNotchedRightArrow || AutoShapeType の値。図形「V 字形矢印」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeNotchedRightArrow, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapePentagon || AutoShapeType の値。図形「ホームベース」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapePentagon, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeChevron || AutoShapeType の値。図形「山形」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeChevron, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeRightArrowCallout || AutoShapeType の値。図形「右矢印吹き出し」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeRightArrowCallout, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLeftArrowCallout || AutoShapeType の値。図形「左矢印吹き出し」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLeftArrowCallout, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeUpArrowCallout || AutoShapeType の値。図形「上矢印吹き出し」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeUpArrowCallout, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeDownArrowCallout || AutoShapeType の値。図形「下矢印吹き出し」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeDownArrowCallout, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLeftRightArrowCallout || AutoShapeType の値。図形「左右矢印吹き出し」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLeftRightArrowCallout, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeUpDownArrowCallout || AutoShapeType の値。図形「上下矢印吹き出し」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeUpDownArrowCallout, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeQuadArrowCallout || AutoShapeType の値。図形「四方向矢印吹き出し」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeQuadArrowCallout, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeCircularArrow || AutoShapeType の値。図形「円形矢印」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeCircularArrow, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartProcess || AutoShapeType の値。図形「フローチャート：処理」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartProcess, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartAlternateProcess || AutoShapeType の値。図形「フローチャート：代替処理」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartAlternateProcess, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartDecision || AutoShapeType の値。図形「フローチャート：判断」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartDecision, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartData || AutoShapeType の値。図形「フローチャート：データ」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartData, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartPredefinedProcess || AutoShapeType の値。図形「フローチャート：定義済み処理」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartPredefinedProcess, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartInternalStorage || AutoShapeType の値。図形「フローチャート：内部記憶」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartInternalStorage, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartDocument || AutoShapeType の値。図形「フローチャート：書類」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartDocument, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartMultidocument || AutoShapeType の値。図形「フローチャート：複数書類」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartMultidocument, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartTerminator || AutoShapeType の値。図形「フローチャート：端子」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartTerminator, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartPreparation || AutoShapeType の値。図形「フローチャート：準備」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartPreparation, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartManualInput || AutoShapeType の値。図形「フローチャート：手操作入力」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartManualInput, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartManualOperation || AutoShapeType の値。図形「フローチャート：手作業」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartManualOperation, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartConnector || AutoShapeType の値。図形「フローチャート：結合子」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartConnector, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartOffpageConnector || AutoShapeType の値。図形「フローチャート：他ページ結合子」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartOffpageConnector, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartCard || AutoShapeType の値。図形「フローチャート：カード」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartCard, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartPunchedTape || AutoShapeType の値。図形「フローチャート：せん孔テープ」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartPunchedTape, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartSummingJunction || AutoShapeType の値。図形「フローチャート：和接合」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartSummingJunction, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartOr || AutoShapeType の値。図形「フローチャート：論理和」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartOr, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartCollate || AutoShapeType の値。図形「フローチャート：照合」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartCollate, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartSort || AutoShapeType の値。図形「フローチャート：分類」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartSort, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartExtract || AutoShapeType の値。図形「フローチャート：抜き出し」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartExtract, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartMerge || AutoShapeType の値。図形「フローチャート：融合」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartMerge, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartStoredData || AutoShapeType の値。図形「フローチャート：記憶データ」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartStoredData, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartDelay || AutoShapeType の値。図形「フローチャート：遅延」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartDelay, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartSequentialAccessStorage || AutoShapeType の値。図形「フローチャート：順次アクセス記憶」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartSequentialAccessStorage, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartMagneticDisk || AutoShapeType の値。図形「フローチャート：磁気ディスク」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartMagneticDisk, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartDirectAccessStorage || AutoShapeType の値。図形「フローチャート：直接アクセス記憶」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartDirectAccessStorage, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartDisplay || AutoShapeType の値。図形「フローチャート：表示」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartDisplay, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFlowchartOfflineStorage || AutoShapeType の値。図形「フローチャート：オフライン記憶」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFlowchartOfflineStorage, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeExplosion1 || AutoShapeType の値。図形「爆発 1」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeExplosion1, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeExplosion2 || AutoShapeType の値。図形「爆発 2」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeExplosion2, 100, 100, 120, 80
+図形の種類（msoShape） || msoShape4pointStar || AutoShapeType の値。図形「星 4」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShape4pointStar, 100, 100, 120, 80
+図形の種類（msoShape） || msoShape5pointStar || AutoShapeType の値。図形「星 5」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShape5pointStar, 100, 100, 120, 80
+図形の種類（msoShape） || msoShape6pointStar || AutoShapeType の値。図形「星 6」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShape6pointStar, 100, 100, 120, 80
+図形の種類（msoShape） || msoShape7pointStar || AutoShapeType の値。図形「星 7」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShape7pointStar, 100, 100, 120, 80
+図形の種類（msoShape） || msoShape8pointStar || AutoShapeType の値。図形「星 8」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShape8pointStar, 100, 100, 120, 80
+図形の種類（msoShape） || msoShape10pointStar || AutoShapeType の値。図形「星 10」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShape10pointStar, 100, 100, 120, 80
+図形の種類（msoShape） || msoShape12pointStar || AutoShapeType の値。図形「星 12」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShape12pointStar, 100, 100, 120, 80
+図形の種類（msoShape） || msoShape16pointStar || AutoShapeType の値。図形「星 16」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShape16pointStar, 100, 100, 120, 80
+図形の種類（msoShape） || msoShape24pointStar || AutoShapeType の値。図形「星 24」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShape24pointStar, 100, 100, 120, 80
+図形の種類（msoShape） || msoShape32pointStar || AutoShapeType の値。図形「星 32」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShape32pointStar, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeUpRibbon || AutoShapeType の値。図形「リボン（上カーブ）」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeUpRibbon, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeDownRibbon || AutoShapeType の値。図形「リボン（下カーブ）」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeDownRibbon, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeCurvedUpRibbon || AutoShapeType の値。図形「カーブしたリボン（上）」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeCurvedUpRibbon, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeCurvedDownRibbon || AutoShapeType の値。図形「カーブしたリボン（下）」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeCurvedDownRibbon, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLeftRightRibbon || AutoShapeType の値。図形「左右リボン」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLeftRightRibbon, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeVerticalScroll || AutoShapeType の値。図形「巻物（縦）」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeVerticalScroll, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeHorizontalScroll || AutoShapeType の値。図形「巻物（横）」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeHorizontalScroll, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeWave || AutoShapeType の値。図形「波」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeWave, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeDoubleWave || AutoShapeType の値。図形「二重波」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeDoubleWave, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeRectangularCallout || AutoShapeType の値。図形「吹き出し（四角形）」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeRectangularCallout, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeRoundedRectangularCallout || AutoShapeType の値。図形「吹き出し（角丸四角形）」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeRoundedRectangularCallout, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeOvalCallout || AutoShapeType の値。図形「吹き出し（楕円）」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeOvalCallout, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeCloudCallout || AutoShapeType の値。図形「吹き出し（雲形）」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeCloudCallout, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeBalloon || AutoShapeType の値。図形「吹き出し（バルーン）」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeBalloon, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLineCallout1 || AutoShapeType の値。図形「線吹き出し 1」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLineCallout1, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLineCallout2 || AutoShapeType の値。図形「線吹き出し 2」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLineCallout2, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLineCallout3 || AutoShapeType の値。図形「線吹き出し 3」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLineCallout3, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLineCallout4 || AutoShapeType の値。図形「線吹き出し 4」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLineCallout4, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLineCallout1AccentBar || AutoShapeType の値。図形「線吹き出し 1（強調線付き）」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLineCallout1AccentBar, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLineCallout2AccentBar || AutoShapeType の値。図形「線吹き出し 2（強調線付き）」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLineCallout2AccentBar, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLineCallout3AccentBar || AutoShapeType の値。図形「線吹き出し 3（強調線付き）」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLineCallout3AccentBar, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLineCallout4AccentBar || AutoShapeType の値。図形「線吹き出し 4（強調線付き）」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLineCallout4AccentBar, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLineCallout1NoBorder || AutoShapeType の値。図形「線吹き出し 1（枠なし）」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLineCallout1NoBorder, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLineCallout2NoBorder || AutoShapeType の値。図形「線吹き出し 2（枠なし）」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLineCallout2NoBorder, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLineCallout3NoBorder || AutoShapeType の値。図形「線吹き出し 3（枠なし）」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLineCallout3NoBorder, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLineCallout4NoBorder || AutoShapeType の値。図形「線吹き出し 4（枠なし）」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLineCallout4NoBorder, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLineCallout1BorderandAccentBar || AutoShapeType の値。図形「線吹き出し 1（枠付き・強調線付き）」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLineCallout1BorderandAccentBar, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLineCallout2BorderandAccentBar || AutoShapeType の値。図形「線吹き出し 2（枠付き・強調線付き）」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLineCallout2BorderandAccentBar, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLineCallout3BorderandAccentBar || AutoShapeType の値。図形「線吹き出し 3（枠付き・強調線付き）」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLineCallout3BorderandAccentBar, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLineCallout4BorderandAccentBar || AutoShapeType の値。図形「線吹き出し 4（枠付き・強調線付き）」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLineCallout4BorderandAccentBar, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeActionButtonCustom || AutoShapeType の値。図形「動作設定ボタン：オリジナル」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeActionButtonCustom, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeActionButtonHome || AutoShapeType の値。図形「動作設定ボタン：ホーム」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeActionButtonHome, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeActionButtonHelp || AutoShapeType の値。図形「動作設定ボタン：ヘルプ」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeActionButtonHelp, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeActionButtonInformation || AutoShapeType の値。図形「動作設定ボタン：情報」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeActionButtonInformation, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeActionButtonBackorPrevious || AutoShapeType の値。図形「動作設定ボタン：戻る／前へ」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeActionButtonBackorPrevious, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeActionButtonForwardorNext || AutoShapeType の値。図形「動作設定ボタン：進む／次へ」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeActionButtonForwardorNext, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeActionButtonBeginning || AutoShapeType の値。図形「動作設定ボタン：最初」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeActionButtonBeginning, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeActionButtonEnd || AutoShapeType の値。図形「動作設定ボタン：最後」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeActionButtonEnd, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeActionButtonReturn || AutoShapeType の値。図形「動作設定ボタン：戻る」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeActionButtonReturn, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeActionButtonDocument || AutoShapeType の値。図形「動作設定ボタン：文書」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeActionButtonDocument, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeActionButtonSound || AutoShapeType の値。図形「動作設定ボタン：サウンド」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeActionButtonSound, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeActionButtonMovie || AutoShapeType の値。図形「動作設定ボタン：ビデオ」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeActionButtonMovie, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeDiagonalStripe || AutoShapeType の値。図形「斜めストライプ」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeDiagonalStripe, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapePie || AutoShapeType の値。図形「円グラフ形（パイ）」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapePie, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeNonIsoscelesTrapezoid || AutoShapeType の値。図形「不等辺台形」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeNonIsoscelesTrapezoid, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeDecagon || AutoShapeType の値。図形「十角形」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeDecagon, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeHeptagon || AutoShapeType の値。図形「七角形」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeHeptagon, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeDodecagon || AutoShapeType の値。図形「十二角形」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeDodecagon, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeRound1Rectangle || AutoShapeType の値。図形「1 つの角を丸めた四角形」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeRound1Rectangle, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeRound2SameRectangle || AutoShapeType の値。図形「同じ側の 2 つの角を丸めた四角形」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeRound2SameRectangle, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeRound2DiagRectangle || AutoShapeType の値。図形「対角する 2 つの角を丸めた四角形」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeRound2DiagRectangle, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeSnipRoundRectangle || AutoShapeType の値。図形「1 つの角を切り取り 1 つの角を丸めた四角形」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeSnipRoundRectangle, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeSnip1Rectangle || AutoShapeType の値。図形「1 つの角を切り取った四角形」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeSnip1Rectangle, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeSnip2SameRectangle || AutoShapeType の値。図形「同じ側の 2 つの角を切り取った四角形」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeSnip2SameRectangle, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeSnip2DiagRectangle || AutoShapeType の値。図形「対角する 2 つの角を切り取った四角形」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeSnip2DiagRectangle, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFrame || AutoShapeType の値。図形「フレーム」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFrame, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeHalfFrame || AutoShapeType の値。図形「半フレーム」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeHalfFrame, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeTear || AutoShapeType の値。図形「しずく」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeTear, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeChord || AutoShapeType の値。図形「弦」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeChord, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeCorner || AutoShapeType の値。図形「L 字」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeCorner, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeMathPlus || AutoShapeType の値。図形「加算記号」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeMathPlus, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeMathMinus || AutoShapeType の値。図形「減算記号」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeMathMinus, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeMathMultiply || AutoShapeType の値。図形「乗算記号」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeMathMultiply, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeMathDivide || AutoShapeType の値。図形「除算記号」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeMathDivide, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeMathEqual || AutoShapeType の値。図形「等号」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeMathEqual, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeMathNotEqual || AutoShapeType の値。図形「不等号」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeMathNotEqual, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeCornerTabs || AutoShapeType の値。図形「角タブ」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeCornerTabs, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeSquareTabs || AutoShapeType の値。図形「四角タブ」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeSquareTabs, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapePlaqueTabs || AutoShapeType の値。図形「飾り枠タブ」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapePlaqueTabs, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeGear6 || AutoShapeType の値。図形「歯車 6」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeGear6, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeGear9 || AutoShapeType の値。図形「歯車 9」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeGear9, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeFunnel || AutoShapeType の値。図形「じょうご」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeFunnel, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapePieWedge || AutoShapeType の値。図形「扇形（パイの切れ端）」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapePieWedge, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLeftCircularArrow || AutoShapeType の値。図形「左回り円形矢印」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLeftCircularArrow, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLeftRightCircularArrow || AutoShapeType の値。図形「左右円形矢印」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLeftRightCircularArrow, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeSwooshArrow || AutoShapeType の値。図形「スウッシュ矢印」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeSwooshArrow, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeCloud || AutoShapeType の値。図形「雲」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeCloud, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeChartX || AutoShapeType の値。図形「グラフ用の X 印」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeChartX, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeChartStar || AutoShapeType の値。図形「グラフ用の星印」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeChartStar, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeChartPlus || AutoShapeType の値。図形「グラフ用のプラス印」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeChartPlus, 100, 100, 120, 80
+図形の種類（msoShape） || msoShapeLineInverse || AutoShapeType の値。図形「逆線」を表す。 || ActivePresentation.Slides(1).Shapes.AddShape msoShapeLineInverse, 100, 100, 120, 80

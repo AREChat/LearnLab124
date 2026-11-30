@@ -1,0 +1,191 @@
+# Word 第22回：定数（操作・変更履歴・差し込み・参照）
+Word定数（操作・選択） || wdNoSelection || 選択の種類「選択なし」。 || If Selection.Type = wdNoSelection Then Exit Sub
+Word定数（操作・選択） || wdSelectionIP || 選択の種類「挿入点だけ（範囲なし）」。 || If Selection.Type = wdSelectionIP Then Exit Sub
+Word定数（操作・選択） || wdSelectionNormal || 選択の種類「通常の範囲選択」。 || If Selection.Type = wdSelectionNormal Then Debug.Print "範囲選択"
+Word定数（操作・選択） || wdSelectionColumn || 選択の種類「表の列」。 || If Selection.Type = wdSelectionColumn Then Debug.Print "列"
+Word定数（操作・選択） || wdSelectionRow || 選択の種類「表の行」。 || If Selection.Type = wdSelectionRow Then Debug.Print "行"
+Word定数（操作・選択） || wdSelectionBlock || 選択の種類「矩形選択」。 || If Selection.Type = wdSelectionBlock Then Debug.Print "矩形"
+Word定数（操作・選択） || wdSelectionInlineShape || 選択の種類「行内の図」。 || If Selection.Type = wdSelectionInlineShape Then Debug.Print "図"
+Word定数（操作・選択） || wdSelectionShape || 選択の種類「フローティングの図形」。 || If Selection.Type = wdSelectionShape Then Debug.Print "図形"
+Word定数（操作・選択） || wdSelectionFrame || 選択の種類「フレーム」。 || If Selection.Type = wdSelectionFrame Then Debug.Print "フレーム"
+Word定数（操作・選択） || wdCursorWait || マウスカーソルの種類「砂時計」。 || System.Cursor = wdCursorWait
+Word定数（操作・選択） || wdCursorNormal || マウスカーソルの種類「標準の矢印」。 || System.Cursor = wdCursorNormal
+Word定数（操作・選択） || wdCursorIBeam || マウスカーソルの種類「I ビーム」。 || System.Cursor = wdCursorIBeam
+Word定数（操作・選択） || wdCursorNorthwestArrow || マウスカーソルの種類「左上向きの矢印」。 || System.Cursor = wdCursorNorthwestArrow
+Word定数（操作・選択） || wdDeleteCellsShiftLeft || セルの削除方法「右のセルを左へ詰める」。 || Selection.Cells.Delete wdDeleteCellsShiftLeft
+Word定数（操作・選択） || wdDeleteCellsShiftUp || セルの削除方法「下のセルを上へ詰める」。 || Selection.Cells.Delete wdDeleteCellsShiftUp
+Word定数（操作・選択） || wdDeleteCellsEntireRow || セルの削除方法「行全体を削除」。 || Selection.Cells.Delete wdDeleteCellsEntireRow
+Word定数（操作・選択） || wdDeleteCellsEntireColumn || セルの削除方法「列全体を削除」。 || Selection.Cells.Delete wdDeleteCellsEntireColumn
+Word定数（操作・選択） || wdWindowStateNormal || ウィンドウの状態「標準サイズ」。 || ActiveWindow.WindowState = wdWindowStateNormal
+Word定数（操作・選択） || wdWindowStateMaximize || ウィンドウの状態「最大化」。 || ActiveWindow.WindowState = wdWindowStateMaximize
+Word定数（操作・選択） || wdWindowStateMinimize || ウィンドウの状態「最小化」。 || ActiveWindow.WindowState = wdWindowStateMinimize
+Word定数（操作・選択） || wdSeekMainDocument || SeekView の対象「本文」。 || ActiveWindow.ActivePane.View.SeekView = wdSeekMainDocument
+Word定数（操作・選択） || wdSeekPrimaryHeader || SeekView の対象「標準のヘッダー」。 || ActiveWindow.ActivePane.View.SeekView = wdSeekPrimaryHeader
+Word定数（操作・選択） || wdSeekPrimaryFooter || SeekView の対象「標準のフッター」。 || ActiveWindow.ActivePane.View.SeekView = wdSeekPrimaryFooter
+Word定数（操作・選択） || wdSeekFirstPageHeader || SeekView の対象「先頭ページのヘッダー」。 || ActiveWindow.ActivePane.View.SeekView = wdSeekFirstPageHeader
+Word定数（操作・選択） || wdSeekFirstPageFooter || SeekView の対象「先頭ページのフッター」。 || ActiveWindow.ActivePane.View.SeekView = wdSeekFirstPageFooter
+Word定数（操作・選択） || wdSeekEvenPagesHeader || SeekView の対象「偶数ページのヘッダー」。 || ActiveWindow.ActivePane.View.SeekView = wdSeekEvenPagesHeader
+Word定数（操作・選択） || wdSeekEvenPagesFooter || SeekView の対象「偶数ページのフッター」。 || ActiveWindow.ActivePane.View.SeekView = wdSeekEvenPagesFooter
+Word定数（操作・選択） || wdSeekFootnotes || SeekView の対象「脚注」。 || ActiveWindow.ActivePane.View.SeekView = wdSeekFootnotes
+Word定数（操作・選択） || wdSeekEndnotes || SeekView の対象「文末脚注」。 || ActiveWindow.ActivePane.View.SeekView = wdSeekEndnotes
+Word定数（操作・選択） || wdPaneNone || ウィンドウ分割後の特殊ペイン「なし」。 || ActiveWindow.View.SplitSpecial = wdPaneNone
+Word定数（操作・選択） || wdPaneFootnotes || 特殊ペイン「脚注ペイン」。 || ActiveWindow.View.SplitSpecial = wdPaneFootnotes
+Word定数（操作・選択） || wdPaneComments || 特殊ペイン「コメントペイン」。 || ActiveWindow.View.SplitSpecial = wdPaneComments
+Word定数（操作・選択） || wdPaneRevisions || 特殊ペイン「変更履歴ウィンドウ」。 || ActiveWindow.View.SplitSpecial = wdPaneRevisions
+Word定数（操作・選択） || wdAutoExec || 自動マクロ「Word の起動時に実行」。 || Sub AutoExec(): MsgBox "起動しました": End Sub
+Word定数（操作・選択） || wdAutoNew || 自動マクロ「新規文書の作成時に実行」。 || Sub AutoNew(): MsgBox "新規作成": End Sub
+Word定数（操作・選択） || wdAutoOpen || 自動マクロ「文書を開くときに実行」。 || Sub AutoOpen(): MsgBox "開きました": End Sub
+Word定数（操作・選択） || wdAutoClose || 自動マクロ「文書を閉じるときに実行」。 || Sub AutoClose(): MsgBox "閉じます": End Sub
+Word定数（操作・選択） || wdAutoExit || 自動マクロ「Word の終了時に実行」。 || Sub AutoExit(): MsgBox "終了します": End Sub
+Word定数（操作・選択） || wdNormalTemplate || テンプレートの種類「Normal テンプレート」。 || Debug.Print NormalTemplate.Name
+Word定数（操作・選択） || wdGlobalTemplate || テンプレートの種類「グローバルテンプレート（アドイン）」。 || Debug.Print AddIns(1).Name
+Word定数（操作・選択） || wdAttachedTemplate || テンプレートの種類「文書に添付されたテンプレート」。 || Debug.Print ActiveDocument.AttachedTemplate.Name
+Word定数（操作・選択） || wdTypeDocument || 文書の種類「文書」。 || Debug.Print ActiveDocument.Type
+Word定数（操作・選択） || wdTypeTemplate || 文書の種類「テンプレート」。 || Debug.Print ActiveDocument.Type
+Word定数（操作・選択） || wdTypeFrameset || 文書の種類「フレームセット」。 || Debug.Print ActiveDocument.Type
+Word定数（操作・選択） || wdOpenFormatAuto || 開くときの形式「自動判定」。 || Documents.Open "C:\a.txt", Format:=wdOpenFormatAuto
+Word定数（操作・選択） || wdOpenFormatText || 開くときの形式「テキスト」。 || Documents.Open "C:\a.txt", Format:=wdOpenFormatText
+Word定数（操作・選択） || wdOpenFormatRTF || 開くときの形式「リッチテキスト」。 || Documents.Open "C:\a.rtf", Format:=wdOpenFormatRTF
+Word定数（操作・選択） || wdOpenFormatUnicodeText || 開くときの形式「Unicode テキスト」。 || Documents.Open "C:\a.txt", Format:=wdOpenFormatUnicodeText
+Word定数（操作・選択） || wdOpenFormatWebPages || 開くときの形式「Web ページ」。 || Documents.Open "C:\a.htm", Format:=wdOpenFormatWebPages
+Word定数（操作・選択） || wdOpenFormatAllWord || 開くときの形式「Word 文書（すべて）」。 || Documents.Open "C:\a.docx", Format:=wdOpenFormatAllWord
+Word定数（操作・選択） || wdOpenFormatAllWordTemplates || 開くときの形式「Word テンプレート（すべて）」。 || Documents.Open "C:\a.dotx", Format:=wdOpenFormatAllWordTemplates
+Word定数（操作・選択） || msoEncodingUTF8 || 文字コード「UTF-8」。 || ActiveDocument.SaveAs2 "C:\a.txt", wdFormatEncodedText, Encoding:=msoEncodingUTF8
+Word定数（操作・選択） || msoEncodingUTF7 || 文字コード「UTF-7」。 || ActiveDocument.SaveAs2 "C:\a.txt", wdFormatEncodedText, Encoding:=msoEncodingUTF7
+Word定数（操作・選択） || msoEncodingJapaneseShiftJIS || 文字コード「シフト JIS」。 || ActiveDocument.SaveAs2 "C:\a.txt", wdFormatEncodedText, Encoding:=msoEncodingJapaneseShiftJIS
+Word定数（操作・選択） || msoEncodingEUCJapanese || 文字コード「日本語 EUC」。 || ActiveDocument.SaveAs2 "C:\a.txt", wdFormatEncodedText, Encoding:=msoEncodingEUCJapanese
+Word定数（操作・選択） || msoEncodingJapaneseAutoDetect || 文字コード「日本語（自動選択）」。ファイルを開くときに使う。 || Documents.Open "C:\a.txt", Encoding:=msoEncodingJapaneseAutoDetect
+Word定数（操作・選択） || msoEncodingUnicodeLittleEndian || 文字コード「UTF-16（リトルエンディアン）」。 || ActiveDocument.SaveAs2 "C:\a.txt", wdFormatEncodedText, Encoding:=msoEncodingUnicodeLittleEndian
+Word定数（操作・選択） || msoEncodingUnicodeBigEndian || 文字コード「UTF-16（ビッグエンディアン）」。 || ActiveDocument.SaveAs2 "C:\a.txt", wdFormatEncodedText, Encoding:=msoEncodingUnicodeBigEndian
+Word定数（操作・選択） || msoEncodingUSASCII || 文字コード「US-ASCII」。 || ActiveDocument.SaveAs2 "C:\a.txt", wdFormatEncodedText, Encoding:=msoEncodingUSASCII
+Word定数（操作・選択） || msoEncodingWestern || 文字コード「西ヨーロッパ言語（Windows-1252）」。 || ActiveDocument.SaveAs2 "C:\a.txt", wdFormatEncodedText, Encoding:=msoEncodingWestern
+Word定数（操作・選択） || wdPrintAllDocument || 印刷範囲「文書全体」。 || ActiveDocument.PrintOut Range:=wdPrintAllDocument
+Word定数（操作・選択） || wdPrintSelection || 印刷範囲「選択した部分」。 || ActiveDocument.PrintOut Range:=wdPrintSelection
+Word定数（操作・選択） || wdPrintCurrentPage || 印刷範囲「現在のページ」。 || ActiveDocument.PrintOut Range:=wdPrintCurrentPage
+Word定数（操作・選択） || wdPrintFromTo || 印刷範囲「開始と終了のページを指定」。 || ActiveDocument.PrintOut Range:=wdPrintFromTo, From:="2", To:="4"
+Word定数（操作・選択） || wdPrintRangeOfPages || 印刷範囲「ページ番号を指定」。 || ActiveDocument.PrintOut Range:=wdPrintRangeOfPages, Pages:="1,3-5"
+Word定数（操作・選択） || wdPrintDocumentContent || 印刷対象「文書の内容」。 || ActiveDocument.PrintOut Item:=wdPrintDocumentContent
+Word定数（操作・選択） || wdPrintProperties || 印刷対象「文書のプロパティ」。 || ActiveDocument.PrintOut Item:=wdPrintProperties
+Word定数（操作・選択） || wdPrintComments || 印刷対象「コメント」。 || ActiveDocument.PrintOut Item:=wdPrintComments
+Word定数（操作・選択） || wdPrintMarkup || 印刷対象「変更履歴付きの文書」。 || ActiveDocument.PrintOut Item:=wdPrintMarkup
+Word定数（操作・選択） || wdPrintStyles || 印刷対象「スタイル」。 || ActiveDocument.PrintOut Item:=wdPrintStyles
+Word定数（操作・選択） || wdPrintAllPages || 印刷するページ「すべて」。 || ActiveDocument.PrintOut PageType:=wdPrintAllPages
+Word定数（操作・選択） || wdPrintOddPagesOnly || 印刷するページ「奇数ページだけ」。 || ActiveDocument.PrintOut PageType:=wdPrintOddPagesOnly
+Word定数（操作・選択） || wdPrintEvenPagesOnly || 印刷するページ「偶数ページだけ」。 || ActiveDocument.PrintOut PageType:=wdPrintEvenPagesOnly
+Word定数（操作・選択） || wdExportAllDocument || エクスポートの範囲「文書全体」。 || ActiveDocument.ExportAsFixedFormat "C:\a.pdf", wdExportFormatPDF, Range:=wdExportAllDocument
+Word定数（操作・選択） || wdExportSelection || エクスポートの範囲「選択した部分」。 || ActiveDocument.ExportAsFixedFormat "C:\a.pdf", wdExportFormatPDF, Range:=wdExportSelection
+Word定数（操作・選択） || wdExportCurrentPage || エクスポートの範囲「現在のページ」。 || ActiveDocument.ExportAsFixedFormat "C:\a.pdf", wdExportFormatPDF, Range:=wdExportCurrentPage
+Word定数（操作・選択） || wdExportFromTo || エクスポートの範囲「開始と終了のページを指定」。 || ActiveDocument.ExportAsFixedFormat "C:\a.pdf", wdExportFormatPDF, Range:=wdExportFromTo, From:=1, To:=3
+Word定数（操作・選択） || wdExportDocumentContent || エクスポートの対象「文書の内容」。 || ActiveDocument.ExportAsFixedFormat "C:\a.pdf", wdExportFormatPDF, Item:=wdExportDocumentContent
+Word定数（操作・選択） || wdExportDocumentWithMarkup || エクスポートの対象「変更履歴付きの文書」。 || ActiveDocument.ExportAsFixedFormat "C:\a.pdf", wdExportFormatPDF, Item:=wdExportDocumentWithMarkup
+Word定数（操作・選択） || wdExportOptimizeForPrint || PDF の最適化「標準（印刷）」。 || ActiveDocument.ExportAsFixedFormat "C:\a.pdf", wdExportFormatPDF, OptimizeFor:=wdExportOptimizeForPrint
+Word定数（操作・選択） || wdExportOptimizeForOnScreen || PDF の最適化「最小サイズ（画面表示）」。 || ActiveDocument.ExportAsFixedFormat "C:\a.pdf", wdExportFormatPDF, OptimizeFor:=wdExportOptimizeForOnScreen
+Word定数（操作・選択） || wdExportCreateHeadingBookmarks || PDF のしおり「見出しからしおりを作成」。 || ActiveDocument.ExportAsFixedFormat "C:\a.pdf", wdExportFormatPDF, CreateBookmarks:=wdExportCreateHeadingBookmarks
+Word定数（操作・選択） || wdExportCreateWordBookmarks || PDF のしおり「Word のブックマークからしおりを作成」。 || ActiveDocument.ExportAsFixedFormat "C:\a.pdf", wdExportFormatPDF, CreateBookmarks:=wdExportCreateWordBookmarks
+Word定数（操作・選択） || wdExportCreateNoBookmarks || PDF のしおり「しおりを作成しない」。 || ActiveDocument.ExportAsFixedFormat "C:\a.pdf", wdExportFormatPDF, CreateBookmarks:=wdExportCreateNoBookmarks
+Word定数（変更履歴・差し込み・参照） || wdRevisionInsert || 変更履歴の種類「挿入」。 || If rev.Type = wdRevisionInsert Then Debug.Print "挿入"
+Word定数（変更履歴・差し込み・参照） || wdRevisionDelete || 変更履歴の種類「削除」。 || If rev.Type = wdRevisionDelete Then Debug.Print "削除"
+Word定数（変更履歴・差し込み・参照） || wdRevisionProperty || 変更履歴の種類「書式の変更」。 || If rev.Type = wdRevisionProperty Then Debug.Print "書式"
+Word定数（変更履歴・差し込み・参照） || wdRevisionParagraphProperty || 変更履歴の種類「段落書式の変更」。 || If rev.Type = wdRevisionParagraphProperty Then Debug.Print "段落書式"
+Word定数（変更履歴・差し込み・参照） || wdRevisionStyle || 変更履歴の種類「スタイルの変更」。 || If rev.Type = wdRevisionStyle Then Debug.Print "スタイル"
+Word定数（変更履歴・差し込み・参照） || wdRevisionReplace || 変更履歴の種類「置換」。 || If rev.Type = wdRevisionReplace Then Debug.Print "置換"
+Word定数（変更履歴・差し込み・参照） || wdRevisionMovedFrom || 変更履歴の種類「移動元」。 || If rev.Type = wdRevisionMovedFrom Then Debug.Print "移動元"
+Word定数（変更履歴・差し込み・参照） || wdRevisionMovedTo || 変更履歴の種類「移動先」。 || If rev.Type = wdRevisionMovedTo Then Debug.Print "移動先"
+Word定数（変更履歴・差し込み・参照） || wdRevisionTableProperty || 変更履歴の種類「表の書式の変更」。 || If rev.Type = wdRevisionTableProperty Then Debug.Print "表"
+Word定数（変更履歴・差し込み・参照） || wdRevisionCellInsertion || 変更履歴の種類「セルの挿入」。 || If rev.Type = wdRevisionCellInsertion Then Debug.Print "セル挿入"
+Word定数（変更履歴・差し込み・参照） || wdRevisionCellDeletion || 変更履歴の種類「セルの削除」。 || If rev.Type = wdRevisionCellDeletion Then Debug.Print "セル削除"
+Word定数（変更履歴・差し込み・参照） || wdRevisionCellMerge || 変更履歴の種類「セルの結合」。 || If rev.Type = wdRevisionCellMerge Then Debug.Print "セル結合"
+Word定数（変更履歴・差し込み・参照） || wdRevisionsViewFinal || 変更履歴の表示「最終版」。 || ActiveWindow.View.RevisionsView = wdRevisionsViewFinal
+Word定数（変更履歴・差し込み・参照） || wdRevisionsViewOriginal || 変更履歴の表示「元の文書」。 || ActiveWindow.View.RevisionsView = wdRevisionsViewOriginal
+Word定数（変更履歴・差し込み・参照） || wdRevisionsMarkupNone || 変更履歴の表示内容「変更内容なし」。 || ActiveWindow.View.RevisionsFilter.Markup = wdRevisionsMarkupNone
+Word定数（変更履歴・差し込み・参照） || wdRevisionsMarkupSimple || 変更履歴の表示内容「シンプルな変更履歴／コメント」。 || ActiveWindow.View.RevisionsFilter.Markup = wdRevisionsMarkupSimple
+Word定数（変更履歴・差し込み・参照） || wdRevisionsMarkupAll || 変更履歴の表示内容「すべての変更履歴／コメント」。 || ActiveWindow.View.RevisionsFilter.Markup = wdRevisionsMarkupAll
+Word定数（変更履歴・差し込み・参照） || wdBalloonRevisions || 変更履歴の表示方法「吹き出し」。 || ActiveWindow.View.MarkupMode = wdBalloonRevisions
+Word定数（変更履歴・差し込み・参照） || wdInLineRevisions || 変更履歴の表示方法「行内」。 || ActiveWindow.View.MarkupMode = wdInLineRevisions
+Word定数（変更履歴・差し込み・参照） || wdMixedRevisions || 変更履歴の表示方法「書式の変更だけ吹き出し」。 || ActiveWindow.View.MarkupMode = wdMixedRevisions
+Word定数（変更履歴・差し込み・参照） || wdCompareTargetSelected || 比較結果の出力先「元の文書」。 || ActiveDocument.Compare "C:\b.docx", CompareTarget:=wdCompareTargetSelected
+Word定数（変更履歴・差し込み・参照） || wdCompareTargetCurrent || 比較結果の出力先「変更後の文書」。 || ActiveDocument.Compare "C:\b.docx", CompareTarget:=wdCompareTargetCurrent
+Word定数（変更履歴・差し込み・参照） || wdCompareTargetNew || 比較結果の出力先「新しい文書」。 || ActiveDocument.Compare "C:\b.docx", CompareTarget:=wdCompareTargetNew
+Word定数（変更履歴・差し込み・参照） || wdMergeTargetSelected || 組み込み先「元の文書」。 || ActiveDocument.Merge "C:\b.docx", MergeTarget:=wdMergeTargetSelected
+Word定数（変更履歴・差し込み・参照） || wdMergeTargetCurrent || 組み込み先「変更後の文書」。 || ActiveDocument.Merge "C:\b.docx", MergeTarget:=wdMergeTargetCurrent
+Word定数（変更履歴・差し込み・参照） || wdMergeTargetNew || 組み込み先「新しい文書」。 || ActiveDocument.Merge "C:\b.docx", MergeTarget:=wdMergeTargetNew
+Word定数（変更履歴・差し込み・参照） || wdNotAMergeDocument || 差し込み文書の種類「通常の文書」。 || ActiveDocument.MailMerge.MainDocumentType = wdNotAMergeDocument
+Word定数（変更履歴・差し込み・参照） || wdFormLetters || 差し込み文書の種類「レター」。 || ActiveDocument.MailMerge.MainDocumentType = wdFormLetters
+Word定数（変更履歴・差し込み・参照） || wdMailingLabels || 差し込み文書の種類「ラベル」。 || ActiveDocument.MailMerge.MainDocumentType = wdMailingLabels
+Word定数（変更履歴・差し込み・参照） || wdEnvelopes || 差し込み文書の種類「封筒」。 || ActiveDocument.MailMerge.MainDocumentType = wdEnvelopes
+Word定数（変更履歴・差し込み・参照） || wdCatalog || 差し込み文書の種類「ディレクトリ（カタログ）」。 || ActiveDocument.MailMerge.MainDocumentType = wdCatalog
+Word定数（変更履歴・差し込み・参照） || wdEMail || 差し込み文書の種類「電子メール」。 || ActiveDocument.MailMerge.MainDocumentType = wdEMail
+Word定数（変更履歴・差し込み・参照） || wdSendToNewDocument || 差し込みの出力先「新規文書」。 || ActiveDocument.MailMerge.Destination = wdSendToNewDocument
+Word定数（変更履歴・差し込み・参照） || wdSendToPrinter || 差し込みの出力先「プリンター」。 || ActiveDocument.MailMerge.Destination = wdSendToPrinter
+Word定数（変更履歴・差し込み・参照） || wdSendToEmail || 差し込みの出力先「電子メール」。 || ActiveDocument.MailMerge.Destination = wdSendToEmail
+Word定数（変更履歴・差し込み・参照） || wdNormalDocument || 差し込みの状態「通常の文書」。 || If ActiveDocument.MailMerge.State = wdNormalDocument Then Exit Sub
+Word定数（変更履歴・差し込み・参照） || wdMainAndDataSource || 差し込みの状態「メイン文書とデータソース」。 || If ActiveDocument.MailMerge.State = wdMainAndDataSource Then Debug.Print "接続済み"
+Word定数（変更履歴・差し込み・参照） || wdFirstRecord || 差し込みのレコード指定「先頭」。 || ActiveDocument.MailMerge.DataSource.ActiveRecord = wdFirstRecord
+Word定数（変更履歴・差し込み・参照） || wdLastRecord || 差し込みのレコード指定「最後」。 || ActiveDocument.MailMerge.DataSource.ActiveRecord = wdLastRecord
+Word定数（変更履歴・差し込み・参照） || wdNextRecord || 差し込みのレコード指定「次」。 || ActiveDocument.MailMerge.DataSource.ActiveRecord = wdNextRecord
+Word定数（変更履歴・差し込み・参照） || wdPreviousRecord || 差し込みのレコード指定「前」。 || ActiveDocument.MailMerge.DataSource.ActiveRecord = wdPreviousRecord
+Word定数（変更履歴・差し込み・参照） || wdBottomOfPage || 脚注の位置「ページの下」。 || ActiveDocument.Footnotes.Location = wdBottomOfPage
+Word定数（変更履歴・差し込み・参照） || wdBeneathText || 脚注の位置「文字列の直後」。 || ActiveDocument.Footnotes.Location = wdBeneathText
+Word定数（変更履歴・差し込み・参照） || wdEndOfSection || 文末脚注の位置「セクションの終わり」。 || ActiveDocument.Endnotes.Location = wdEndOfSection
+Word定数（変更履歴・差し込み・参照） || wdEndOfDocument || 文末脚注の位置「文書の最後」。 || ActiveDocument.Endnotes.Location = wdEndOfDocument
+Word定数（変更履歴・差し込み・参照） || wdRestartContinuous || 脚注番号の振り直し「連続」。 || ActiveDocument.Footnotes.NumberingRule = wdRestartContinuous
+Word定数（変更履歴・差し込み・参照） || wdRestartSection || 脚注番号の振り直し「セクションごと」。 || ActiveDocument.Footnotes.NumberingRule = wdRestartSection
+Word定数（変更履歴・差し込み・参照） || wdRestartPage || 脚注番号の振り直し「ページごと」。 || ActiveDocument.Footnotes.NumberingRule = wdRestartPage
+Word定数（変更履歴・差し込み・参照） || wdTOCTemplate || 目次の書式「テンプレートの書式」。 || ActiveDocument.TablesOfContents.Format = wdTOCTemplate
+Word定数（変更履歴・差し込み・参照） || wdTOCClassic || 目次の書式「クラシック」。 || ActiveDocument.TablesOfContents.Format = wdTOCClassic
+Word定数（変更履歴・差し込み・参照） || wdTOCDistinctive || 目次の書式「特徴的」。 || ActiveDocument.TablesOfContents.Format = wdTOCDistinctive
+Word定数（変更履歴・差し込み・参照） || wdTOCFancy || 目次の書式「華やか」。 || ActiveDocument.TablesOfContents.Format = wdTOCFancy
+Word定数（変更履歴・差し込み・参照） || wdTOCModern || 目次の書式「モダン」。 || ActiveDocument.TablesOfContents.Format = wdTOCModern
+Word定数（変更履歴・差し込み・参照） || wdTOCFormal || 目次の書式「フォーマル」。 || ActiveDocument.TablesOfContents.Format = wdTOCFormal
+Word定数（変更履歴・差し込み・参照） || wdTOCSimple || 目次の書式「シンプル」。 || ActiveDocument.TablesOfContents.Format = wdTOCSimple
+Word定数（変更履歴・差し込み・参照） || wdCaptionFigure || キャプションのラベル「図」。 || Selection.InsertCaption Label:=wdCaptionFigure
+Word定数（変更履歴・差し込み・参照） || wdCaptionTable || キャプションのラベル「表」。 || Selection.InsertCaption Label:=wdCaptionTable
+Word定数（変更履歴・差し込み・参照） || wdCaptionEquation || キャプションのラベル「数式」。 || Selection.InsertCaption Label:=wdCaptionEquation
+Word定数（変更履歴・差し込み・参照） || wdCaptionPositionAbove || キャプションの位置「上」。 || Selection.InsertCaption Label:=wdCaptionTable, Position:=wdCaptionPositionAbove
+Word定数（変更履歴・差し込み・参照） || wdCaptionPositionBelow || キャプションの位置「下」。 || Selection.InsertCaption Label:=wdCaptionFigure, Position:=wdCaptionPositionBelow
+Word定数（変更履歴・差し込み・参照） || wdRefTypeNumberedItem || 相互参照の種類「番号付き項目」。 || Selection.InsertCrossReference wdRefTypeNumberedItem, wdNumberFullContext, 1
+Word定数（変更履歴・差し込み・参照） || wdRefTypeHeading || 相互参照の種類「見出し」。 || Selection.InsertCrossReference wdRefTypeHeading, wdContentText, 1
+Word定数（変更履歴・差し込み・参照） || wdRefTypeBookmark || 相互参照の種類「ブックマーク」。 || Selection.InsertCrossReference wdRefTypeBookmark, wdContentText, "開始"
+Word定数（変更履歴・差し込み・参照） || wdRefTypeFootnote || 相互参照の種類「脚注」。 || Selection.InsertCrossReference wdRefTypeFootnote, wdFootnoteNumber, 1
+Word定数（変更履歴・差し込み・参照） || wdRefTypeEndnote || 相互参照の種類「文末脚注」。 || Selection.InsertCrossReference wdRefTypeEndnote, wdEndnoteNumber, 1
+Word定数（変更履歴・差し込み・参照） || wdContentText || 相互参照の挿入内容「見出し文字列」。 || Selection.InsertCrossReference wdRefTypeHeading, wdContentText, 1
+Word定数（変更履歴・差し込み・参照） || wdPageNumber || 相互参照の挿入内容「ページ番号」。 || Selection.InsertCrossReference wdRefTypeHeading, wdPageNumber, 1
+Word定数（変更履歴・差し込み・参照） || wdEntireCaption || 相互参照の挿入内容「ラベルと番号と文字列すべて」。 || Selection.InsertCrossReference "図", wdEntireCaption, 1
+Word定数（変更履歴・差し込み・参照） || wdOnlyLabelAndNumber || 相互参照の挿入内容「ラベルと番号だけ」。 || Selection.InsertCrossReference "図", wdOnlyLabelAndNumber, 1
+Word定数（変更履歴・差し込み・参照） || wdOnlyCaptionText || 相互参照の挿入内容「キャプションの文字列だけ」。 || Selection.InsertCrossReference "図", wdOnlyCaptionText, 1
+Word定数（変更履歴・差し込み・参照） || wdPosition || 相互参照の挿入内容「上／下」。参照先との位置関係を表す。 || Selection.InsertCrossReference wdRefTypeHeading, wdPosition, 1
+Word定数（変更履歴・差し込み・参照） || wdNumberFullContext || 相互参照の挿入内容「段落番号（フルコンテキスト）」。 || Selection.InsertCrossReference wdRefTypeNumberedItem, wdNumberFullContext, 1
+Word定数（変更履歴・差し込み・参照） || wdNumberNoContext || 相互参照の挿入内容「段落番号（コンテキストなし）」。 || Selection.InsertCrossReference wdRefTypeNumberedItem, wdNumberNoContext, 1
+Word定数（変更履歴・差し込み・参照） || wdNumberRelativeContext || 相互参照の挿入内容「段落番号」。 || Selection.InsertCrossReference wdRefTypeNumberedItem, wdNumberRelativeContext, 1
+Word定数（変更履歴・差し込み・参照） || wdTextOrientationHorizontal || 文字列の方向「横書き」。 || ActiveDocument.Shapes(1).TextFrame.Orientation = wdTextOrientationHorizontal
+Word定数（変更履歴・差し込み・参照） || wdTextOrientationVerticalFarEast || 文字列の方向「縦書き（半角文字を横向き）」。 || ActiveDocument.Shapes(1).TextFrame.Orientation = wdTextOrientationVerticalFarEast
+Word定数（変更履歴・差し込み・参照） || wdTextOrientationUpward || 文字列の方向「右へ 90 度回転（下から上）」。 || ActiveDocument.Shapes(1).TextFrame.Orientation = wdTextOrientationUpward
+Word定数（変更履歴・差し込み・参照） || wdTextOrientationDownward || 文字列の方向「右へ 90 度回転（上から下）」。 || ActiveDocument.Shapes(1).TextFrame.Orientation = wdTextOrientationDownward
+Word定数（変更履歴・差し込み・参照） || wdInlineShapePicture || 行内図形の種類「図」。 || If ils.Type = wdInlineShapePicture Then Debug.Print "図"
+Word定数（変更履歴・差し込み・参照） || wdInlineShapeLinkedPicture || 行内図形の種類「リンクされた図」。 || If ils.Type = wdInlineShapeLinkedPicture Then Debug.Print "リンク図"
+Word定数（変更履歴・差し込み・参照） || wdInlineShapeChart || 行内図形の種類「グラフ」。 || If ils.Type = wdInlineShapeChart Then Debug.Print "グラフ"
+Word定数（変更履歴・差し込み・参照） || wdInlineShapeSmartArt || 行内図形の種類「SmartArt」。 || If ils.Type = wdInlineShapeSmartArt Then Debug.Print "SmartArt"
+Word定数（変更履歴・差し込み・参照） || wdInlineShapeHorizontalLine || 行内図形の種類「水平線」。 || If ils.Type = wdInlineShapeHorizontalLine Then Debug.Print "水平線"
+Word定数（変更履歴・差し込み・参照） || wdInlineShapeEmbeddedOLEObject || 行内図形の種類「埋め込み OLE オブジェクト」。 || If ils.Type = wdInlineShapeEmbeddedOLEObject Then Debug.Print "OLE"
+Word定数（変更履歴・差し込み・参照） || wdInlineShapeLinkedOLEObject || 行内図形の種類「リンク OLE オブジェクト」。 || If ils.Type = wdInlineShapeLinkedOLEObject Then Debug.Print "リンク OLE"
+Word定数（変更履歴・差し込み・参照） || wdInlineShapeWebVideo || 行内図形の種類「Web ビデオ」。 || If ils.Type = wdInlineShapeWebVideo Then Debug.Print "動画"
+Word定数（変更履歴・差し込み・参照） || wdListNoNumbering || リストの種類「番号なし」。 || Debug.Print Selection.Range.ListFormat.ListType = wdListNoNumbering
+Word定数（変更履歴・差し込み・参照） || wdListBullet || リストの種類「箇条書き」。 || Debug.Print Selection.Range.ListFormat.ListType = wdListBullet
+Word定数（変更履歴・差し込み・参照） || wdListSimpleNumbering || リストの種類「連続番号」。 || Debug.Print Selection.Range.ListFormat.ListType = wdListSimpleNumbering
+Word定数（変更履歴・差し込み・参照） || wdListOutlineNumbering || リストの種類「アウトライン番号」。 || Debug.Print Selection.Range.ListFormat.ListType = wdListOutlineNumbering
+Word定数（変更履歴・差し込み・参照） || wdBulletGallery || リストギャラリーの種類「行頭文字」。 || ListGalleries(wdBulletGallery).ListTemplates(1)
+Word定数（変更履歴・差し込み・参照） || wdNumberGallery || リストギャラリーの種類「段落番号」。 || ListGalleries(wdNumberGallery).ListTemplates(1)
+Word定数（変更履歴・差し込み・参照） || wdOutlineNumberGallery || リストギャラリーの種類「アウトライン」。 || ListGalleries(wdOutlineNumberGallery).ListTemplates(1)
+Word定数（変更履歴・差し込み・参照） || wdListApplyToWholeList || リスト書式の適用範囲「リスト全体」。 || Selection.Range.ListFormat.ApplyListTemplate lt, False, wdListApplyToWholeList
+Word定数（変更履歴・差し込み・参照） || wdListApplyToThisPointForward || リスト書式の適用範囲「この位置より後ろ」。 || Selection.Range.ListFormat.ApplyListTemplate lt, False, wdListApplyToThisPointForward
+Word定数（変更履歴・差し込み・参照） || wdListApplyToSelection || リスト書式の適用範囲「選択範囲」。 || Selection.Range.ListFormat.ApplyListTemplate lt, False, wdListApplyToSelection
+Word定数（変更履歴・差し込み・参照） || wdAlignPageNumberCenter || ページ番号の配置「中央」。 || ActiveDocument.Sections(1).Footers(wdHeaderFooterPrimary).PageNumbers.Add wdAlignPageNumberCenter
+Word定数（変更履歴・差し込み・参照） || wdAlignPageNumberLeft || ページ番号の配置「左」。 || ActiveDocument.Sections(1).Footers(wdHeaderFooterPrimary).PageNumbers.Add wdAlignPageNumberLeft
+Word定数（変更履歴・差し込み・参照） || wdAlignPageNumberRight || ページ番号の配置「右」。 || ActiveDocument.Sections(1).Footers(wdHeaderFooterPrimary).PageNumbers.Add wdAlignPageNumberRight
+Word定数（変更履歴・差し込み・参照） || wdAlignPageNumberInside || ページ番号の配置「内側」。見開きで使う。 || ActiveDocument.Sections(1).Footers(wdHeaderFooterPrimary).PageNumbers.Add wdAlignPageNumberInside
+Word定数（変更履歴・差し込み・参照） || wdAlignPageNumberOutside || ページ番号の配置「外側」。見開きで使う。 || ActiveDocument.Sections(1).Footers(wdHeaderFooterPrimary).PageNumbers.Add wdAlignPageNumberOutside
+Word定数（変更履歴・差し込み・参照） || wdPageNumberStyleArabic || ページ番号の形式「1, 2, 3」。 || ActiveDocument.Sections(1).Footers(wdHeaderFooterPrimary).PageNumbers.NumberStyle = wdPageNumberStyleArabic
+Word定数（変更履歴・差し込み・参照） || wdPageNumberStyleUppercaseRoman || ページ番号の形式「I, II, III」。 || ActiveDocument.Sections(1).Footers(wdHeaderFooterPrimary).PageNumbers.NumberStyle = wdPageNumberStyleUppercaseRoman
+Word定数（変更履歴・差し込み・参照） || wdPageNumberStyleLowercaseRoman || ページ番号の形式「i, ii, iii」。 || ActiveDocument.Sections(1).Footers(wdHeaderFooterPrimary).PageNumbers.NumberStyle = wdPageNumberStyleLowercaseRoman
+Word定数（変更履歴・差し込み・参照） || wdPageNumberStyleUppercaseLetter || ページ番号の形式「A, B, C」。 || ActiveDocument.Sections(1).Footers(wdHeaderFooterPrimary).PageNumbers.NumberStyle = wdPageNumberStyleUppercaseLetter
+Word定数（変更履歴・差し込み・参照） || wdPageNumberStyleLowercaseLetter || ページ番号の形式「a, b, c」。 || ActiveDocument.Sections(1).Footers(wdHeaderFooterPrimary).PageNumbers.NumberStyle = wdPageNumberStyleLowercaseLetter

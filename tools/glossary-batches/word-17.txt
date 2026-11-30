@@ -1,0 +1,129 @@
+# Word 第17回：VBA（Table・Section・PageSetup・Style）
+Word VBA || Tables.Add || 文書に表を追加する。行数と列数を指定する。 || ActiveDocument.Tables.Add Selection.Range, 3, 4
+Word VBA || Table.Rows || 表の行の集まり。 || Debug.Print ActiveDocument.Tables(1).Rows.Count
+Word VBA || Table.Columns || 表の列の集まり。 || Debug.Print ActiveDocument.Tables(1).Columns.Count
+Word VBA || Table.Cell || 表の指定した、行と列のセルを返す。 || ActiveDocument.Tables(1).Cell(1, 1).Range.Text = "見出し"
+Word VBA || Table.Range || 表の範囲を返す。 || Debug.Print ActiveDocument.Tables(1).Range.Text
+Word VBA || Table.Style || 表に適用する、スタイルを設定する。 || ActiveDocument.Tables(1).Style = "表 (格子)"
+Word VBA || Table.Borders || 表の罫線の集まり。 || ActiveDocument.Tables(1).Borders.Enable = True
+Word VBA || Table.Shading || 表の網かけを扱う。 || ActiveDocument.Tables(1).Shading.BackgroundPatternColor = wdColorGray10
+Word VBA || Table.AllowAutoFit || 表の列幅を内容に合わせて、自動で調整するか、設定する。 || ActiveDocument.Tables(1).AllowAutoFit = False
+Word VBA || Table.AutoFitBehavior || 表の自動調整の方法（内容・ウィンドウ）を設定する。 || ActiveDocument.Tables(1).AutoFitBehavior wdAutoFitContent
+Word VBA || Table.Uniform || 表の各行の列の数が同じか、調べる。 || Debug.Print ActiveDocument.Tables(1).Uniform
+Word VBA || Table.Split || 表を指定した、行で2 つに分割する。 || ActiveDocument.Tables(1).Split 3
+Word VBA || Table.Delete || 表を削除する。 || ActiveDocument.Tables(1).Delete
+Word VBA || Table.Select || 表を選択する。 || ActiveDocument.Tables(1).Select
+Word VBA || Table.Sort || 表を並べ替える。 || ActiveDocument.Tables(1).Sort ExcludeHeader:=True
+Word VBA || Table.ConvertToText || 表を文字列に変換する。 || ActiveDocument.Tables(1).ConvertToText Separator:=wdSeparateByTabs
+Word VBA || Table.Rows.Add || 表に行を追加する。 || ActiveDocument.Tables(1).Rows.Add
+Word VBA || Table.Columns.Add || 表に列を追加する。 || ActiveDocument.Tables(1).Columns.Add
+Word VBA || Table.Rows.Alignment || 表の行の配置（左・中央・右）を設定する。 || ActiveDocument.Tables(1).Rows.Alignment = wdAlignRowCenter
+Word VBA || Table.Rows.HeightRule || 行の高さの規則（自動・最小値・固定値）を設定する。 || ActiveDocument.Tables(1).Rows.HeightRule = wdRowHeightExactly
+Word VBA || Table.Rows.Height || 行の高さを設定する（ポイント）。 || ActiveDocument.Tables(1).Rows.Height = 24
+Word VBA || Table.Rows.AllowBreakAcrossPages || 行がページの途中で分割されることを許すか、設定する。 || ActiveDocument.Tables(1).Rows.AllowBreakAcrossPages = False
+Word VBA || Table.Rows.HeadingFormat || 行を見出し行として、各ページでくり返すか、設定する。 || ActiveDocument.Tables(1).Rows(1).HeadingFormat = True
+Word VBA || Table.Columns.Width || 列の幅を設定する（ポイント）。 || ActiveDocument.Tables(1).Columns(1).Width = 100
+Word VBA || Table.Columns.PreferredWidth || 列の希望の幅を設定する。 || ActiveDocument.Tables(1).Columns(1).PreferredWidth = 20
+Word VBA || Table.Columns.PreferredWidthType || 列の希望の幅の単位（ポイント・パーセント）を設定する。 || ActiveDocument.Tables(1).Columns(1).PreferredWidthType = wdPreferredWidthPercent
+Word VBA || Table.Columns.AutoFit || 列の幅を内容に合わせる。 || ActiveDocument.Tables(1).Columns(1).AutoFit
+Word VBA || Table.Columns.SetWidth || 列の幅を設定する。 || ActiveDocument.Tables(1).Columns(1).SetWidth 100, wdAdjustNone
+Word VBA || Table.Columns.Select || 列を選択する。 || ActiveDocument.Tables(1).Columns(1).Select
+Word VBA || Table.Columns.Delete || 列を削除する。 || ActiveDocument.Tables(1).Columns(1).Delete
+Word VBA || Table.Rows.Delete || 行を削除する。 || ActiveDocument.Tables(1).Rows(1).Delete
+Word VBA || Table.Rows.Select || 行を選択する。 || ActiveDocument.Tables(1).Rows(1).Select
+Word VBA || Table.Rows.SetHeight || 行の高さを設定する。 || ActiveDocument.Tables(1).Rows(1).SetHeight 30, wdRowHeightAtLeast
+Word VBA || Table.Rows.Cells || 行のセルの集まり。 || Debug.Print ActiveDocument.Tables(1).Rows(1).Cells.Count
+Word VBA || Table.Rows.ConvertToText || 行を文字列に変換する。 || ActiveDocument.Tables(1).Rows(1).ConvertToText
+Word VBA || Table.TopPadding || セルの上の余白を設定する。 || ActiveDocument.Tables(1).TopPadding = 2
+Word VBA || Table.BottomPadding || セルの下の余白を設定する。 || ActiveDocument.Tables(1).BottomPadding = 2
+Word VBA || Table.LeftPadding || セルの左の余白を設定する。 || ActiveDocument.Tables(1).LeftPadding = 5
+Word VBA || Table.RightPadding || セルの右の余白を設定する。 || ActiveDocument.Tables(1).RightPadding = 5
+Word VBA || Table.Spacing || セルとセルの間隔を設定する。 || ActiveDocument.Tables(1).Spacing = 0
+Word VBA || Table.ApplyStyleHeadingRows || 表のスタイルの見出し行の強調を設定する。 || ActiveDocument.Tables(1).ApplyStyleHeadingRows = True
+Word VBA || Table.ApplyStyleRowBands || 表のスタイルの縞模様（行）を設定する。 || ActiveDocument.Tables(1).ApplyStyleRowBands = True
+Word VBA || Table.ApplyStyleFirstColumn || 表のスタイルの最初の列の強調を設定する。 || ActiveDocument.Tables(1).ApplyStyleFirstColumn = True
+Word VBA || Table.ApplyStyleLastRow || 表のスタイルの集計行の強調を設定する。 || ActiveDocument.Tables(1).ApplyStyleLastRow = True
+Word VBA || Table.Title || 表の代替テキストのタイトルを設定する。 || ActiveDocument.Tables(1).Title = "売上表"
+Word VBA || Table.Descr || 表の代替テキストの説明を設定する。 || ActiveDocument.Tables(1).Descr = "月ごとの売上"
+Word VBA || Table.Tables || 表の中に入れ子になった、表の集まり。 || Debug.Print ActiveDocument.Tables(1).Tables.Count
+Word VBA || Table.NestingLevel || 表の入れ子の深さを返す。 || Debug.Print ActiveDocument.Tables(1).NestingLevel
+Word VBA || Table.Rows.WrapAroundText || 表の周りに文字を回り込ませるか、設定する。 || ActiveDocument.Tables(1).Rows.WrapAroundText = True
+Word VBA || Table.Rows.LeftIndent || 表の左のインデントを設定する。 || ActiveDocument.Tables(1).Rows.LeftIndent = 0
+Word VBA || Cell.Range || セルの範囲を返す。 || Debug.Print ActiveDocument.Tables(1).Cell(1, 1).Range.Text
+Word VBA || Cell.RowIndex || セルの行の番号を返す。 || Debug.Print Selection.Cells(1).RowIndex
+Word VBA || Cell.ColumnIndex || セルの列の番号を返す。 || Debug.Print Selection.Cells(1).ColumnIndex
+Word VBA || Cell.Merge || セルを結合する。 || ActiveDocument.Tables(1).Cell(1, 1).Merge ActiveDocument.Tables(1).Cell(1, 2)
+Word VBA || Cell.Split || セルを分割する。 || ActiveDocument.Tables(1).Cell(1, 1).Split 1, 2
+Word VBA || Cell.Width || セルの幅を設定する。 || ActiveDocument.Tables(1).Cell(1, 1).Width = 80
+Word VBA || Cell.Height || セルの高さを設定する。 || ActiveDocument.Tables(1).Cell(1, 1).Height = 30
+Word VBA || Cell.VerticalAlignment || セルの中の文字の縦の位置を設定する。 || ActiveDocument.Tables(1).Cell(1, 1).VerticalAlignment = wdCellAlignVerticalCenter
+Word VBA || Cell.Shading || セルの網かけを扱う。 || ActiveDocument.Tables(1).Cell(1, 1).Shading.BackgroundPatternColor = wdColorYellow
+Word VBA || Cell.Borders || セルの罫線の集まり。 || ActiveDocument.Tables(1).Cell(1, 1).Borders(wdBorderBottom).LineStyle = wdLineStyleSingle
+Word VBA || Cell.FitText || セルの幅に収まるように文字を縮小するか、設定する。 || ActiveDocument.Tables(1).Cell(1, 1).FitText = True
+Word VBA || Cell.WordWrap || セルの中で文字を折り返すか、設定する。 || ActiveDocument.Tables(1).Cell(1, 1).WordWrap = True
+Word VBA || Cell.Formula || セルに数式を挿入する。 || ActiveDocument.Tables(1).Cell(4, 2).Formula "=SUM(ABOVE)"
+Word VBA || Cell.SetWidth || セルの幅を設定する。 || ActiveDocument.Tables(1).Cell(1, 1).SetWidth 80, wdAdjustNone
+Word VBA || Cell.SetHeight || セルの高さを設定する。 || ActiveDocument.Tables(1).Cell(1, 1).SetHeight 30, wdRowHeightAtLeast
+Word VBA || Cell.Delete || セルを削除する。 || ActiveDocument.Tables(1).Cell(1, 1).Delete wdDeleteCellsShiftLeft
+Word VBA || Cell.Select || セルを選択する。 || ActiveDocument.Tables(1).Cell(1, 1).Select
+Word VBA || Cell.Next || 次のセルを返す。 || Set c = ActiveDocument.Tables(1).Cell(1, 1).Next
+Word VBA || Cell.Previous || 前のセルを返す。 || Set c = ActiveDocument.Tables(1).Cell(1, 2).Previous
+Word VBA || Cell.Tables || セルの中に入れ子になった、表の集まり。 || Debug.Print ActiveDocument.Tables(1).Cell(1, 1).Tables.Count
+Word VBA || Sections.Add || 文書にセクション区切りを追加して、新しい、セクションを作る。 || ActiveDocument.Sections.Add Start:=wdSectionNewPage
+Word VBA || Section.PageSetup || セクションのページ設定を扱う。 || ActiveDocument.Sections(1).PageSetup.Orientation = wdOrientLandscape
+Word VBA || Section.Headers || セクションのヘッダーの集まり。 || ActiveDocument.Sections(1).Headers(wdHeaderFooterPrimary).Range.Text = "社外秘"
+Word VBA || Section.Footers || セクションのフッターの集まり。 || ActiveDocument.Sections(1).Footers(wdHeaderFooterPrimary).Range.Text = "ページ"
+Word VBA || Section.Range || セクションの範囲を返す。 || Debug.Print ActiveDocument.Sections(1).Range.Text
+Word VBA || Section.ProtectedForForms || フォームの保護をするか、設定する。 || ActiveDocument.Sections(1).ProtectedForForms = True
+Word VBA || Section.PageSetup.SectionStart || セクションの開始の種類（次のページ・連続など）を設定する。 || ActiveDocument.Sections(2).PageSetup.SectionStart = wdSectionContinuous
+Word VBA || HeaderFooter.Range || ヘッダー（フッター）の範囲を返す。 || ActiveDocument.Sections(1).Headers(wdHeaderFooterPrimary).Range.Text = "見出し"
+Word VBA || HeaderFooter.LinkToPrevious || 前のセクションのヘッダー（フッター）と同じにするか、設定する。 || ActiveDocument.Sections(2).Headers(wdHeaderFooterPrimary).LinkToPrevious = False
+Word VBA || HeaderFooter.PageNumbers || ヘッダー（フッター）のページ番号を扱う。 || ActiveDocument.Sections(1).Footers(wdHeaderFooterPrimary).PageNumbers.Add
+Word VBA || HeaderFooter.Shapes || ヘッダー（フッター）の図形の集まり。 || Debug.Print ActiveDocument.Sections(1).Headers(wdHeaderFooterPrimary).Shapes.Count
+Word VBA || HeaderFooter.Exists || ヘッダー（フッター）があるか、調べる。 || Debug.Print ActiveDocument.Sections(1).Headers(wdHeaderFooterFirstPage).Exists
+Word VBA || PageSetup.Orientation || 用紙の向き（縦・横）を設定する。 || ActiveDocument.PageSetup.Orientation = wdOrientLandscape
+Word VBA || PageSetup.PaperSize || 用紙のサイズを設定する。 || ActiveDocument.PageSetup.PaperSize = wdPaperA4
+Word VBA || PageSetup.PageWidth || 用紙の幅を設定する（ポイント）。 || ActiveDocument.PageSetup.PageWidth = CentimetersToPoints(21)
+Word VBA || PageSetup.PageHeight || 用紙の高さを設定する（ポイント）。 || ActiveDocument.PageSetup.PageHeight = CentimetersToPoints(29.7)
+Word VBA || PageSetup.TopMargin || 上の余白を設定する（ポイント）。 || ActiveDocument.PageSetup.TopMargin = CentimetersToPoints(2.5)
+Word VBA || PageSetup.BottomMargin || 下の余白を設定する（ポイント）。 || ActiveDocument.PageSetup.BottomMargin = CentimetersToPoints(2.5)
+Word VBA || PageSetup.LeftMargin || 左の余白を設定する（ポイント）。 || ActiveDocument.PageSetup.LeftMargin = CentimetersToPoints(2)
+Word VBA || PageSetup.RightMargin || 右の余白を設定する（ポイント）。 || ActiveDocument.PageSetup.RightMargin = CentimetersToPoints(2)
+Word VBA || PageSetup.Gutter || とじしろの幅を設定する（ポイント）。 || ActiveDocument.PageSetup.Gutter = CentimetersToPoints(1)
+Word VBA || PageSetup.GutterPos || とじしろの位置（左・上・右）を設定する。 || ActiveDocument.PageSetup.GutterPos = wdGutterPosLeft
+Word VBA || PageSetup.MirrorMargins || 見開きページの余白を設定するか、決める。 || ActiveDocument.PageSetup.MirrorMargins = True
+Word VBA || PageSetup.TwoPagesOnOne || 1 枚の用紙に2 ページを印刷するか、設定する。 || ActiveDocument.PageSetup.TwoPagesOnOne = True
+Word VBA || PageSetup.HeaderDistance || ヘッダーの位置（用紙の端からの距離）を設定する。 || ActiveDocument.PageSetup.HeaderDistance = CentimetersToPoints(1.25)
+Word VBA || PageSetup.FooterDistance || フッターの位置（用紙の端からの距離）を設定する。 || ActiveDocument.PageSetup.FooterDistance = CentimetersToPoints(1.25)
+Word VBA || PageSetup.DifferentFirstPageHeaderFooter || 先頭ページだけ、別のヘッダーとフッターにするか、設定する。 || ActiveDocument.PageSetup.DifferentFirstPageHeaderFooter = True
+Word VBA || PageSetup.OddAndEvenPagesHeaderFooter || 奇数と偶数ページで別のヘッダーとフッターにするか、設定する。 || ActiveDocument.PageSetup.OddAndEvenPagesHeaderFooter = True
+Word VBA || PageSetup.TextColumns || 段組みの設定（段の数・間隔・線）を扱う。 || ActiveDocument.PageSetup.TextColumns.SetCount 2
+Word VBA || PageSetup.LayoutMode || 文字数と行数の設定（グリッド）の種類を設定する。 || ActiveDocument.PageSetup.LayoutMode = wdLayoutModeLineGrid
+Word VBA || PageSetup.CharsLine || 1 行の文字数を設定する。 || ActiveDocument.PageSetup.CharsLine = 40
+Word VBA || PageSetup.LinesPage || 1 ページの行数を設定する。 || ActiveDocument.PageSetup.LinesPage = 36
+Word VBA || PageSetup.TextColumns.SetCount || 段組みの段の数を設定する。 || ActiveDocument.PageSetup.TextColumns.SetCount 2
+Word VBA || PageSetup.TextColumns.LineBetween || 段の間に線を引くか、設定する。 || ActiveDocument.PageSetup.TextColumns.LineBetween = True
+Word VBA || PageSetup.VerticalAlignment || ページの中の文書の縦の位置（上揃え・中央など）を設定する。 || ActiveDocument.PageSetup.VerticalAlignment = wdAlignVerticalCenter
+Word VBA || PageSetup.SuppressEndnotes || 文末脚注をそのセクションの最後に印刷しないようにするか、設定する。 || ActiveDocument.PageSetup.SuppressEndnotes = False
+Word VBA || PageSetup.LineNumbering || 行番号の設定を扱う。 || ActiveDocument.PageSetup.LineNumbering.Active = True
+Word VBA || PageSetup.Borders || ページ罫線の集まり。 || ActiveDocument.PageSetup.Borders.Enable = True
+Word VBA || PageSetup.FirstPageTray || 最初のページの給紙トレイを設定する。 || ActiveDocument.PageSetup.FirstPageTray = wdPrinterManualFeed
+Word VBA || PageSetup.OtherPagesTray || 最初のページ以外の給紙トレイを設定する。 || ActiveDocument.PageSetup.OtherPagesTray = wdPrinterDefaultBin
+Word VBA || PageSetup.SetAsTemplateDefault || いまのページ設定をテンプレートの標準にする。 || ActiveDocument.PageSetup.SetAsTemplateDefault
+Word VBA || PageSetup.TextColumns.Add || 段組みに段を追加する。 || ActiveDocument.PageSetup.TextColumns.Add
+Word VBA || Styles.Add || 新しい、スタイルを追加する。 || Set st = ActiveDocument.Styles.Add("強調文", wdStyleTypeParagraph)
+Word VBA || Style.Font || スタイルのフォントの書式を設定する。 || ActiveDocument.Styles("見出し 1").Font.Size = 16
+Word VBA || Style.ParagraphFormat || スタイルの段落の書式を設定する。 || ActiveDocument.Styles("標準").ParagraphFormat.SpaceAfter = 0
+Word VBA || Style.BaseStyle || スタイルの基準になる、スタイルを設定する。 || ActiveDocument.Styles("強調文").BaseStyle = "標準"
+Word VBA || Style.NextParagraphStyle || Enter キーで次の段落に適用される、スタイルを設定する。 || ActiveDocument.Styles("見出し 1").NextParagraphStyle = "標準"
+Word VBA || Style.Type || スタイルの種類（段落・文字・表・リスト）を返す。 || Debug.Print ActiveDocument.Styles("標準").Type
+Word VBA || Style.BuiltIn || スタイルが組み込みか、調べる。 || Debug.Print ActiveDocument.Styles("標準").BuiltIn
+Word VBA || Style.InUse || スタイルが使用中か、調べる。 || Debug.Print ActiveDocument.Styles("標準").InUse
+Word VBA || Style.NameLocal || スタイルのローカライズされた（日本語の）名前を返す。 || Debug.Print ActiveDocument.Styles(wdStyleNormal).NameLocal
+Word VBA || Style.QuickStyle || スタイルをスタイルギャラリーに表示するか、設定する。 || ActiveDocument.Styles("強調文").QuickStyle = True
+Word VBA || Style.Priority || スタイルギャラリーの表示の優先順位を設定する。 || ActiveDocument.Styles("強調文").Priority = 1
+Word VBA || Style.Delete || スタイルを削除する。 || ActiveDocument.Styles("強調文").Delete
+Word VBA || Style.LinkStyle || 段落スタイルと文字スタイルをリンクする。 || ActiveDocument.Styles("強調文").LinkStyle = "強調文 Char"
+Word VBA || Style.LanguageID || スタイルの言語を設定する。 || ActiveDocument.Styles("標準").LanguageID = wdJapanese
+Word VBA || Style.AutomaticallyUpdate || スタイルを書式の変更に合わせて、自動で更新するか、設定する。 || ActiveDocument.Styles("標準").AutomaticallyUpdate = False
+Word VBA || Style.Description || スタイルの書式の説明の文字列を返す。 || Debug.Print ActiveDocument.Styles("見出し 1").Description

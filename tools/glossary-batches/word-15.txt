@@ -1,0 +1,142 @@
+# Word 第15回：VBA（Range・Selection）
+Word VBA || Range.Text || 範囲の文字列を設定・取得する。 || ActiveDocument.Range(0, 5).Text = "Hello"
+Word VBA || Range.Start || 範囲の開始位置（文字数）を設定・取得する。 || Debug.Print Selection.Range.Start
+Word VBA || Range.End || 範囲の終了位置（文字数）を設定・取得する。 || Debug.Print Selection.Range.End
+Word VBA || Range.SetRange || 範囲の開始位置と終了位置を設定する。 || rng.SetRange 0, 10
+Word VBA || Range.Collapse || 範囲を先頭か末尾の 1 点に折りたたむ。 || rng.Collapse wdCollapseEnd
+Word VBA || Range.Expand || 範囲を指定した単位（単語・段落など）に広げる。 || rng.Expand wdParagraph
+Word VBA || Range.Move || 範囲を折りたたんだ上で指定した単位だけ、移動する。 || rng.Move wdCharacter, 5
+Word VBA || Range.MoveStart || 範囲の開始位置を指定した単位だけ、動かす。 || rng.MoveStart wdWord, 1
+Word VBA || Range.MoveEnd || 範囲の終了位置を指定した単位だけ、動かす。 || rng.MoveEnd wdCharacter, -1
+Word VBA || Range.InsertAfter || 範囲の後ろに文字列を挿入する。範囲は挿入した文字を含む。 || rng.InsertAfter "追加"
+Word VBA || Range.InsertBefore || 範囲の前に文字列を挿入する。範囲は挿入した文字を含む。 || rng.InsertBefore "追加"
+Word VBA || Range.InsertParagraph || 範囲を段落記号で置き換える。 || rng.InsertParagraph
+Word VBA || Range.InsertParagraphAfter || 範囲の後ろに段落記号を挿入する。 || rng.InsertParagraphAfter
+Word VBA || Range.InsertParagraphBefore || 範囲の前に段落記号を挿入する。 || rng.InsertParagraphBefore
+Word VBA || Range.InsertBreak || 範囲に改ページやセクション区切りなどを挿入する。 || rng.InsertBreak wdPageBreak
+Word VBA || Range.InsertFile || 別のファイルの内容を範囲に挿入する。 || rng.InsertFile "C:\a.docx"
+Word VBA || Range.InsertDateTime || 日付や時刻を挿入する。 || rng.InsertDateTime DateTimeFormat:="yyyy/M/d"
+Word VBA || Range.InsertSymbol || 記号を挿入する。 || rng.InsertSymbol CharacterNumber:=169, Font:="Symbol"
+Word VBA || Range.InsertCaption || 範囲に図表番号（キャプション）を挿入する。 || rng.InsertCaption Label:="図", Title:=" 売上"
+Word VBA || Range.InsertCrossReference || 範囲に相互参照を挿入する。 || rng.InsertCrossReference "図", wdOnlyLabelAndNumber, 1
+Word VBA || Range.InsertAutoText || 範囲に定型句を挿入する。 || rng.InsertAutoText
+Word VBA || Range.InsertXML || 範囲にXML のデータを挿入する。 || rng.InsertXML "<w:p/>"
+Word VBA || Range.Delete || 範囲の内容を削除する。 || rng.Delete
+Word VBA || Range.Cut || 範囲を切り取って、クリップボードに入れる。 || rng.Cut
+Word VBA || Range.Copy || 範囲をクリップボードにコピーする。 || rng.Copy
+Word VBA || Range.Paste || クリップボードの内容を範囲に貼り付ける。 || rng.Paste
+Word VBA || Range.PasteSpecial || 形式を指定して、範囲に貼り付ける。 || rng.PasteSpecial DataType:=wdPasteText
+Word VBA || Range.FormattedText || 範囲の内容を書式付きで返す。別の範囲に代入すると書式ごとコピーできる。 || rng2.FormattedText = rng1.FormattedText
+Word VBA || Range.Select || 範囲を選択する。 || rng.Select
+Word VBA || Range.Font || 範囲のフォントの書式を扱う。 || rng.Font.Name = "游ゴシック"
+Word VBA || Range.ParagraphFormat || 範囲の段落の書式を扱う。 || rng.ParagraphFormat.Alignment = wdAlignParagraphCenter
+Word VBA || Range.Style || 範囲に適用する、スタイルを設定・取得する。 || rng.Style = "見出し 1"
+Word VBA || Range.Bold || 範囲を太字にするか、設定する。 || rng.Bold = True
+Word VBA || Range.Italic || 範囲を斜体にするか、設定する。 || rng.Italic = True
+Word VBA || Range.Underline || 範囲に下線を付けるか、設定する。 || rng.Underline = wdUnderlineSingle
+Word VBA || Range.HighlightColorIndex || 範囲に蛍光ペンの色を設定する。 || rng.HighlightColorIndex = wdYellow
+Word VBA || Range.Information || 範囲の位置や状態（ページ番号・行番号など）の情報を返す。 || Debug.Print rng.Information(wdActiveEndPageNumber)
+Word VBA || Range.Paragraphs || 範囲の段落の集まり。 || Debug.Print rng.Paragraphs.Count
+Word VBA || Range.Sentences || 範囲の文の集まり。 || Debug.Print rng.Sentences.Count
+Word VBA || Range.Words || 範囲の単語の集まり。 || Debug.Print rng.Words.Count
+Word VBA || Range.Characters || 範囲の文字の集まり。 || Debug.Print rng.Characters.Count
+Word VBA || Range.Tables || 範囲に含まれる、表の集まり。 || Debug.Print rng.Tables.Count
+Word VBA || Range.Fields || 範囲に含まれる、フィールドの集まり。 || Debug.Print rng.Fields.Count
+Word VBA || Range.Bookmarks || 範囲に含まれる、ブックマークの集まり。 || Debug.Print rng.Bookmarks.Count
+Word VBA || Range.Hyperlinks || 範囲に含まれる、ハイパーリンクの集まり。 || Debug.Print rng.Hyperlinks.Count
+Word VBA || Range.InlineShapes || 範囲に含まれる、行内図形の集まり。 || Debug.Print rng.InlineShapes.Count
+Word VBA || Range.Comments || 範囲に含まれる、コメントの集まり。 || Debug.Print rng.Comments.Count
+Word VBA || Range.Revisions || 範囲に含まれる、変更履歴の集まり。 || rng.Revisions.AcceptAll
+Word VBA || Range.Find || 範囲の中で検索する、Find オブジェクト。 || rng.Find.Execute FindText:="Word"
+Word VBA || Range.GoTo || 範囲を指定した、場所（ページ・行など）に移動した、範囲を返す。 || Set r = rng.GoTo(wdGoToLine, wdGoToNext)
+Word VBA || Range.Next || 範囲の次の単位（段落・単語など）の範囲を返す。 || Set r = rng.Next(wdParagraph, 1)
+Word VBA || Range.Previous || 範囲の前の単位の範囲を返す。 || Set r = rng.Previous(wdParagraph, 1)
+Word VBA || Range.Duplicate || 範囲のコピー（複製）を返す。元の範囲は変わらない。 || Set r2 = rng.Duplicate
+Word VBA || Range.IsEqual || 2 つの範囲が同じか、調べる。 || Debug.Print rng.IsEqual(rng2)
+Word VBA || Range.InRange || 範囲が別の範囲に含まれているか、調べる。 || Debug.Print rng.InRange(rng2)
+Word VBA || Range.Sort || 範囲の段落を並べ替える。 || rng.Sort SortOrder:=wdSortOrderAscending
+Word VBA || Range.ConvertToTable || 範囲の文字列を表に変換する。 || rng.ConvertToTable Separator:=wdSeparateByTabs
+Word VBA || Range.Case || 範囲の英字の大文字・小文字を変換する。 || rng.Case = wdUpperCase
+Word VBA || Range.ChangeCase || 範囲の英字の大文字・小文字を変換する。 || rng.ChangeCase wdUpperCase
+Word VBA || Range.LanguageID || 範囲の言語を設定する。 || rng.LanguageID = wdJapanese
+Word VBA || Range.NoProofing || 範囲を校正の対象から、外すか、設定する。 || rng.NoProofing = True
+Word VBA || Range.ListFormat || 範囲の箇条書きや段落番号の書式を扱う。 || rng.ListFormat.ApplyBulletDefault
+Word VBA || Range.ListParagraphs || 範囲の箇条書きや番号付きの段落の集まり。 || Debug.Print rng.ListParagraphs.Count
+Word VBA || Range.Rows || 範囲に含まれる、表の行の集まり。 || Debug.Print rng.Rows.Count
+Word VBA || Range.Columns || 範囲に含まれる、表の列の集まり。 || Debug.Print rng.Columns.Count
+Word VBA || Range.Cells || 範囲に含まれる、表のセルの集まり。 || Debug.Print rng.Cells.Count
+Word VBA || Range.Document || 範囲が属する、文書を返す。 || Debug.Print rng.Document.Name
+Word VBA || Range.StoryType || 範囲が含まれる、ストーリー（本文・ヘッダーなど）の種類を返す。 || Debug.Print rng.StoryType
+Word VBA || Range.StoryLength || 範囲が含まれる、ストーリーの文字数を返す。 || Debug.Print rng.StoryLength
+Word VBA || Range.TextRetrievalMode || 範囲から、テキストを取り出すときの動作（非表示の文字を含むなど）を設定する。 || rng.TextRetrievalMode.IncludeHiddenText = True
+Word VBA || Range.ShapeRange || 範囲に含まれる、図形の集まり。 || Debug.Print rng.ShapeRange.Count
+Word VBA || Range.Relocate || アウトラインの段落を上や下に移動する。 || rng.Relocate wdRelocateUp
+Word VBA || Range.PhoneticGuide || 範囲にルビ（ふりがな）を設定する。 || rng.PhoneticGuide Text:="かんじ", Alignment:=wdPhoneticGuideAlignmentCenter
+Word VBA || Range.EmphasisMark || 範囲に傍点などの強調記号を付ける。 || rng.EmphasisMark = wdEmphasisMarkOverSolidCircle
+Word VBA || Range.TCSCConverter || 範囲の繁体字と簡体字を変換する。 || rng.TCSCConverter wdTCSCConverterDirectionAuto
+Word VBA || Range.Orientation || 範囲の文字の向き（縦書き・横書き）を設定する。 || rng.Orientation = wdTextOrientationVertical
+Word VBA || Range.WordOpenXML || 範囲の内容をWord Open XML の文字列で返す。 || Debug.Print rng.WordOpenXML
+Word VBA || Selection.Text || 選択範囲の文字列を設定・取得する。 || Debug.Print Selection.Text
+Word VBA || Selection.TypeText || カーソルの位置に文字列を入力する。 || Selection.TypeText "こんにちは"
+Word VBA || Selection.TypeParagraph || カーソルの位置で改行（段落を分ける）する。 || Selection.TypeParagraph
+Word VBA || Selection.TypeBackspace || Backspace キーを押した、のと同じ動作をする。 || Selection.TypeBackspace
+Word VBA || Selection.Type || 選択の種類（カーソルのみ・範囲選択など）を返す。 || Debug.Print Selection.Type
+Word VBA || Selection.Range || 選択範囲のRange オブジェクトを返す。 || Set rng = Selection.Range
+Word VBA || Selection.Collapse || 選択範囲を先頭か、末尾の1 点に折りたたむ。 || Selection.Collapse wdCollapseEnd
+Word VBA || Selection.MoveRight || 選択範囲を右へ動かす。 || Selection.MoveRight wdCharacter, 3
+Word VBA || Selection.MoveLeft || 選択範囲を左へ動かす。 || Selection.MoveLeft wdCharacter, 3
+Word VBA || Selection.MoveUp || 選択範囲を上へ動かす。 || Selection.MoveUp wdLine, 1
+Word VBA || Selection.MoveDown || 選択範囲を下へ動かす。 || Selection.MoveDown wdLine, 1
+Word VBA || Selection.HomeKey || Home キーと同じ動作をする（行頭・文書の先頭など）。 || Selection.HomeKey wdStory
+Word VBA || Selection.EndKey || End キーと同じ動作をする（行末・文書の末尾など）。 || Selection.EndKey wdStory
+Word VBA || Selection.WholeStory || 文書の全体を選択する。 || Selection.WholeStory
+Word VBA || Selection.Extend || 選択範囲を拡張する。 || Selection.Extend
+Word VBA || Selection.ExtendMode || 選択範囲の拡張モードか、調べる、または設定する。 || Selection.ExtendMode = True
+Word VBA || Selection.Delete || 選択範囲を削除する。 || Selection.Delete
+Word VBA || Selection.Cut || 選択範囲を切り取る。 || Selection.Cut
+Word VBA || Selection.Copy || 選択範囲をコピーする。 || Selection.Copy
+Word VBA || Selection.Paste || クリップボードの内容を貼り付ける。 || Selection.Paste
+Word VBA || Selection.Find || 選択範囲から、検索する、Find オブジェクト。 || Selection.Find.Execute "Word"
+Word VBA || Selection.Font || 選択範囲のフォントの書式を扱う。 || Selection.Font.Bold = True
+Word VBA || Selection.ParagraphFormat || 選択範囲の段落の書式を扱う。 || Selection.ParagraphFormat.SpaceAfter = 6
+Word VBA || Selection.Style || 選択範囲のスタイルを設定・取得する。 || Selection.Style = "標準"
+Word VBA || Selection.Paragraphs || 選択範囲の段落の集まり。 || Debug.Print Selection.Paragraphs.Count
+Word VBA || Selection.Tables || 選択範囲の表の集まり。 || Debug.Print Selection.Tables.Count
+Word VBA || Selection.Fields || 選択範囲のフィールドの集まり。 || Debug.Print Selection.Fields.Count
+Word VBA || Selection.InlineShapes || 選択範囲の行内図形の集まり。 || Debug.Print Selection.InlineShapes.Count
+Word VBA || Selection.ShapeRange || 選択範囲の図形の集まり。 || Debug.Print Selection.ShapeRange.Count
+Word VBA || Selection.Information || 選択範囲の位置や状態の情報を返す。 || Debug.Print Selection.Information(wdFirstCharacterLineNumber)
+Word VBA || Selection.InsertAfter || 選択範囲の後ろに文字列を挿入する。 || Selection.InsertAfter "追加"
+Word VBA || Selection.InsertBefore || 選択範囲の前に文字列を挿入する。 || Selection.InsertBefore "追加"
+Word VBA || Selection.InsertBreak || 選択範囲に改ページなどを挿入する。 || Selection.InsertBreak wdPageBreak
+Word VBA || Selection.InsertFile || 選択範囲に別のファイルを挿入する。 || Selection.InsertFile "C:\a.docx"
+Word VBA || Selection.InsertSymbol || 選択範囲に記号を挿入する。 || Selection.InsertSymbol 169, "Symbol"
+Word VBA || Selection.InsertDateTime || 選択範囲に日付や時刻を挿入する。 || Selection.InsertDateTime "yyyy/M/d"
+Word VBA || Selection.InsertCaption || 選択範囲に図表番号を挿入する。 || Selection.InsertCaption "図"
+Word VBA || Selection.InsertCrossReference || 選択範囲に相互参照を挿入する。 || Selection.InsertCrossReference "図", wdOnlyLabelAndNumber, 1
+Word VBA || Selection.PasteSpecial || 形式を指定して、貼り付ける。 || Selection.PasteSpecial DataType:=wdPasteText
+Word VBA || Selection.ClearFormatting || 選択範囲の書式を取り除く。 || Selection.ClearFormatting
+Word VBA || Selection.ClearCharacterAllFormatting || 選択範囲の文字の書式をすべて、取り除く。 || Selection.ClearCharacterAllFormatting
+Word VBA || Selection.ClearParagraphAllFormatting || 選択範囲の段落の書式をすべて、取り除く。 || Selection.ClearParagraphAllFormatting
+Word VBA || Selection.GoTo || 選択範囲を指定した、場所に移動する。 || Selection.GoTo wdGoToPage, wdGoToAbsolute, 3
+Word VBA || Selection.GoToNext || 選択範囲を次の項目（ページ・表など）に移動する。 || Selection.GoToNext wdGoToPage
+Word VBA || Selection.GoToPrevious || 選択範囲を前の項目に移動する。 || Selection.GoToPrevious wdGoToPage
+Word VBA || Selection.SetRange || 選択範囲の開始位置と終了位置を設定する。 || Selection.SetRange 0, 10
+Word VBA || Selection.Start || 選択範囲の開始位置を設定・取得する。 || Debug.Print Selection.Start
+Word VBA || Selection.End || 選択範囲の終了位置を設定・取得する。 || Debug.Print Selection.End
+Word VBA || Selection.ShrinkSelection || 選択範囲を1 つ小さい、単位に縮める。 || Selection.ShrinkSelection
+Word VBA || Selection.NextSubdocument || 次のサブ文書に移動する。 || Selection.NextSubdocument
+Word VBA || Selection.NextField || 次のフィールドを選択する。 || Selection.NextField
+Word VBA || Selection.PreviousField || 前のフィールドを選択する。 || Selection.PreviousField
+Word VBA || Selection.NextRevision || 次の変更履歴に移動する。 || Selection.NextRevision
+Word VBA || Selection.PreviousRevision || 前の変更履歴に移動する。 || Selection.PreviousRevision
+Word VBA || Selection.SelectColumn || カーソルがある、表の列を選択する。 || Selection.SelectColumn
+Word VBA || Selection.SelectRow || カーソルがある、表の行を選択する。 || Selection.SelectRow
+Word VBA || Selection.SelectCurrentFont || カーソルの位置のフォントと同じ、書式の範囲を選択する。 || Selection.SelectCurrentFont
+Word VBA || Selection.ColumnSelectMode || 四角形の範囲選択のモードか、設定する。 || Selection.ColumnSelectMode = True
+Word VBA || Selection.IsEndOfRowMark || 選択が表の行末マークかを調べる。 || Debug.Print Selection.IsEndOfRowMark
+Word VBA || Selection.StoryType || 選択範囲が含まれる、ストーリーの種類を返す。 || Debug.Print Selection.StoryType
+Word VBA || Selection.Bookmarks || 選択範囲に含まれる、ブックマークの集まり。 || Debug.Print Selection.Bookmarks.Count
+Word VBA || Selection.Hyperlinks || 選択範囲に含まれる、ハイパーリンクの集まり。 || Debug.Print Selection.Hyperlinks.Count
+Word VBA || Selection.Comments || 選択範囲に含まれる、コメントの集まり。 || Debug.Print Selection.Comments.Count
+Word VBA || Selection.Revisions || 選択範囲に含まれる、変更履歴の集まり。 || Selection.Revisions.AcceptAll
