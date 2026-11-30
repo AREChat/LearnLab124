@@ -44,9 +44,18 @@ function pickQs(filter,n){var now=Date.now();var arr=POOL.filter(filter).map(fun
 var app=$('#app'),cur=null,TIMER=null;
 function stopTimer(){if(TIMER){clearInterval(TIMER);TIMER=null}}
 function nav(){var r=location.hash.replace('#','').split('/')[0]||'home';var t=[['home','🏠','ホーム'],['quest','⚔️','クエスト'],['b','📜','B道場'],['book','📖','教科書'],['bag','🎒','ふくろ']];$('#tabs').innerHTML=t.map(function(x){return '<a href="#'+x[0]+'" class="'+(r===x[0]?'on':'')+'"><b>'+x[1]+'</b>'+x[2]+'</a>'}).join('')}
-function route(){stopTimer();nav();var h=location.hash.replace('#','').split('/'),r=h[0]||'home';window.scrollTo(0,0);
+function route(){stopTimer();nav();backbar();var h=location.hash.replace('#','').split('/'),r=h[0]||'home';window.scrollTo(0,0);
  var f={home:home,quest:quest,b:bdojo,book:book,bag:bag,guide:guide,set:settings,mock:mockStart,play:play}[r]||home;f(h[1],h[2]);}
 window.addEventListener('hashchange',route);
+// ---------- もどるボタン（ホーム以外の全ページ。詳細→一覧→ホーム と 1段ずつ戻る）----------
+function backTarget(){var h=location.hash.replace('#','').split('/'),r=h[0]||'home';
+ if(r==='home')return null;
+ if(h[1]&&(r==='b'||r==='book'||r==='mock'||r==='quest'))return '#'+r;
+ return '#home'}
+function backbar(){var bar=$('#backbar');if(!bar)return;bar.hidden=!backTarget()}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#back');if(!b)return;e.preventDefault();SFX.tap();
+ if(location.hash==='#play'){var q=$('#bk');if(q){q.click();return}}
+ var t=backTarget();if(t)location.hash=t});
 function mascot(){return '<svg class="mascot" viewBox="0 0 100 100"><defs><radialGradient id="mg" cx="40%" cy="35%"><stop offset="0" stop-color="#fff6c2"/><stop offset=".6" stop-color="#ffd54a"/><stop offset="1" stop-color="#e59a00"/></radialGradient></defs><circle cx="50" cy="52" r="38" fill="url(#mg)" stroke="#fff" stroke-width="3"/><path d="M50 6l5 11h-10z" fill="#7cc4ff"/><ellipse cx="38" cy="50" rx="5" ry="7" fill="#2a1d00"/><ellipse cx="62" cy="50" rx="5" ry="7" fill="#2a1d00"/><path d="M40 64q10 10 20 0" stroke="#2a1d00" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="30" cy="62" r="5" fill="#ff9aa2" opacity=".7"/><circle cx="70" cy="62" r="5" fill="#ff9aa2" opacity=".7"/></svg>'}
 function stat(){var l=lvOf(S.xp),lo=25*(l-1)*(l-1),hi=25*l*l,p=Math.round((S.xp-lo)/(hi-lo)*100);return {l:l,p:p,need:hi-S.xp}}
 function home(){var st=stat(),D=S.day[today()]||{n:0,ok:0},goal=Math.max(10,Math.ceil((POOL.length-Object.keys(S.box).length)/Math.max(1,daysLeft())));var seenN=Object.keys(S.box).length,due=dueList().length;

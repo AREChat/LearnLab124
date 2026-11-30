@@ -1,6 +1,6 @@
 // 自動で作られます（node tools/build-fe-quest.js）。直接は 直さないでください。
-const C='feq-v9-5ef41b5d';
-const PRE=["./","index.html","dist/core.js?v=a7476d1e","dist/b.js?v=dd737f8b","manifest.webmanifest","icon-192.png","icon-512.png","voice/end.mp3","voice/lv.mp3","voice/ng1.mp3","voice/ng2.mp3","voice/ng3.mp3","voice/ok1.mp3","voice/ok2.mp3","voice/ok3.mp3","voice/perfect.mp3","voice/start.mp3"];
+const C='feq-v9-59a7dfb2';
+const PRE=["./","index.html","dist/core.js?v=b8ab1c58","dist/b.js?v=dd737f8b","manifest.webmanifest","icon-192.png","icon-512.png","voice/end.mp3","voice/lv.mp3","voice/ng1.mp3","voice/ng2.mp3","voice/ng3.mp3","voice/ok1.mp3","voice/ok2.mp3","voice/ok3.mp3","voice/perfect.mp3","voice/start.mp3"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(PRE.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.indexOf('feq-')===0).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 const T=ms=>new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms));
