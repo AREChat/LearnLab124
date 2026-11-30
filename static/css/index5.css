@@ -12,7 +12,7 @@
         }
         .manual-section h2 {
             color: var(--neon-blue);
-            font-family: 'Roboto Mono', monospace;
+            font-family: 'Roboto Mono',ui-monospace,Menlo,Consolas, monospace;
             font-size: 1.8em;
             margin-bottom: 1em;
             text-shadow: 0 0 8px rgba(0, 224, 255, 0.4);
@@ -71,7 +71,7 @@
         }
         #table-of-contents.open { transform: translateX(0); }
         #table-of-contents h2 {
-            color: #00e0ff; font-family: 'Roboto Mono', monospace;
+            color: #00e0ff; font-family: 'Roboto Mono',ui-monospace,Menlo,Consolas, monospace;
             margin-top: 0; font-size: 1.5em;
         }
         #table-of-contents ul { list-style: none; padding: 0; margin: 0; }

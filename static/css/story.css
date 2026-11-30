@@ -1,5 +1,5 @@
 		body {
-			font-family: 'Noto Sans JP', 'Roboto', sans-serif;
+			font-family: 'Noto Sans JP','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI','Yu Gothic',Meiryo, 'Roboto', sans-serif;
 			background: linear-gradient(135deg, #0f2027 0%, #2c5364 40%, #1a2980 70%, #00f2fe 100%);
 			color: #f2f8ff;
 			margin: 0;
@@ -142,7 +142,7 @@
 		}
 		#table-of-contents.open { transform: translateX(0); }
 		#table-of-contents h2 {
-			color: #00e0ff; font-family: 'Roboto Mono', monospace;
+			color: #00e0ff; font-family: 'Roboto Mono',ui-monospace,Menlo,Consolas, monospace;
 			margin-top: 0; font-size: 1.5em;
 		}
 		#table-of-contents ul { list-style: none; padding: 0; margin: 0; }

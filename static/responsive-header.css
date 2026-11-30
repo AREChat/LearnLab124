@@ -79,7 +79,7 @@
     font-size: 2em;
     font-weight: bold;
     text-shadow: 0 0 10px rgba(0, 255, 136, 0.8);
-    font-family: 'Roboto Mono', monospace;
+    font-family: 'Roboto Mono',ui-monospace,Menlo,Consolas, monospace;
     margin: 10px 0;
 }
 

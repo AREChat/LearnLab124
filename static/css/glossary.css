@@ -61,7 +61,7 @@
 .gl-code pre {
   margin: 0; padding: .7rem .9rem; border-radius: 8px; overflow: auto; max-height: 14rem;
   background: #0b0b0b; border: 1px solid var(--glass-border); color: #d6f7ff;
-  font: .85rem/1.6 'Roboto Mono', ui-monospace, Consolas, monospace; white-space: pre;
+  font: .85rem/1.6 'Roboto Mono',ui-monospace,Menlo,Consolas, ui-monospace, Consolas, monospace; white-space: pre;
 }
 .gl-copy {
   position: absolute; top: .35rem; right: .35rem; padding: .15rem .55rem; font: inherit; font-size: .72rem; cursor: pointer;

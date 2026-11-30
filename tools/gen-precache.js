@@ -1,6 +1,6 @@
 // オフライン用の一覧（precache-manifest.js / precache.json）を作る。ファイルを足したり消したりしたら実行する:  node tools/gen-precache.js
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
-const SKIP_DIR = new Set([".git", "node_modules", "tools", ".github", "neon", "sql"]);
+const SKIP_DIR = new Set([".git", "node_modules", "tools", ".github", "neon", "sql", "fe-quest"]); // fe-quest は 自分の sw.js で 自分を控える（ここには 入れない）
 const SHELL = /\.(html|js|css|json|webmanifest|txt)$/i;
 const MEDIA = /\.(webp|png|jpg|jpeg|gif|svg|ico)$/i, AUDIO = /\.(mp3|ogg|wav|m4a)$/i;
 const SKIP_FILE = /^(sw\.js|precache-manifest\.js|precache\.json|googlea.*\.html|robots\.txt|sitemap\.xml|desktop\.ini|.*\.md|.*\.py|.*\.txt)$/;

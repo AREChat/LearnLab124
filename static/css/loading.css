@@ -5,7 +5,7 @@ body {
             height: 100vh;
             margin: 0;
             font-size: 24px;
-            font-family: 'Noto Sans JP', sans-serif;
+            font-family: 'Noto Sans JP','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI','Yu Gothic',Meiryo, sans-serif;
         }
         .splash-content {
             text-align: center;

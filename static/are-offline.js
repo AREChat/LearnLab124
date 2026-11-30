@@ -12,7 +12,13 @@
   // ---- サービスワーカー ----
   if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")){
     // updateViaCache:"none" → 更新確認のときは、GitHub Pages側の sw.js キャッシュ（10分）を無視して、必ず最新を取りに行く
-    window.addEventListener("load", function(){ try{ navigator.serviceWorker.register(ROOT + "sw.js", {scope: ROOT, updateViaCache: "none"}).catch(function(){}); }catch(_e){} });
+    // 速さのため：ページが表示しおわって 5秒たち、ブラウザが ひまになってから 登録する（登録すると 約14MBの先読みが はじまり、最初の表示と 回線を取りあうため）
+    // すでに登録ずみ（2回目以降）のときは すぐ登録して、更新の確認を 早くする
+    window.addEventListener("load", function(){
+      var go = function(){ try{ navigator.serviceWorker.register(ROOT + "sw.js", {scope: ROOT, updateViaCache: "none"}).catch(function(){}); }catch(_e){} };
+      var later = function(){ if(window.requestIdleCallback) window.requestIdleCallback(go, {timeout: 8000}); else go(); };
+      if(navigator.serviceWorker.controller) go(); else setTimeout(later, 5000);
+    });
   }
 
   // ---- 右上の表示 ----

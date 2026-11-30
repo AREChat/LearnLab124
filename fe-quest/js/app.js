@@ -122,7 +122,9 @@ function book(id){if(id){var t=TOPIC[id];if(!t){location.hash='#book';return}var
  app.innerHTML='<h2>📖 ぼうけんの書</h2><p class="mut">攻略本の書き方で、教科書を作りました。まず「ドラクエでいうと…」から読んでね。</p><div class="list">'+TOPICS.map(function(t){return '<a class="btn" href="#book/'+t.id+'" style="text-decoration:none">'+t.ic+' '+esc(t.name)+'<span class="mini">'+esc(t.sub)+'</span></a>'}).join('')+'</div>';app.onclick=null}
 // ---------- 科目B道場 ----------
 function fmtV(v){if(Array.isArray(v))return '{'+v.join(', ')+'}';v=String(v);if(v.charAt(0)==='['&&v.slice(-1)===']')return '{'+v.slice(1,-1).split(',').join(', ')+'}';return v}
-function bdojo(id,idx){var B=window.FE_B;if(id){var p=B.filter(function(x){return x.id===id})[0];if(!p){location.hash='#b';return}return bprob(p)}
+// 科目Bの問題と擬似言語エンジンは、科目Bを開いたときにだけ読み込む（最初の表示を軽くするため）
+function loadB(cb){if(window.FE_B&&window.FEP)return cb();var s=document.createElement('script');s.charset='utf-8';s.src=window.FEQ_B||'dist/b.js';s.onload=cb;s.onerror=function(){app.innerHTML='<div class="win"><p>科目Bの読み込みに失敗しました。通信を確認して、もういちど開いてね。</p><a class="btn" href="#home" style="text-decoration:none">もどる</a></div>'};document.head.appendChild(s)}
+function bdojo(id,idx){if(!(window.FE_B&&window.FEP)){app.innerHTML='<div class="win"><p>よみこみ中…</p></div>';return loadB(function(){if(/^#b(\/|$)/.test(location.hash))bdojo(id,idx)})}var B=window.FE_B;if(id){var p=B.filter(function(x){return x.id===id})[0];if(!p){location.hash='#b';return}return bprob(p)}
  app.innerHTML='<h2>📜 科目B道場</h2><p class="mut">試験の科目Bは「擬似言語」というプログラムを読む問題。実行の流れを1行ずつ見ながら、慣れていこう。</p><div class="list">'+B.map(function(p){var d=S.bestB[p.id]||0;return '<a class="btn" href="#b/'+p.id+'" style="text-decoration:none">'+esc(p.title)+'<span class="mini">'+(d?'✅ ':'')+'設問 '+p.calls.length+'問'+(d?'・最高 '+d+'/'+p.calls.length:'')+'</span></a>'}).join('')+'</div>';app.onclick=null}
 function bprob(p){var lang='pseudo',qi=0,got=0;
  function code(hl){var L=FEP.render(p,lang);return '<div class="code">'+L.map(function(l,i){return '<div class="ln'+(hl&&l.sid===hl?' hl':'')+'"><span class="no">'+(i+1)+'</span><span>'+esc(l.t)+'</span></div>'}).join('')+'</div>'}

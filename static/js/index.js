@@ -82,7 +82,7 @@
 
         // Service Worker登録
         if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('sw.js')
+            Promise.resolve({scope: '(are-offline.js が あとで登録します)'}) /* 速さのため：登録は are-offline.js が、表示のあと ひまなときに おこなう */
                 .then(registration => {
                     console.log('Service Worker registered with scope:', registration.scope);
                 })

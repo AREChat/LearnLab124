@@ -113,10 +113,33 @@
     }
   }
 
-  NAMES.forEach(function (n) {
-    var arr = window[n];
-    if (Array.isArray(arr)) arr.forEach(fix);
-  });
+  // 問題集（static/js/q/NAME.js）は、選ばれたときに QLoad が 1つずつ読み込み、読み込んだ直後に 上の fix を かける。
+  // （以前は index2.js に 全部 入っていて、ページを開くたびに 約5.8MB 読んでいた → 選んだ分だけに）
+  var Q_COUNTS = {"Python_veryeasy": 160, "Python_verybasic": 150, "Python_veryhard": 70, "Python_veryrandom": 380, "Python_easy": 737, "Python_Basic": 796, "Python_hard": 558, "Python": 2043, "SQL_Basic": 345, "SQL_easy": 396, "SQL_hard": 441, "SQL": 811, "WEB_Basic": 551, "WEB_easy": 437, "WEB_hard": 643, "WEB": 1633};
+  window.Q_COUNTS = Q_COUNTS;
+  var qDone = {}, qWait = {};
+  function qOne(name) {
+    if (qDone[name]) return Promise.resolve();
+    if (qWait[name]) return qWait[name];
+    if (NAMES.indexOf(name) < 0) return Promise.resolve();
+    qWait[name] = new Promise(function (resolve, reject) {
+      function ok() {
+        var arr = window[name];
+        if (Array.isArray(arr) && !qDone[name]) { arr.forEach(fix); }
+        qDone[name] = true; resolve();
+      }
+      if (Array.isArray(window[name])) { ok(); return; }
+      var sc = document.createElement('script');
+      sc.charset = 'utf-8'; sc.async = true; sc.src = 'static/js/q/' + name + '.js?v=1';
+      sc.onload = ok;
+      sc.onerror = function () { delete qWait[name]; reject(new Error('問題集を読み込めませんでした: ' + name)); };
+      document.head.appendChild(sc);
+    });
+    return qWait[name];
+  }
+  window.QLoad = function (names) {
+    return Promise.all((names || []).map(qOne)).then(function () {});
+  };
 
   // 6：文字を入力する問題の答え合わせを、少しだけ ゆるくする。
   //   答えが「継承 (Inheritance)」「ラムダ関数 (or 無名関数)」のように、言い換えをかっこで併記した形のとき、
@@ -221,7 +244,7 @@
 
 /* ── モード選択カードの「問題数」を、実際のデータの数に合わせて書き換える（数字が古くならないように） ── */
 (function () {
-  function n(name) { try { var d = window[name]; return Array.isArray(d) ? d.length : 0; } catch (_e) { return 0; } }
+  function n(name) { try { var d = window[name]; if (Array.isArray(d)) return d.length; return (window.Q_COUNTS && window.Q_COUNTS[name]) || 0; } catch (_e) { return 0; } }
   function sum(list) { var t = 0; for (var i = 0; i < list.length; i++) t += n(list[i]); return t; }
   var PY = ['Python_easy', 'Python_Basic', 'Python_hard', 'Python'];
   var SQ = ['SQL_easy', 'SQL_Basic', 'SQL_hard', 'SQL'];

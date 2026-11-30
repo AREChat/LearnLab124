@@ -1,0 +1,8158 @@
+/* クイズの問題集「SQL」（index2.js から分けたもの。選んだときだけ読み込みます） */
+var SQL =
+[
+    {
+        "question_text": "テーブルからデータを検索（取得）するために使用する基本的なSQL文は `SELECT` である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`SELECT` 文は、データベースからデータを取得するための最も基本的な命令です。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQL文の終わりには、常にセミコロン `;` を付けなければならない。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "多くのデータベースクライアントではセミコロンが文の区切りとして推奨されますが、文が1つだけの場合は省略可能なことが多いです。ただし、複数の文を連続して実行する場合は必須です。",
+        "category": "基本構文",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`UPDATE` 文は、テーブルに新しい行を追加するために使用する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`UPDATE` 文は、テーブル内の「既存の」行のデータを更新するために使用します。新しい行を追加するのは `INSERT` 文です。",
+        "category": "DML",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`WHERE` 句は、`SELECT` 文で取得する行を特定の条件でフィルタリング（絞り込み）するために使用する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`WHERE` 句を使うことで、`age > 20` のような条件に一致する行だけを抽出できます。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "テーブルのすべての列を取得するには `SELECT ALL FROM table_name;` と書く。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "すべての列を取得するにはアスタリスク `*` を使い、`SELECT * FROM table_name;` と書きます。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`DELETE FROM users;` のように `WHERE` 句を省略して `DELETE` 文を実行すると、テーブル内のすべての行が削除される。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`WHERE` 句を省略すると、テーブル内の全行が削除対象となるため、非常に危険な操作です。注意しましょう。",
+        "category": "DML",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`ORDER BY` 句は、検索結果を指定した列の値に基づいて並べ替えるために使用する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`ORDER BY column_name ASC` (昇順) や `ORDER BY column_name DESC` (降順) のように使います。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`INSERT` 文は、テーブルの構造（列の定義など）を変更するために使用する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`INSERT` 文はテーブルにデータを「追加」するためのものです。テーブルの構造を変更するのは `ALTER TABLE` 文です。",
+        "category": "DML",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`NULL` は、`0`（ゼロ）や空文字列 `''` と同じ意味である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`NULL` は「値が存在しない」という特別な状態を表します。`0` や空文字列は具体的な値ですが、`NULL` は値がないことを示します。",
+        "category": "基本構文",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "ある列の値が `NULL` である行を検索するには `WHERE column_name = NULL` と書く。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`NULL` との比較には `=` 演算子は使えず、`IS NULL` または `IS NOT NULL` を使う必要があります。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`LIKE` 演算子は、文字列の部分一致検索（パターンマッチング）を行うために使用する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`%` (0文字以上の任意の文字列) や `_` (任意の1文字) といったワイルドカードと組み合わせて使います。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`BETWEEN` 演算子は、値が指定した範囲内にあるかどうかを判定する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`WHERE age BETWEEN 20 AND 30` は `WHERE age >= 20 AND age <= 30` と同じ意味になります。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`IN` 演算子は、値が指定したリストのいずれかの値と一致するかどうかを判定する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`WHERE country IN ('Japan', 'USA')` のように、複数の `OR` 条件を簡潔に書くことができます。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`DISTINCT` キーワードは、検索結果から重複する行をすべて表示するために使う。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`DISTINCT` は、検索結果から重複する行を「除外」し、一意な値のリストを取得するために使います。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`COUNT(*)` は、テーブル内のすべての行数を数える集計関数である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`COUNT(column_name)` とすると、その列で `NULL` でない値の数を数えます。",
+        "category": "集計関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`SUM()` と `AVG()` は、それぞれ数値列の合計値と平均値を計算する集計関数である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "これらは `GROUP BY` 句と組み合わせて使うことで、グループごとの集計値を求めることができます。",
+        "category": "集計関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`GROUP BY` 句は、指定した列の値が同じ行をグループ化し、集計関数を適用するために使用する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "例えば、部署ごとに平均給与を計算する、といった使い方ができます。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`HAVING` 句は、`GROUP BY` でグループ化する「前」の行をフィルタリングするために使用する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`HAVING` 句は、`GROUP BY` でグループ化された「後」の結果に対して、集計関数の結果を使ってフィルタリングを行います。グループ化する前の行をフィルタリングするのは `WHERE` 句です。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "2つのテーブルを結合するには `JOIN` 句を使用する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`INNER JOIN`, `LEFT JOIN` などの種類があり、`ON` 句で結合条件を指定します。",
+        "category": "JOIN",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`INNER JOIN` は、両方のテーブルに結合条件を満たす行が存在する場合にのみ、その行を結果に含める。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "これは最も一般的な結合方法で、両方のテーブルに関連するデータのみを抽出します。",
+        "category": "JOIN",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`LEFT JOIN` は、右側のテーブルに一致する行がなくても、左側のテーブルのすべての行を結果に含める。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "このとき、右側のテーブルに対応するデータがない行では、その列の値は `NULL` になります。",
+        "category": "JOIN",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`UNION` 演算子は、2つの `SELECT` 文の結果を縦に結合（和集合）する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "デフォルトでは重複する行は除外されます。重複を含めたい場合は `UNION ALL` を使います。",
+        "category": "集合演算子",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`CREATE TABLE` 文は、新しいデータベースを作成するために使用する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`CREATE TABLE` は新しい「テーブル」を作成します。新しい「データベース」を作成するのは `CREATE DATABASE` です。",
+        "category": "DDL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`DROP TABLE` 文は、テーブルからすべての行を削除するが、テーブルの構造は残す。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`DROP TABLE` は、テーブルのデータと構造の両方を完全に削除します。データだけを削除するのは `DELETE` や `TRUNCATE` です。",
+        "category": "DDL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`ALTER TABLE` 文は、既存のテーブルに列を追加したり、削除したりするために使用する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`ALTER TABLE ... ADD COLUMN ...` や `ALTER TABLE ... DROP COLUMN ...` のようにして、テーブルの構造を変更します。",
+        "category": "DDL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "主キー（PRIMARY KEY）制約は、テーブル内で列の値が重複することを許可する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "主キーは、テーブル内の各行を一意に識別するためのもので、重複する値や `NULL` 値は許可されません。",
+        "category": "制約",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "外部キー（FOREIGN KEY）制約は、2つのテーブル間の参照関係を定義するために使用する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "外部キーは、参照先のテーブルに存在する値（通常は主キー）しか持つことができず、データの整合性を保ちます。",
+        "category": "制約",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`NOT NULL` 制約は、列に `NULL` 値が入ることを防ぐ。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "この制約が設定された列には、必ず何らかの値を挿入する必要があります。",
+        "category": "制約",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "ビュー（VIEW）は、`SELECT` 文の結果を元に作られる、実体のない仮想的なテーブルである。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "複雑なクエリを単純化したり、セキュリティのために特定の列や行だけをユーザーに見せたりするのに使われます。",
+        "category": "DDL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "インデックス（INDEX）は、テーブルへのデータ挿入を高速化するために作成される。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "インデックスは、データの「検索」（SELECT文）を高速化するために作成されます。データ挿入や更新の際にはインデックスの更新も必要になるため、逆にわずかに遅くなる可能性があります。",
+        "category": "DDL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`AS` キーワードは、列名やテーブル名に別名（エイリアス）を付けるために使用する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`SELECT user_name AS name FROM users AS u` のように、結果の列名を分かりやすくしたり、クエリを短くしたりするのに使われます。",
+        "category": "基本構文",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLでは、文字列を囲むのにシングルクォーテーション `'` のみを使用できる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "標準SQLではシングルクォーテーション `'` を使いますが、多くのデータベースシステムではダブルクォーテーション `\"` も許容しています（ただし、`\"` は識別子を囲むのに使われることもあり、挙動が異なる場合があります）。",
+        "category": "基本構文",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`TRUNCATE TABLE` は `DELETE FROM` と同じく、一行ずつ行を削除するため、実行速度は変わらない。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`TRUNCATE` はテーブルを一度初期化するような操作で、トランザクションログを最小限にしか使わないため、`DELETE` よりもはるかに高速に全行を削除できます。",
+        "category": "DML",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "サブクエリ（副問い合わせ）とは、`SELECT` 文の中にネストされた別の `SELECT` 文のことである。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "サブクエリは `WHERE` 句、`FROM` 句、`SELECT` 句など、様々な場所で使うことができ、複雑な条件でのデータ抽出を可能にします。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`MAX()` と `MIN()` は、それぞれ数値列の最大値と最小値を求める集計関数である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "これらの関数は数値だけでなく、文字列や日付に対しても辞書順や時系列順で最大・最小を求めることができます。",
+        "category": "集計関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`LIMIT` 句は、検索結果の行数を指定した数に制限するために使用する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`LIMIT 10` は最初の10行だけを取得します。SQL Serverでは `TOP 10`、Oracleでは `FETCH FIRST 10 ROWS ONLY` が同様の機能です。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`OFFSET` 句は、検索結果の先頭から指定した行数分をスキップするために使用する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`LIMIT 10 OFFSET 20` は、最初の20行をスキップして、次の10行（21行目から30行目）を取得します。ページネーションの実装によく使われます。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`CASE` 式は、`if...then...else` のように、条件に応じて返す値を分岐させるために使用する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`SELECT CASE WHEN score >= 80 THEN 'A' ELSE 'B' END` のように、データの内容に基づいて新しい値を生成するのに便利です。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "トランザクションは、`BEGIN`, `COMMIT`, `ROLLBACK` といったコマンドで制御される、一連の処理のまとまりである。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "トランザクション内の処理は、すべて成功するか（`COMMIT`）、すべて失敗する（`ROLLBACK`）かのどちらかであり、データの整合性を保証します（ACID特性）。",
+        "category": "TCL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `GRANT` 文は、ユーザーから権限を剥奪するために使用する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`GRANT` はユーザーに権限を「与える」ために使用します。権限を剥奪するのは `REVOKE` 文です。",
+        "category": "DCL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`UNIQUE` 制約は、列の値がテーブル内で一意であることを保証するが、`NULL` 値は複数許可される場合がある。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "主キー（PRIMARY KEY）は `UNIQUE` と `NOT NULL` の両方の性質を持ちますが、`UNIQUE` 制約だけの場合は、データベースシステムによって `NULL` が複数許可されることがあります。",
+        "category": "制約",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`FULL OUTER JOIN` は、左右両方のテーブルのすべての行を結果に含め、一致しない部分は `NULL` で埋める。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "これは、`LEFT JOIN` と `RIGHT JOIN` の結果を合わせたものと考えることができます。",
+        "category": "JOIN",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`CONCAT()` 関数は、複数の文字列を連結するために使用する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`CONCAT('Hello', ' ', 'World')` は `'Hello World'` を返します。データベースによっては `+` や `||` といった演算子が使える場合もあります。",
+        "category": "関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`LENGTH()` または `LEN()` 関数は、文字列の文字数を返す。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "関数名はデータベースシステムによって `LENGTH` だったり `LEN` だったりします。",
+        "category": "関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`UPPER()` と `LOWER()` は、それぞれ文字列を大文字と小文字に変換する関数である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "検索の際に大文字・小文字を区別しないようにするため、`WHERE UPPER(name) = 'TARO'` のように使われることがあります。",
+        "category": "関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`SUBSTRING()` または `SUBSTR()` 関数は、文字列の一部を抽出するために使用する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`SUBSTRING('Python', 1, 3)` は `'Pyt'` を返します（開始位置が1か0かはデータベースによります）。",
+        "category": "関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`REPLACE()` 関数は、文字列内のある部分文字列を別の部分文字列に置換する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`REPLACE('Hello', 'l', 'L')` は `'HeLLo'` を返します。",
+        "category": "関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`NOW()` や `CURRENT_TIMESTAMP` は、現在の日付と時刻を取得する関数である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "レコードが作成・更新された時刻を記録するためによく使われます。",
+        "category": "関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`CAST()` 関数は、データ型を別の型に変換するために使用する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`CAST('123' AS INTEGER)` のように、文字列を数値に変換したり、数値を文字列に変換したりするのに使います。",
+        "category": "関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`COALESCE()` 関数は、引数リストの中で最初に見つかった `NULL` でない値を返す。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`COALESCE(column_a, column_b, 'default')` のように、`NULL` の場合に代替値を表示するのに非常に便利です。",
+        "category": "関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "ウィンドウ関数は、現在の行に関連する行のセットに対して計算を行う、高度な分析機能を提供する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`ROW_NUMBER() OVER (ORDER BY ...)` や `SUM(sales) OVER (PARTITION BY ...)` のように、行のランキング付けや移動平均の計算などが、`GROUP BY` を使わずにできます。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "共通テーブル式（CTE）は、`WITH` 句を使って、クエリ内で一時的な名前付き結果セットを定義する機能である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "複雑なクエリを複数の論理的なステップに分割し、可読性を向上させるのに役立ちます。再帰的なクエリも可能です。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "DMLはデータ操作言語（Data Manipulation Language）の略である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`INSERT`, `UPDATE`, `DELETE` がこれに分類されます。",
+        "category": "SQLの分類",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "DDLはデータ定義言語（Data Definition Language）の略である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`CREATE`, `ALTER`, `DROP` がこれに分類されます。",
+        "category": "SQLの分類",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "DQLはデータ問い合わせ言語（Data Query Language）の略である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`SELECT` がこれに分類されます。（DMLの一部とされることもあります）",
+        "category": "SQLの分類",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "DCLはデータ制御言語（Data Control Language）の略である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`GRANT`, `REVOKE` がこれに分類されます。",
+        "category": "SQLの分類",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "TCLはトランザクション制御言語（Transaction Control Language）の略である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`BEGIN`, `COMMIT`, `ROLLBACK` がこれに分類されます。",
+        "category": "SQLの分類",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`SELECT` 句に書かれた列のエイリアスは、同じ `SELECT` 文の `WHERE` 句で直接使用できる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "SQL文の論理的な評価順序では `WHERE` 句が `SELECT` 句より先に評価されるためです。`ORDER BY` 句では使用できます。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`EXCEPT` 演算子は、最初の `SELECT` 文の結果から、2番目の `SELECT` 文の結果に含まれる行を除外する（差集合）。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`UNION` (和集合)、`INTERSECT` (積集合) と合わせて集合演算子と呼ばれます。",
+        "category": "集合演算子",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`INTERSECT` 演算子は、両方の `SELECT` 文の結果に共通して存在する行のみを返す（積集合）。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`UNION` (和集合)、`EXCEPT` (差集合) と合わせて集合演算子と呼ばれます。",
+        "category": "集合演算子",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`LIKE 'a%b'` というパターンは、`a` で始まり `b` で終わる、任意の長さの文字列にマッチする。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`%` は0文字以上の任意の文字列にマッチするワイルドカードです。`'acb'` や `'a_super_long_string_b'` などにマッチします。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`LIKE 'a_b'` というパターンは、`'acb'` にはマッチするが `'accb'` にはマッチしない。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`_` は任意の「1文字」にマッチするワイルドカードです。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "自己結合（Self Join）とは、同じテーブルを2つの異なるエイリアスで扱い、自分自身と結合することである。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "例えば、従業員テーブルで、各従業員とその上司（同じテーブル内にいる）の情報を取得する、といった場合に使われます。",
+        "category": "JOIN",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`GROUP BY` 句を使用する場合、`SELECT` 句に含めることができるのは、`GROUP BY` で指定した列か、集計関数（`SUM`, `COUNT`など）だけである。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "これはSQLの重要なルールです。グループ化されていない列を `SELECT` 句に含めると、どの行の値を返すべきかデータベースが判断できず、エラーになります。（一部のDBでは例外的な動作をすることがあります）",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`ON` 句はテーブルの結合条件を指定し、`WHERE` 句は結合後の結果全体をフィルタリングする。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`INNER JOIN` では両者の結果は同じですが、`OUTER JOIN` では `ON` と `WHERE` で条件を指定する場所によって、結果が大きく異なる場合があります。",
+        "category": "JOIN",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`UPDATE users SET age = age + 1` という文は、`users` テーブルのすべてのユーザーの年齢を1つ増やす。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`WHERE` 句が省略されているため、テーブルのすべての行が更新対象となります。",
+        "category": "DML",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLインジェクションは、Webアプリケーションの脆弱性の一種で、不正なSQL文を実行させられる攻撃である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "ユーザーからの入力を適切に処理（エスケープ）せずにSQL文に埋め込むことで発生します。プレースホルダの使用が基本的な対策です。",
+        "category": "セキュリティ",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "正規化とは、データベースのテーブル設計において、データの冗長性を減らし、一貫性を高めるためのプロセスである。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "第一正規形、第二正規形、第三正規形など、複数の段階があり、データの重複をなくし、更新時の不整合を防ぐことを目的とします。",
+        "category": "データベース設計",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`DEFAULT` 制約は、`INSERT` 時に列の値が指定されなかった場合に、自動的に設定される値を定義する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`CREATE TABLE ... ( created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP )` のように、登録日時を自動で記録するのによく使われます。",
+        "category": "制約",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`CHECK` 制約は、列に入る値が特定の条件を満たすことを保証する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`CREATE TABLE ... ( age INT CHECK (age >= 0) )` のように、`age` が負の値にならないようにする、といったデータの整合性を保つルールを定義できます。",
+        "category": "制約",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`RIGHT JOIN` は、`LEFT JOIN` の左右のテーブルを入れ替えたものと等価である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`A LEFT JOIN B` は `B RIGHT JOIN A` と同じ結果を返します。一般的には、読みやすさから `LEFT JOIN` が好まれることが多いです。",
+        "category": "JOIN",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "ストアドプロシージャとは、データベースサーバー上に保存され、実行可能な一連のSQL文の集まりである。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "複雑な処理をデータベース側でカプセル化し、アプリケーションからの呼び出しを単純化したり、ネットワークトラフィックを削減したりするのに使われます。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "トリガーとは、テーブルに対して `INSERT`, `UPDATE`, `DELETE` が行われた際に、自動的に実行される処理のことである。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "例えば、「商品が購入されたら、在庫テーブルの在庫数を減らす」といった関連する処理を自動的に実行させ、データの整合性を保つのに使われます。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLでは、`--` で始まる行はコメントとして扱われる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`--` から行末までがコメントになります。`/* ... */` で複数行のコメントを書くこともできます。",
+        "category": "基本構文",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`SELECT` 文の実行順序において、`FROM` 句は `SELECT` 句よりも先に評価される。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "論理的な評価順序は、大まかに `FROM` -> `WHERE` -> `GROUP BY` -> `HAVING` -> `SELECT` -> `ORDER BY` となります。このため、`WHERE` 句で `SELECT` 句のエイリアスは使えません。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "シーケンス（SEQUENCE）は、主キーなどで使うための一意な連続番号を生成するデータベースオブジェクトである。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "MySQLの `AUTO_INCREMENT` と似た機能ですが、シーケンスはテーブルから独立したオブジェクトとして存在します。",
+        "category": "DDL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`ROLLBACK` を実行すると、トランザクション開始前の状態にデータベースが復元される。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "トランザクション内で行われた変更がすべて取り消され、処理がなかったことになります。",
+        "category": "TCL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`COMMIT` を実行すると、トランザクション内で行われた変更がデータベースに恒久的に保存される。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`COMMIT` されると、変更は永続化され、後から `ROLLBACK` することはできません。",
+        "category": "TCL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`CROSS JOIN` は、2つのテーブルのすべての行の組み合わせ（デカルト積）を返す。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`ON` 句による結合条件がないため、結果の行数は `(テーブルAの行数) * (テーブルBの行数)` となります。通常、意図しない限り使うことは少ないです。",
+        "category": "JOIN",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`ANY` 演算子は、サブクエリが返す複数の値の「いずれか」と条件が一致すれば `True` を返す。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "例えば `> ANY (サブクエリ)` は、サブクエリが返す値の最小値より大きい、という意味になります。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`ALL` 演算子は、サブクエリが返す複数の値の「すべて」と条件が一致すれば `True` を返す。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "例えば `> ALL (サブクエリ)` は、サブクエリが返す値の最大値より大きい、という意味になります。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`VARCHAR(50)` というデータ型は、最大50文字の可変長の文字列を格納できることを意味する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`CHAR(50)` が常に50文字分の領域を確保するのに対し、`VARCHAR` は実際のデータ長に応じてストレージを消費します。",
+        "category": "データ型",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLは、大文字と小文字を常に区別する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "SQLキーワード（`SELECT`, `FROM`など）は通常、大文字と小文字を区別しません。テーブル名や列名については、データベースの設定（照合順序）によって区別されたりされなかったりします。",
+        "category": "基本構文",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "データベースの分離レベル（ISOLATION LEVEL）は、トランザクションの同時実行性を制御するための設定である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "ダーティリードやファントムリードといった問題をどこまで許容するかを、`READ COMMITTED` や `SERIALIZABLE` といったレベルで設定します。",
+        "category": "TCL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLでは、`AND` は `OR` よりも演算子の優先順位が高い。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`A OR B AND C` は `A OR (B AND C)` と解釈されます。意図しない結果を避けるため、括弧 `()` を使って評価順序を明示するのが良い習慣です。",
+        "category": "演算子",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "テーブルのすべてのデータを高速に削除する `TRUNCATE` は、DML（データ操作言語）に分類される。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`TRUNCATE` は `ROLLBACK` できない、暗黙的な `COMMIT` を伴うなどの性質から、DDL（データ定義言語）に分類されることが多いです。",
+        "category": "SQLの分類",
+        "difficulty": "easy"
+    },
+
+    {
+        "question_text": "相関サブクエリは、外側のクエリの値に依存しない、独立して実行可能なサブクエリである。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "相関サブクエリは、外側のクエリの各行に対して、その行の値を参照しながら実行されます。そのため、外側のクエリの行数分だけ繰り返し実行される可能性があり、パフォーマンスに注意が必要です。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`EXISTS` 演算子は、サブクエリが1行以上の行を返す場合に `True` を返す。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`WHERE EXISTS (SELECT ...)` のように使い、関連するデータが存在するかどうかを効率的にチェックするのに便利です。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`COUNT(DISTINCT column_name)` は、指定した列に含まれる一意な（重複を除いた）値の数を数える。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "例えば、サイトを訪れたユニークユーザーの数を数える、といった場合に利用します。",
+        "category": "集計関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "ストアドファンクションは、値を返すことができる、データベース内に保存されたプログラムである。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "ストアドプロシージャと似ていますが、ファンクションは必ず値を返し、`SELECT` 文の中などで式の一部として呼び出すことができます。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLにおいて、`NULL` と `NULL` を `+` で足し算した結果は `0` になる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`NULL` を含む算術演算の結果は、基本的にすべて `NULL` になります。値が不明なので、計算結果も不明である、という考え方です。",
+        "category": "基本構文",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "マテリアライズドビュー（実体化ビュー）は、ビューの定義だけでなく、その実行結果（データ）も物理的に保存する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "これにより、複雑で時間のかかるクエリの結果を事前に計算・保存しておくことで、ビューへのアクセスを高速化できます。ただし、元データが更新された際にはリフレッシュが必要です。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`DECIMAL(5, 2)` というデータ型は、全体で最大5桁、そのうち小数点以下が2桁の固定小数点数を格納できる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "これは `-999.99` から `999.99` までの値を正確に表現できます。金融計算など、誤差が許されない場合に `FLOAT` の代わりに使用されます。",
+        "category": "データ型",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`SELECT` 文において、`WHERE` 句は `GROUP BY` 句の後に記述する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "構文上の記述順序は `WHERE` -> `GROUP BY` -> `HAVING` -> `ORDER BY` となります。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "複合主キーとは、複数の列を組み合わせて、テーブルの主キーとすることである。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "例えば、中間テーブル（関連テーブル）で、2つの外部キーの組み合わせを主キーとすることがよくあります。",
+        "category": "制約",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLでは、`IF-THEN-ELSE` という構文で条件分岐を行うことができる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "標準SQLでは `CASE WHEN ... THEN ... ELSE ... END` という構文を使います。`IF-THEN-ELSE` はストアドプロシージャなどの手続き型言語の中で使われることがあります。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`NATURAL JOIN` は、両方のテーブルに存在する同じ名前の列を自動的に見つけて、それらを結合条件として使用する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "便利ですが、意図しない列同士が結合される危険性があるため、`ON` 句で結合列を明示する方が安全で推奨されます。",
+        "category": "JOIN",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "ASCIIコードにおいて、`'a'` は `'A'` よりも大きい。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "多くの文字コードでは、小文字のアルファベットは、大文字のアルファベットよりも後の（大きい）コードポイントに配置されています。そのため、文字列の比較では `'a' > 'A'` は `True` になります。",
+        "category": "基本構文",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "ロック（LOCK）は、複数のトランザクションが同時に同じデータにアクセスする際の整合性を保つための仕組みである。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "共有ロック（読み取り用）や排他ロック（書き込み用）などがあり、データベースが暗黙的に管理しますが、明示的にロックをかけることもできます。",
+        "category": "TCL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "データベースのカーソルは、結果セットを一行ずつ反復処理するための仕組みである。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "アプリケーション側でSQLの結果を一行ずつ処理する際に、内部的にカーソルが使われています。ストアドプロシージャ内でも明示的にカーソルを使うことがあります。",
+        "category": "基本構文",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`SELECT ... FOR UPDATE` は、読み取った行に対して排他ロックをかけ、他のトランザクションによる更新や削除を防ぐ。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "「読み取ってから更新する」という一連の処理の間で、他のトランザクションに割り込まれたくない場合（残高の確認と引き落としなど）に使われます。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `MOD()` 関数は、除算の余りを計算する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`MOD(10, 3)` は `1` を返します。`%` 演算子が使えるデータベースも多いです。",
+        "category": "関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`CREATE INDEX` 文の実行は、テーブルの検索パフォーマンスに影響を与えない。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "インデックスは、特定の列の値から行の物理的な位置を素早く見つけるためのもので、`WHERE` 句や `JOIN` での検索パフォーマンスを劇的に向上させます。",
+        "category": "DDL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLでは、`1 / 0` のようにゼロで除算しようとすると、結果は `NULL` になる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "ゼロ除算はエラーを引き起こし、クエリの実行が失敗します。",
+        "category": "基本構文",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `ESCAPE` 句は、`LIKE` 演算子の中で、ワイルドカード文字（`%` や `_`）自体を検索対象の文字として扱うために使用する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`LIKE '100\\%' ESCAPE '\\'` のように、エスケープ文字を定義して、その直後のワイルドカードを無効化します。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "すべての`JOIN`は、`WHERE`句で同じ結果を書き換えることができる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`INNER JOIN`は`WHERE`句で等価な表現が可能ですが、`OUTER JOIN`（`LEFT JOIN`など）は`WHERE`句だけでは同じ結果を再現できません。",
+        "category": "JOIN",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`SELECT`句に集計関数を使う場合、`GROUP BY`句は常に必須である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`SELECT COUNT(*) FROM users;` のように、テーブル全体の集計を行う場合は`GROUP BY`句は必要ありません。",
+        "category": "集計関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `DATE` 型は、日付と時刻の両方の情報を格納する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`DATE`型は日付（年、月、日）のみを格納します。時刻も含む場合は`DATETIME`や`TIMESTAMP`といった型を使います。",
+        "category": "データ型",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "ORマッパー（ORM）を使うと、SQLインジェクションの脆弱性が完全になくなる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "ORMはプレースホルダを適切に使い、多くのインジェクションを防ぎますが、生のSQLクエリを文字列結合で組み立てる機能などを使った場合、脆弱性が生まれる可能性があります。",
+        "category": "セキュリティ",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `MERGE` (または `UPSERT`) 文は、行が存在すれば `UPDATE` し、存在しなければ `INSERT` するという操作を一つの文で行う。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "この操作は非常に一般的で、`MERGE`文は標準SQLで定義されています。多くのデータベースが `ON DUPLICATE KEY UPDATE` などの方言で同様の機能を提供しています。",
+        "category": "DML",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "テーブルに列を追加する `ALTER TABLE ... ADD COLUMN` 操作は、常に高速で、テーブルのサイズに影響されない。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`DEFAULT`値を持つ列を追加する場合など、データベースによってはテーブルの全行を書き換える必要があり、非常に時間とリソースを消費する可能性があります。",
+        "category": "DDL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`CHAR` 型は可変長の文字列、`VARCHAR` 型は固定長の文字列を格納する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "逆です。`CHAR`が固定長（常に指定された長さの領域を確保）、`VARCHAR`が可変長（実際のデータ長に応じて領域を確保）です。",
+        "category": "データ型",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "主キーは、1つのテーブルに複数設定することができる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "主キーはテーブルに1つしか設定できません。ただし、複数の列を組み合わせた複合主キーを設定することは可能です。",
+        "category": "制約",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`SELECT` 文の実行計画（Execution Plan）とは、データベースがクエリをどのように実行するか（どのインデックスを使うかなど）の内部的な手順のことである。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "クエリのパフォーマンスチューニングを行う際、`EXPLAIN` などのコマンドで実行計画を確認し、非効率な部分を特定することが重要です。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLでは、`--` で始まる一行コメントと、`/* ... */` で囲む複数行コメントの両方が使える。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "これらは標準SQLで定義されており、多くのデータベースシステムでサポートされています。",
+        "category": "基本構文",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "Collation（照合順序）は、文字列の比較やソートのルール（大文字小文字の区別、アクセントの区別など）を定義する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "データベースや列ごとに照合順序を設定することで、`_ci` (case-insensitive) や `_cs` (case-sensitive) のように、大文字小文字を区別するかどうかなどを制御できます。",
+        "category": "データベース設計",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`TRIM()` 関数は、文字列の先頭と末尾の両方から空白文字を取り除く。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "先頭だけを取り除く `LTRIM()` と、末尾だけを取り除く `RTRIM()` もあります。",
+        "category": "関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "NoSQLデータベースは、SQL言語を使ってデータを操作する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "NoSQL (Not only SQL) データベースは、リレーショナルモデルとは異なるデータモデル（ドキュメント、キーバリューなど）を持ち、通常はSQLとは異なる独自のクエリ言語やAPIを使用します。",
+        "category": "データベースの種類",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`DROP DATABASE` 文は、データベース内のすべてのテーブルを削除するが、データベース自体は残す。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`DROP DATABASE` は、データベースとその中のすべてのオブジェクト（テーブル、ビューなど）を完全に削除する、非常に強力で危険なコマンドです。",
+        "category": "DDL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQL文では、`FROM` 句を省略して `SELECT 1 + 1;` のように計算を行うことができる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "多くのデータベースシステムでは、テーブルを指定せずに単純な式を評価できます。（Oracleなど一部のDBでは `FROM dual` のようなダミーテーブルが必要です）",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "主キーに設定された列には、自動的にインデックスが作成される。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "主キーは行を一意に特定し、高速に検索する必要があるため、ほとんどのデータベースシステムでは主キー制約を付けると自動的にユニークインデックスが作成されます。",
+        "category": "制約",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "トランザクションのACID特性の「C」は、一貫性（Consistency）を表す。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "ACIDは、原子性(Atomicity)、一貫性(Consistency)、独立性(Isolation)、永続性(Durability)の頭文字です。",
+        "category": "TCL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "すべての `SELECT` 文には `WHERE` 句が必須である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`WHERE` 句はオプションです。省略すると、テーブルのすべての行が取得対象となります。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`UNION` は2つのクエリ結果を結合するが、`JOIN` は2つのテーブルを結合する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`UNION` は行を「縦」に、`JOIN` は列を「横」に結合するイメージです。",
+        "category": "JOIN",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "ビューの元になっているテーブルのデータが変更されると、ビューを通して見るデータも変更される。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "ビューは実データを持たず、アクセスされるたびに定義された `SELECT` 文を実行するため、常に最新のデータが反映されます。（マテリアライズドビューは例外です）",
+        "category": "DDL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`SELECT` 文の列リストに `*` を使うことは、本番環境のアプリケーションコードで推奨される。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`*` を使うと、将来テーブルに列が追加された場合に意図せず大量のデータを取得してしまったり、列の順序に依存したコードが壊れたりする可能性があるため、必要な列名を明示することが推奨されます。",
+        "category": "基本構文",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `ROUND()` 関数は、常に四捨五入を行う。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`ROUND` 関数の挙動（四捨五入、五捨五入、銀行家の丸めなど）は、データベースシステムによって異なる場合があります。",
+        "category": "関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `VALUES` 句は、`INSERT` 文で挿入する値を指定するためだけに使われる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`VALUES` 句は、`SELECT * FROM (VALUES (1, 'a'), (2, 'b')) AS t(id, name)` のように、テーブルコンストラクタとして、一時的なインメモリのテーブルを作成するためにも使えます。",
+        "category": "DML",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "データベーススキーマとは、データベースの構造（テーブル、列、制約、リレーションシップなど）を定義したものである。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "スキーマは、データベースの「設計図」と考えることができます。",
+        "category": "データベース設計",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQL文は、DML, DDL, DQL, DCL, TCLの5つに分類されることがある。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "それぞれ、データ操作、データ定義、データ問い合わせ、データ制御、トランザクション制御の役割を担っています。",
+        "category": "SQLの分類",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLは、プログラミング言語ではなく、データベースを操作するための問い合わせ言語である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "SQLは問い合わせ言語であると同時に、手続き型言語の要素（ストアドプロシージャなど）も持つ、チューリング完全なプログラミング言語でもあります。",
+        "category": "基本構文",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "デッドロックとは、2つ以上のトランザクションが、互いに相手が保持しているロックの解放を待ち、永遠に処理が進まなくなる状態のことである。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "デッドロックが発生すると、データベースシステムは一方のトランザクションを強制的にロールバックして、この膠着状態を解消します。",
+        "category": "TCL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`LIMIT` と `OFFSET` は標準SQLで定められている。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "これらはMySQLやPostgreSQLの方言です。標準SQLでは `OFFSET ... FETCH FIRST ... ROWS ONLY` という構文がこれに相当します。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `AND` 演算子は、`OR` 演算子よりも優先順位が高い。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`WHERE A OR B AND C` は `WHERE A OR (B AND C)` と解釈されます。意図しない結果を避けるため、括弧で評価順序を明示するのが良い習慣です。",
+        "category": "演算子",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`GROUP_CONCAT()` は、グループ化された複数の行の文字列を、一つの文字列に連結する集計関数である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "これはMySQLやSQLiteで使える便利な関数です。PostgreSQLでは `STRING_AGG()` が同様の機能を提供します。",
+        "category": "集計関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`SAVEPOINT` は、トランザクション内に中間的な復帰ポイントを設定するコマンドである。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "長いトランザクションの一部だけを取り消したい場合に `ROLLBACK TO SAVEPOINT` を使うことで、トランザクション全体をロールバックせずに済みます。",
+        "category": "TCL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`ISNULL()` や `IFNULL()` は、`COALESCE()` と同様に、値が `NULL` の場合に代替値を返す関数である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "これらの関数名はデータベースシステムによって異なりますが、`COALESCE` は標準SQLで定義されており、より多くの引数を取れるため汎用性が高いです。",
+        "category": "関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `EXPLAIN` コマンドは、クエリの実行結果を表示する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`EXPLAIN` は、データベースがそのクエリをどのように実行するかという「実行計画」を表示します。パフォーマンスチューニングに不可欠なツールです。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "ミミはユーザーテーブルから自分の情報だけを取得できます。これはDCL（データ制御言語）によって実現されています。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`GRANT` や `REVOKE` といったDCLを使って、ユーザーごとにテーブルや列へのアクセス権限を細かく制御します。",
+        "category": "DCL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLでは、`!=` と `<>` は、どちらも「等しくない」を意味する演算子として使える。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`<>` は標準SQLで定義されていますが、多くのデータベースシステムでは `!=` も同じ意味でサポートされています。",
+        "category": "演算子",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "NoSQLデータベースは、スキーマレスであることが多く、柔軟なデータ構造を持つことができる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "リレーショナルデータベースのように事前に厳密なテーブル定義（スキーマ）を必要としないため、アジャイルな開発や、構造が変化しやすいデータに適しています。",
+        "category": "データベースの種類",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`INSERT INTO ... SELECT ...` という構文は、あるテーブルへの問い合わせ結果を、別のテーブルに直接挿入することができる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "バックアップテーブルの作成や、データの集計結果を新しいテーブルに保存する際などに便利です。",
+        "category": "DML",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `CURRENT_DATE` は、現在の日付と時刻の両方を返す。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`CURRENT_DATE` は日付のみを返します。日付と時刻の両方を返すのは `CURRENT_TIMESTAMP` や `NOW()` です。",
+        "category": "関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "ビューに対して `INSERT` や `UPDATE` を行うことは、常に可能である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "ビューが単一のテーブルに基づき、集計やDISTINCTを含まないなど、特定の条件を満たす場合にのみ更新可能です。これを更新可能ビューと呼びます。",
+        "category": "DDL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "すべてのテーブルには、必ず主キーを設定しなければならない。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "主キーを設定しなくてもテーブルは作成できますが、リレーショナルデータベースの設計上、各行を一意に識別できる主キーを設定することが強く推奨されます。",
+        "category": "制約",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `HAVING` 句は、`WHERE` 句なしで使用することはできない。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`HAVING` 句は `GROUP BY` 句に依存しますが、`WHERE` 句は必須ではありません。テーブル全体を一つのグループとして集計し、その結果でフィルタリングすることも可能です。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "ウィンドウ関数の `PARTITION BY` 句は、`GROUP BY` 句と同じように、結果セットの行数を減らす。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`PARTITION BY` は計算の対象となる行の範囲（窓）を区切るだけで、元の行数は維持されます。これが `GROUP BY` との大きな違いです。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`UNION` 演算子は、デフォルトで結果セットから重複行を除外する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "重複行を含めたい場合は、より高速な `UNION ALL` を使用します。",
+        "category": "集合演算子",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLでは、`NULL` は他のどの `NULL` とも等しくないため、`NULL = NULL` は `False` (または `UNKNOWN`) と評価される。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "値が不明なもの同士を比較しても、結果は不明であるという考え方に基づきます。`NULL` の判定には `IS NULL` を使う必要があります。",
+        "category": "基本構文",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "すべてのデータベースシステムで、テーブル名や列名の大文字と小文字は区別される。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "これはデータベースシステムや設定に依存します。例えば、PostgreSQLはデフォルトで小文字に変換して区別しませんが、ダブルクォーテーションで囲むと区別します。MySQLはOSに依存することがあります。",
+        "category": "基本構文",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "トランザクションの分離レベルを高くすると（例: `SERIALIZABLE`）、同時実行性は低下するが、データの一貫性は向上する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "分離レベルは、一貫性とパフォーマンスのトレードオフの関係にあります。最も厳しい `SERIALIZABLE` では、トランザクションが一つずつ実行されるのと等価な結果が保証されます。",
+        "category": "TCL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`DROP VIEW` はビューの定義を削除するが、ビューが参照している元のテーブルのデータには影響しない。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "ビューはあくまで保存されたクエリであり、実データは持たないため、ビューを削除しても元のデータは安全です。",
+        "category": "DDL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`LIKE` 演算子で使用するワイルドカード文字 `%` と `_` は、標準SQLで定義されている。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`%` は0文字以上の任意の文字列、`_` は任意の1文字にマッチし、多くのデータベースシステムでサポートされています。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "外部キー制約は、参照先のテーブルの行が削除された場合、参照元のテーブルの対応する行も自動的に削除するように設定できる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`ON DELETE CASCADE` というオプションを指定することで、親レコードが削除されたときに、関連する子レコードも自動的に削除され、参照整合性が保たれます。",
+        "category": "制約",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`SELECT` 文の `FROM` 句には、複数のテーブルをカンマで区切って指定できる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "これは古い形式の結合（暗黙的なCROSS JOIN）であり、`WHERE` 句で結合条件を指定します。現在は `JOIN` 句で結合条件を明示する方が推奨されます。",
+        "category": "JOIN",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `ANY` や `ALL` 演算子は、サブクエリと共に使用されることが多い。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "サブクエリが返す複数の値のいずれか（ANY）またはすべて（ALL）と条件が一致するかどうかを判定します。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "すべてのSQL関数は、どのデータベースシステムでも同じ名前で利用できる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`SUM`, `COUNT` などの標準的な集計関数は共通ですが、文字列操作や日付関数など、多くの関数はデータベースごとに独自の方言（異なる名前や引数）を持っています。",
+        "category": "関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "インデックスが設定されている列を更新するコストは、インデックスがない列を更新するコストよりも高い。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "データを更新する際には、テーブル本体だけでなく、関連するインデックスのデータ構造も更新する必要があるため、その分のオーバーヘッドが発生します。",
+        "category": "DDL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `BETWEEN A AND B` は、`A` と `B` の値を含む範囲を指定する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`BETWEEN` は境界値を含む閉区間（`>= A AND <= B`）です。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "再帰CTE（共通テーブル式）は、組織階層や部品表のような階層構造データを扱うのに使える。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`WITH RECURSIVE` 構文を使い、初期メンバーと、それに続く再帰的メンバーを `UNION ALL` で結合することで、階層をたどることができます。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLでは、`AVG(DISTINCT column_name)` のように、集計関数の中で `DISTINCT` を使うことができる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "この場合、指定した列の重複する値を除外した上で、平均値が計算されます。",
+        "category": "集計関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQL文法では、`HAVING` 句は `GROUP BY` 句なしで使用できる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`HAVING` 句は、`GROUP BY` によって作成されたグループに対してフィルタリングを行うため、`GROUP BY` 句が存在することが前提となります。（一部のDBではテーブル全体を単一グループと見なして許容しますが、標準的ではありません）",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`UNION ALL` は `UNION` よりも高速に動作する傾向がある。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`UNION` は結果セットから重複行を除外するための処理を行いますが、`UNION ALL` はその処理を行わないため、その分のオーバーヘッドがなく高速です。",
+        "category": "集合演算子",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "データベースにおける「カーディナリティ」とは、ある列に含まれる一意な値の数のことである。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "性別列のようにカーディナリティが低い（値の種類が少ない）列と、ID列のようにカーディナリティが高い（値の種類が多い）列では、インデックスの効率などが異なります。",
+        "category": "データベース設計",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`DELETE` 文はテーブルから行を削除するが、`TRUNCATE` 文はテーブルそのものを削除する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "どちらもテーブルから「行」を削除します。`TRUNCATE` は全行を高速に削除し、`DELETE` は特定の行を削除できます。テーブルそのものを削除するのは `DROP TABLE` です。",
+        "category": "DML",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLでは、浮動小数点数を格納する `FLOAT` 型と、固定小数点数を格納する `DECIMAL` 型がある。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`FLOAT` は近似値であり高速ですが、`DECIMAL` は正確な値を保持するため、金融計算などに適しています。",
+        "category": "データ型",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `CASE` 式は、必ず `ELSE` 句を含まなければならない。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`ELSE` 句はオプションです。省略した場合、どの `WHEN` 条件にも一致しない行では `NULL` が返されます。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`SELECT` 文の `ORDER BY` 句には、複数の列を指定できる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`ORDER BY department ASC, salary DESC` のように指定すると、まず部署で昇順に並べ、同じ部署内では給与で降順に並べます。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `NOT` 演算子は、`NOT LIKE`, `NOT IN`, `IS NOT NULL` のように、他の演算子と組み合わせて使われる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`NOT` は条件の真偽を反転させるために、様々な場面で利用されます。",
+        "category": "演算子",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "テーブルの列に `AUTO_INCREMENT` (または `IDENTITY`) を設定すると、`INSERT` 時に自動で連番が振られる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "これは主キー列に設定することが多く、手動で一意なIDを管理する手間を省きます。キーワードはデータベースによって異なります。",
+        "category": "DDL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `JOIN` は、常に2つのテーブル間でしか行えない。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`FROM A JOIN B ON ... JOIN C ON ...` のように、3つ以上のテーブルを連続して結合することができます。",
+        "category": "JOIN",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `GROUP BY` 句では、列の番号（例: `GROUP BY 1`）を指定することができる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`SELECT` 句の1番目の列でグループ化する、という意味になります。ただし、可読性が低くなるため、列名を明示する方が推奨されます。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `UPDATE` 文では、`SET` 句で複数の列を一度に更新できる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`SET column1 = value1, column2 = value2` のように、カンマで区切って複数の代入を指定します。",
+        "category": "DML",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `INSERT` 文では、`VALUES` 句で複数の行を一度に挿入できる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`VALUES (1, 'a'), (2, 'b')` のように、値のタプルをカンマで区切ることで、効率的に複数行を挿入できます。",
+        "category": "DML",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "データウェアハウス（DWH）は、主にオンラインのトランザクション処理（OLTP）のために設計されている。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "DWHは、主に分析目的のクエリ（OLAP）のために設計・最適化されています。日々のトランザクションを処理するのはOLTPデータベースです。",
+        "category": "データベースの種類",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLは、構造化問い合わせ言語（Structured Query Language）の略である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "リレーショナルデータベースを操作するための標準的な言語です。",
+        "category": "基本構文",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `||` 演算子は、多くのデータベースで文字列の連結を行うために使われる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "これは標準SQLで定義されています。MySQLではデフォルトでは使えず `CONCAT()` を、SQL Serverでは `+` を使います。",
+        "category": "演算子",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`SELECT * FROM users` の `*` は、`users` テーブルの主キー列のみを意味する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`*` (アスタリスク) は、そのテーブルに定義されている「すべての列」を意味します。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `CREATE VIEW` 文で作成したビューは、削除するまで永続的にデータベースに保存される。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "ビューはテーブルと同様にデータベースオブジェクトとして保存され、`DROP VIEW` 文で削除できます。",
+        "category": "DDL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `HAVING` 句は、集計関数を含まない条件式を記述することができる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "技術的には可能ですが、集計関数を含まない条件は `WHERE` 句でフィルタリングする方が、グループ化の前に行われるため効率的です。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `BLOB` (Binary Large Object) データ型は、画像や音声などのバイナリデータを格納するために使用する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "大量のテキストデータを格納する `CLOB` (Character Large Object) と対比されます。",
+        "category": "データ型",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "外部キーの値として `NULL` を設定することは、常に許可されている。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "外部キー列に `NOT NULL` 制約が付いていなければ `NULL` を設定できます。これは「まだ関連がない」状態を表すのに使われます。",
+        "category": "制約",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `DELETE` 文は、削除した行数を返す。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`DELETE` 文自体は値を返しません。多くのデータベースAPIでは、コマンド実行後に影響を受けた行数を取得する別の方法が提供されています。",
+        "category": "DML",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`SELECT COUNT(column_name)` は、指定した列の `NULL` 値を含めて行数を数える。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`COUNT(column_name)` は、その列の値が `NULL` でない行の数を数えます。`NULL` を含めてすべての行数を数えたい場合は `COUNT(*)` を使います。",
+        "category": "集計関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`ROLLBACK` コマンドは、直前の `COMMIT` までに行われたすべての変更を取り消す。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`ROLLBACK` は、トランザクションの「開始点」（`BEGIN` など）までに行われた変更を取り消します。一度 `COMMIT` された変更は取り消せません。",
+        "category": "TCL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `ORDER BY` 句では、`SELECT` 句で指定していない列も並べ替えのキーとして使用できる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`FROM` 句で指定したテーブルに存在する列であれば、`SELECT` 句で結果に含めていなくても、並べ替えの基準として使用することができます。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "ACID特性の「I」は独立性（Isolation）を表し、複数のトランザクションが互いに干渉しないことを保証する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "これにより、あたかも各トランザクションがシステム上で単独で実行されているかのように見えます。",
+        "category": "TCL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`DROP INDEX` はインデックスを削除し、`DROP TABLE` はテーブルを削除する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "どちらもDDL（データ定義言語）に分類されるコマンドです。",
+        "category": "DDL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `EXCEPT` と `MINUS` は、同じ差集合の演算を行うキーワードである。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "標準SQLでは `EXCEPT` が定義されていますが、Oracleなど一部のデータベースでは `MINUS` というキーワードが使われます。",
+        "category": "集合演算子",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `AS` キーワードは、エイリアスを付ける際に常に省略可能である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "多くのデータベースでは、`SELECT column_name alias` のように列のエイリアスでは省略可能ですが、`FROM table_name alias` のようにテーブルのエイリアスでは省略できない（または推奨されない）ことが多いです。",
+        "category": "基本構文",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `DEFAULT` 値は、定数だけでなく、`CURRENT_TIMESTAMP` のような関数も指定できる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "これにより、行が挿入された時刻を自動的に記録する、といった動的なデフォルト値を設定できます。",
+        "category": "制約",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLで `WHERE column = ''` と `WHERE column IS NULL` は同じ意味である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`''` は長さが0の文字列という「値」ですが、`NULL` は「値が存在しない」という状態であり、これらは明確に区別されます。（Oracleでは例外的に同じと扱われます）",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `ALTER TABLE ... RENAME TO ...` は、テーブルの名前を変更する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "テーブル名を変更するための標準的なDDLコマンドです。",
+        "category": "DDL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `FETCH` 句は、`OFFSET` 句と組み合わせて、結果セットの特定の範囲の行を取得するために使用する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`OFFSET 10 ROWS FETCH NEXT 5 ROWS ONLY` は、11行目から15行目までの5行を取得します。これは `LIMIT` / `OFFSET` の標準SQL版です。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `BOOLEAN` (または `BOOL`) データ型は、`TRUE`, `FALSE`, `UNKNOWN` の3つの値を取ることができる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "SQLの論理体系は、`NULL` の存在により三値論理に基づいています。`UNKNOWN` は `NULL` との比較の結果として生じます。",
+        "category": "データ型",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `REVOKE` 文は、ユーザーに与えられた権限を取り消すために使用する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`GRANT` で権限を与え、`REVOKE` で権限を剥奪します。これらはDCL（データ制御言語）です。",
+        "category": "DCL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `JOIN` は、常に2つのテーブルを結合する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`JOIN` 句を連結させることで、3つ以上のテーブルを一度の `SELECT` 文で結合することができます。",
+        "category": "JOIN",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `CURRENT_USER` は、現在データベースに接続しているユーザーの名前を返す関数である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "監査ログなどで、誰が操作を行ったかを記録するのに使われます。",
+        "category": "関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "すべてのリレーショナルデータベースは、SQLを唯一の問い合わせ言語として使用する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "SQLがデファクトスタンダードですが、一部のデータベースは独自の問い合わせ言語もサポートしています。",
+        "category": "基本構文",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`GROUP BY`句でグループ化された結果に対して、さらに細かいグループに分けることはできない。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`GROUP BY ROLLUP`や`GROUP BY CUBE`といった拡張機能を使うと、小計や総計を含む階層的な集計結果を一度に得ることができます。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`ON DELETE SET NULL` は、外部キー制約で、参照先の親レコードが削除された場合に、参照元の外部キー列の値を `NULL` に設定する動作を定義する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "これにより、親レコードがなくなっても子レコード自体は残し、「関連先がなくなった」状態としてデータを保持できます。",
+        "category": "制約",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `THEN` は `CASE` 式の中でのみ使われるキーワードである。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`WHEN (条件) THEN (結果)` の形式で、条件が満たされた場合に返す値を指定します。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `||` 演算子は、`OR` と同じ論理和を意味する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`||` は多くのデータベースで文字列連結を意味します。論理和は `OR` キーワードです。",
+        "category": "演算子",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLは手続き型言語である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "SQLは主に宣言型言語です。つまり、「何をするか(What)」を記述し、「どのようにするか(How)」はデータベース管理システムが決定します。ただし、ストアドプロシージャなどでは手続き的な記述も可能です。",
+        "category": "基本構文",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLで、`INTEGER` 型の列と `FLOAT` 型の列を足し算すると、結果は `INTEGER` 型になる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "異なる数値型を演算する場合、通常はより表現範囲の広い（精度の高い）型に暗黙的に変換されます。この場合、結果は `FLOAT` またはそれに類する型になります。",
+        "category": "データ型",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "ウィンドウ関数の `LAG()` は、現在の行より「後」の行の値を取得する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`LAG()` は現在の行より「前」の行のデータを取得します。「後」の行のデータを取得するのは `LEAD()` 関数です。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`UNION` で結合する2つの `SELECT` 文は、同じ数の列を同じデータ型（または互換性のある型）で返す必要がある。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "列の数やデータ型が一致していないと、結果セットを正しく縦に結合できないため、エラーになります。",
+        "category": "集合演算子",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLでは、`NULL` 値は `COUNT(*)` の集計に含まれる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`COUNT(*)` は行そのものを数えるため、列の値が `NULL` かどうかに関わらずカウントされます。`COUNT(column)` は `NULL` を除外します。",
+        "category": "集計関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `LEFT JOIN` は、`LEFT OUTER JOIN` と完全に同じ意味である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`OUTER` キーワードはオプションであり、省略可能です。同様に `RIGHT JOIN` と `RIGHT OUTER JOIN`、`FULL JOIN` と `FULL OUTER JOIN` も同じです。",
+        "category": "JOIN",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `PIVOT` 演算子は、行指向のデータを列指向のデータ（クロス集計表）に変換する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "一部のデータベースシステム（SQL Server, Oracleなど）でサポートされており、行の値を列の見出しに変換する強力な機能です。逆の操作は `UNPIVOT` です。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `DELETE` 文は、トリガーを起動させることがある。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "テーブルに対して `ON DELETE` トリガーが定義されている場合、`DELETE` 文が実行されると、そのトリガーも自動的に起動します。",
+        "category": "DML",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`TRUNCATE` 文は、`DELETE` 文と同様に、`WHERE` 句を使って特定の行だけを削除できる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`TRUNCATE` は常にテーブルの「すべての行」を削除し、`WHERE` 句は使えません。",
+        "category": "DML",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `LIKE` 演算子では、大文字と小文字は常に区別される。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "大文字と小文字を区別するかどうかは、データベースや列の照合順序（Collation）の設定に依存します。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "インデックスは、テーブル内のデータの物理的な格納順序を決定する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "これはクラスタ化インデックス（Clustered Index）の説明です。非クラスタ化インデックス（一般的なインデックス）は、データとは別の場所にキーとポインタの構造を保持します。",
+        "category": "DDL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `MOD` 関数と `%` 演算子は、どちらも剰余を計算するために使える。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "どちらが使えるかはデータベースシステムによりますが、同じ機能を提供します。",
+        "category": "関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "すべての`SELECT`文は、データベースの状態を変更しない。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "通常はデータを読み取るだけですが、`SELECT ... INTO new_table` のように新しいテーブルを作成したり、ストアドファンクションを呼び出してその中でデータ変更が行われたりする可能性があります。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`PRIMARY KEY` 制約と `UNIQUE` 制約は、どちらも列の値の一意性を保証する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "主な違いは、`PRIMARY KEY` はテーブルに1つしか設定できず、`NULL` を許さない点です。`UNIQUE` は複数設定でき、`NULL` を許す場合があります。",
+        "category": "制約",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQL文において、スペースや改行は、文法的に意味を持つ場所（キーワードや識別子の途中など）を除き、任意に入れることができる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "SQLは自由形式の言語なので、可読性を高めるために適切にインデントや改行を入れるのが良い習慣です。",
+        "category": "基本構文",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`ROLLUP` 演算子は `GROUP BY` 句と共に使い、小計や総計の行を結果セットに追加する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`GROUP BY ROLLUP (A, B)` は、`(A, B)`ごとの集計、`(A)`ごとの小計、そして全体の総計を一度に計算します。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "テーブルの別名（エイリアス）は、同じテーブルを自己結合（Self Join）する際に必須である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "同じテーブルを区別するために、`FROM employees AS e JOIN employees AS m ON e.manager_id = m.id` のように、必ず異なるエイリアスを付ける必要があります。",
+        "category": "JOIN",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`CHECK` 制約は、複数の列にまたがる条件を定義することができる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`CREATE TABLE ... ( start_date DATE, end_date DATE, CHECK (start_date <= end_date) )` のように、行レベルでの複雑な整合性ルールを定義できます。",
+        "category": "制約",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`SELECT` 句の評価順序は、`FROM` 句や `WHERE` 句よりも後である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "このため、`WHERE` 句で `SELECT` 句で付けた列のエイリアスを直接使うことはできません。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`ALTER TABLE ... MODIFY COLUMN ...` は、既存の列のデータ型を変更するために使われる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "キーワードはデータベースによって異なり、`ALTER COLUMN` や `CHANGE COLUMN` が使われることもあります。データ損失のリスクがあるため、注意が必要な操作です。",
+        "category": "DDL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`INTERSECT` で結合する2つのクエリは、列の数とデータ型が一致している必要がある。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`UNION` や `EXCEPT` と同じく、集合演算子は互換性のある結果セットに対してのみ機能します。",
+        "category": "集合演算子",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`ORDER BY` 句に数値を指定すると、`SELECT` 句のその番号に対応する列でソートされる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`ORDER BY 2` は `SELECT` 句の2番目の列でソートします。ただし、可読性が低くなるため、列名を明示する方が推奨されます。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "すべてのSQL文は、トランザクションの中で実行される。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`BEGIN` を明示しない場合でも、多くのデータベースでは自動コミットモードが有効になっており、各文がそれぞれ独立したトランザクションとして実行されています。",
+        "category": "TCL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `DATE`, `TIME`, `TIMESTAMP` は、すべての日付・時刻を扱うための標準的なデータ型である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "それぞれ、日付のみ、時刻のみ、日付と時刻の両方を格納するために使い分けられます。",
+        "category": "データ型",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `NOT (A OR B)` は `(NOT A) AND (NOT B)` と等価である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "これはド・モルガンの法則として知られており、複雑な否定の条件式を単純化するのに役立ちます。",
+        "category": "演算子",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLでは、`NULL` 値は集計関数 `AVG()` の計算から除外される。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`SUM()`, `AVG()`, `MAX()`, `MIN()`, `COUNT(column)` など、ほとんどの集計関数は `NULL` 値を無視して計算を行います。",
+        "category": "集計関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`SELECT *` を使うと、常にテーブル定義の物理的な列順序で列が返される。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "リレーショナルモデルでは列の順序は保証されません。特定の順序が必要な場合は、`SELECT` 句で列名を明示的に指定する必要があります。",
+        "category": "基本構文",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `CREATE SEQUENCE` 文は、一意な連番を生成するオブジェクトを作成する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`AUTO_INCREMENT` とは異なり、テーブルから独立しているため、複数のテーブルで共有することも可能です。",
+        "category": "DDL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `LIKE` 演算子は、正規表現によるパターンマッチングをサポートしている。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`LIKE` は `%` と `_` を使うシンプルなパターンマッチングです。正規表現を使うには、`REGEXP` や `SIMILAR TO` といった、データベースごとに異なる演算子や関数を使う必要があります。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `INSERT` 文は、一度に1つのテーブルにしかデータを挿入できない。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "標準SQLの `INSERT` 文は、単一のターゲットテーブルを指定します。複数のテーブルに挿入するには、複数の `INSERT` 文を実行する必要があります。",
+        "category": "DML",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `TABLESAMPLE` 句は、テーブルからランダムにサンプリングした行を取得するために使われる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "巨大なテーブルのデータ分布を高速に把握したい場合などに便利です。ただし、すべてのデータベースでサポートされているわけではありません。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "すべてのSQLキーワードは、予約語として変数名やテーブル名に使用できない。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "キーワードには予約語と非予約語があります。予約語は使えませんが、非予約語は使えます。ただし、紛らわしいため、キーワードを識別子として使うのは避けるべきです。",
+        "category": "基本構文",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `SELECT` 文は、`FROM` 句なしでも実行できる場合がある。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`SELECT 1+1;` や `SELECT CURRENT_DATE;` のように、テーブルのデータを必要としない式や関数を評価する場合、多くのデータベースでは `FROM` 句を省略できます。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `UPDATE` 文で、他のテーブルの値を参照して更新することができる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`FROM` 句やサブクエリを `UPDATE` 文の中で使うことで、別のテーブルの値に基づいて更新を行う、といった高度な操作が可能です（構文はデータベースによります）。",
+        "category": "DML",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `DELETE` 文で、他のテーブルとの結合条件に基づいて行を削除することができる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`USING` 句など（構文はデータベースによります）を使って他のテーブルを結合し、そのテーブルの値を `WHERE` 句の条件に使うことができます。",
+        "category": "DML",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `HAVING` 句は、常に `GROUP BY` 句と共に使用しなければならない。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`HAVING` はグループ化された結果セットをフィルタリングするためのものなので、`GROUP BY` が前提となります。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `PRIMARY KEY` は、複数の列で構成することができる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "これを複合主キーと呼び、複数の列の組み合わせで一意性が保証される場合に使われます。",
+        "category": "制約",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `JOIN` の結合条件には、等価結合（`=`）だけでなく、不等号（`>` や `<`）も使用できる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "これを非等価結合（Non-Equi Join）と呼び、例えば、ある値が別のテーブルの範囲内に収まっているかを判定する、といった場合に利用されます。",
+        "category": "JOIN",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `ANY` は `>= ANY` のように使われ、サブクエリが返す値のいずれか以上であれば真となる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "これは、サブクエリ結果の最小値以上であることと同じ意味になります。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`UNION` と `UNION ALL` の違いは、重複行の扱いの有無だけである。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`UNION` は重複を除外し、`UNION ALL` は重複を含めます。重複排除の必要がない場合、`UNION ALL` の方が高速です。",
+        "category": "集合演算子",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `ALTER TABLE` は、テーブル名の変更も行うことができる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`ALTER TABLE old_name RENAME TO new_name;` のような構文でテーブル名を変更します。",
+        "category": "DDL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `TRUNCATE` は `DELETE` と異なり、トランザクションログに記録されないためロールバックできない。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`TRUNCATE` は最小限のロギングしか行わないため非常に高速ですが、その代償として元に戻すことができません。（一部のDBではトランザクション内でロールバック可能な場合もあります）",
+        "category": "DML",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `VIEW` は、それ自体はデータを持たない。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "ビューは保存された `SELECT` クエリであり、アクセスされるたびにそのクエリが実行され、元テーブルから最新のデータが返されます。",
+        "category": "DDL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `CREATE ASSERTION` は、データベース全体の状態が満たすべき条件を定義する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "これは標準SQLで定義されていますが、非常に複雑でパフォーマンスへの影響が大きいため、ほとんどのデータベースシステムでは実装されていません。通常はトリガーなどで代替します。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "データベースの正規化を進めすぎると、テーブルの数が増え、クエリの際に多くの `JOIN` が必要になり、パフォーマンスが低下することがある。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "そのため、データの整合性とパフォーマンスのバランスを考え、意図的に正規化を崩す「非正規化」が行われることもあります。",
+        "category": "データベース設計",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `SELECT` 文は、常に行を返す。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`WHERE` 句の条件に一致する行が存在しない場合、結果セットは0行になります。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "インデックスが貼られた列に対する `LIKE` 検索で、前方一致（`'abc%'`）の場合はインデックスが有効に利用されるが、中間一致（`'%abc%'`）や後方一致（`'%abc'`）の場合は利用されにくい。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "B-Treeインデックスは先頭の文字から順にソートされているため、検索文字列の先頭がワイルドカードだと、インデックスを効率的にたどることができなくなります。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `ROW_NUMBER()` は、結果セットの各行に一意の連番を振るウィンドウ関数である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`OVER (ORDER BY ...)` 句と組み合わせて、ランキング付けなどに使用されます。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`RANK()` と `DENSE_RANK()` はどちらもランキングを計算するが、同じ値の次の順位の扱いが異なる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "例えば `1位, 2位, 2位, 4位` のように順位を飛ばすのが `RANK()` で、`1位, 2位, 2位, 3位` のように順位を詰めるのが `DENSE_RANK()` です。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLでは、`NULL` 値はソートの際に最も小さい値として扱われる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`NULL` のソート順は標準SQLで定義されておらず、データベースシステムに依存します。`ORDER BY ... NULLS FIRST` や `NULLS LAST` で明示的に指定することができます。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "外部キー制約は、異なるデータベース間のテーブルを参照することができる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "外部キー参照は、通常、同じデータベース内のテーブル間に限られます。",
+        "category": "制約",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`GROUPING SETS` は `GROUP BY` 句の拡張で、複数のグループ化の組み合わせを一度のクエリで集計できる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "例えば、`(部署, 役職)` ごとの集計と、`(部署)` ごとの集計を、別々のクエリを `UNION` する代わりに一度に取得できます。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLは、1970年代にIBMによって開発された言語が元になっている。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "当初はSEQUEL（Structured English Query Language）と呼ばれていました。",
+        "category": "基本構文",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `UNIQUE` 制約は、テーブルごとに1つしか設定できない。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`UNIQUE` 制約は1つのテーブルに複数設定することができます。1つに限定されるのは `PRIMARY KEY` 制約です。",
+        "category": "制約",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `TIMESTAMP WITH TIME ZONE` データ型は、タイムゾーン情報を含めて日時を格納する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "国際的なサービスなどで、異なるタイムゾーンのユーザーを扱う際に、正確な時刻を保持するために重要です。",
+        "category": "データ型",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `OR` 演算子は、`AND` 演算子よりも優先して評価される。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`AND` の方が優先順位が高いです。`WHERE A AND B OR C` は `(A AND B) OR C` と解釈されます。",
+        "category": "演算子",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `CAST('2023-01-01' AS DATE)` は、文字列を日付型に変換する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`CAST` や `CONVERT` 関数は、データ型を明示的に変換する際に使用されます。",
+        "category": "関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `NATURAL JOIN` は、結合する列を明示的に指定する必要がない。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "両テーブルに存在する同名の列を自動的に結合キーとして使用しますが、意図しない結合が発生する可能性があるため、使用には注意が必要です。",
+        "category": "JOIN",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `HAVING` 句は、`WHERE` 句の代わりとして使うことができる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`WHERE` は行レベルでフィルタリングし、`HAVING` はグループ化後の集計結果でフィルタリングします。役割が明確に異なります。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `DELETE` 文は、`WHERE` 句を省略するとエラーになる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "エラーにはならず、テーブルのすべての行が削除されます。非常に危険な操作です。",
+        "category": "DML",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `SELECT` 句に、`*` と特定の列名を同時に指定することはできない。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`SELECT users.*, 'some_value' FROM users` のように、特定のテーブルのすべての列と、追加の列（リテラルや計算結果）を一緒に指定することは可能です。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+
+    {
+        "question_text": "`COUNT(column)` と `COUNT(*)` は、テーブルに `NULL` を含む行がない限り、常に同じ結果を返す。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`COUNT(column)` は `NULL` を無視しますが、`NULL` がなければすべての行を数えるため、結果的に `COUNT(*)` と同じになります。",
+        "category": "ひっかけ",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`UNION` を使って結合する2つのクエリの `ORDER BY` 句は、それぞれのクエリの最後に書く必要がある。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`ORDER BY` 句は、`UNION` で結合された最終的な結果セットに対して適用されるため、最後の `SELECT` 文の後に一度だけ記述します。",
+        "category": "ひっかけ",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`WHERE age = 10 OR age = 20 AND gender = 'F'` という条件は、`age`が10または20で、かつ`gender`が'F'である行を抽出する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`AND` は `OR` より優先順位が高いため、この条件は `age = 10 OR (age = 20 AND gender = 'F')` と解釈されます。つまり、「年齢が10のすべての人」または「年齢が20の女性」を抽出します。",
+        "category": "ひっかけ",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "テーブル `T` が空の場合、`SELECT COUNT(*) FROM T` は `NULL` を返す。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`COUNT(*)` は常に数値を返し、空のテーブルに対しては `0` を返します。`SUM()` や `AVG()` などの他の集計関数は、空のセットに対して `NULL` を返すことがあります。",
+        "category": "ひっかけ",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`LEFT JOIN` を使ったクエリで、左側のテーブルの行をフィルタリングしたい場合、その条件は `WHERE` 句ではなく `ON` 句に書くべきである。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`WHERE` 句に条件を書くと、結合が実行された「後」にフィルタリングがかかり、結果的に `INNER JOIN` と同じになってしまう場合があります。`ON` 句に書くと、結合する「前」に右側のテーブルをフィルタリングするため、意図通りに左側のテーブルの行がすべて残ります。",
+        "category": "ひっかけ",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLでは、`'A' = 'a'` のように、文字列比較で大文字と小文字が区別されるかどうかは、データベースの照合順序（Collation）設定に依存する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`_ci` (case-insensitive) の照合順序では区別されず `True` に、`_cs` (case-sensitive) では区別されて `False` になります。",
+        "category": "基本構文",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "サブクエリが複数の行を返す可能性がある場合、`=` 演算子で比較するとエラーになる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "単一の値を期待する `=` 演算子に対して、複数行の結果が返されるとエラーになります。このような場合は `IN` や `ANY`, `ALL` といった演算子を使う必要があります。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`SELECT CASE WHEN NULL = NULL THEN 'Yes' ELSE 'No' END` の結果は `'Yes'` である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`NULL` は `NULL` と等しくないと評価されるため、この `WHEN` 条件は満たされず、`ELSE` 句の `'No'` が返されます。",
+        "category": "ひっかけ",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "ビューはインデックスを持つことができない。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "一部のデータベースシステム（SQL Serverなど）では、インデックス付きビュー（Indexed View）または実体化ビュー（Materialized View）という形で、ビューのパフォーマンスを向上させるためにインデックスを作成できます。",
+        "category": "DDL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `TRUNCATE` 文は、`DELETE` と異なり、テーブルに対する `DELETE` 権限ではなく、`DROP` 権限などを必要とすることがある。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`TRUNCATE` は内部的にテーブルを再作成するような動作をすることがあるため、DDL（データ定義言語）と見なされ、より強い権限が必要になる場合があります。",
+        "category": "ひっかけ",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `NOT IN (サブクエリ)` は、サブクエリの結果に `NULL` が含まれていると、常に空の結果セットを返す。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "これは有名なSQLの罠です。`val NOT IN (1, 2, NULL)` は `val <> 1 AND val <> 2 AND val <> NULL` と展開されますが、`val <> NULL` の結果が常に `UNKNOWN` となるため、全体の条件が `True` になることはありません。代わりに `NOT EXISTS` を使うのが安全です。",
+        "category": "ひっかけ",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`ORDER BY` 句で指定した列が `SELECT` 句に存在しない場合、クエリは常にエラーになる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`FROM` 句で指定したテーブルに存在する列であれば、`SELECT` 句で結果に含めていなくても、並べ替えの基準として使用することができます。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`GROUP BY` 句に主キー列を指定すると、そのテーブルの他のすべての列を `SELECT` 句に（集計関数なしで）含めることができる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "主キーでグループ化すると、各グループは一意な1行に定まるため、その行の他の列の値も一意に決まります。この関係を関数従属性と呼び、PostgreSQLや最近のMySQLではこの書き方が許可されています。",
+        "category": "ひっかけ",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`SELECT 'abc' = ' abc'` のように、末尾の空白は文字列比較で無視されることがある。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "標準SQLでは、短い方の文字列が長い方の長さに合うように空白でパディングされてから比較されます。この挙動はデータベースシステムに依存することがあります。",
+        "category": "ひっかけ",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`UNION` で結合するクエリの列名は、最初のクエリの列名が最終的な結果セットの列名として使われる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "2番目以降のクエリの列名は無視されます。",
+        "category": "集合演算子",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `ALTER TABLE` を使って、テーブルの主キーを変更することはできない。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`DROP CONSTRAINT` で既存の主キーを削除し、`ADD CONSTRAINT` で新しい主キーを追加する、という手順で変更可能です。ただし、テーブルがロックされるなど、影響の大きな操作です。",
+        "category": "DDL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`SUM(column)` の結果のデータ型は、`column` のデータ型と同じか、より大きな表現範囲を持つ型になる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "例えば、`INTEGER` 型の列を合計した場合、結果が `INTEGER` の最大値を超える可能性があるため、`DECIMAL` や `BIGINT` のような、より大きな型で返されることがあります。",
+        "category": "集計関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `CHAR` 型の列に、定義された長さより短い文字列を格納すると、残りの部分は空白で埋められる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`CHAR` は固定長文字列なので、常に定義された長さ分のストレージを消費します。これが可変長の `VARCHAR` との違いです。",
+        "category": "データ型",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `EXISTS` は、サブクエリが返す実際の値を見ずに、行が存在するかどうかだけをチェックするため、`IN` よりも効率的な場合がある。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "特にサブクエリが返す結果セットが大きい場合、`EXISTS` は最初の1行が見つかった時点で評価を打ち切るため、パフォーマンス上有利になることが多いです。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `CREATE TEMPORARY TABLE` で作成した一時テーブルは、データベースセッションが終了すると自動的に削除される。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "複雑な処理の中間結果を一時的に保持するために使われ、他のセッションからは見えません。",
+        "category": "DDL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "すべてのSQL文は、データベースサーバーに送信される前に、クライアント側で文法がチェックされる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "SQLの解析と実行はデータベースサーバー側で行われます。クライアントは基本的に文字列としてSQL文を送信するだけです。",
+        "category": "基本構文",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `FOREIGN KEY` 制約は、自分自身のテーブルの別の列を参照することができる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "これを自己参照制約と呼び、例えば従業員テーブルで `manager_id` が同じテーブルの `employee_id` を参照する、といった階層構造を表現するのに使われます。",
+        "category": "制約",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`DELETE` 文よりも `TRUNCATE` 文の方が高速な理由の一つは、`TRUNCATE` が行ごとのトリガーを起動しないからである。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`DELETE` は一行ずつ削除処理を行うため行トリガーが起動しますが、`TRUNCATE` はテーブル全体を一括で処理するため、通常トリガーは起動しません。",
+        "category": "ひっかけ",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `GRANT SELECT ON my_table TO PUBLIC;` という文は、すべてのユーザーに `my_table` への `SELECT` 権限を与える。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`PUBLIC` は、現在および将来作成されるすべてのユーザーを表す特別なロールです。",
+        "category": "DCL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `COALESCE(A, B, C)` は `CASE WHEN A IS NOT NULL THEN A WHEN B IS NOT NULL THEN B ELSE C END` と等価である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`COALESCE` は、この一般的な `CASE` 式をより簡潔に書くためのシンタックスシュガーと考えることができます。",
+        "category": "関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `INTERSECT` 演算子は、`INNER JOIN` と同じ結果を返す。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`INTERSECT` は重複を除いた行の集合を比較しますが、`INNER JOIN` は行の組み合わせを生成します。結果の構造も意味も異なります。",
+        "category": "ひっかけ",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `LIKE` で `_` (アンダースコア) は、0文字または1文字の任意の一文字にマッチする。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`_` は厳密に「1文字」の任意の文字にマッチします。0文字にはマッチしません。",
+        "category": "ひっかけ",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLにおいて `(1, 2) = (1, 2)` のような行値コンストラクタ（タプル）の比較は、常にサポートされている。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "これは標準SQLでサポートされていますが、古いバージョンのデータベースや一部のシステムではサポートされていないことがあります。`WHERE (col1, col2) IN ((val1, val2), ...)` のような構文で便利です。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "データベースのトランザクションは、ネスト（入れ子に）することができる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "多くのデータベースシステムは、`SAVEPOINT` を使って、ネストされたトランザクション（サブトランザクション）をサポートしています。",
+        "category": "TCL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `FETCH FIRST 10 ROWS ONLY` は、`LIMIT 10` と同じ機能を持つ。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`FETCH` 句は標準SQLで定義されており、`LIMIT` はPostgreSQLやMySQLなどの方言です。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `CREATE DOMAIN` 文は、特定のデータ型に制約（例: `CHECK`）を追加した、ユーザー定義のデータ型を作成する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "例えば、「正の整数」や「有効なメールアドレス形式の文字列」といったドメインを定義することで、複数のテーブルで同じデータ整合性ルールを再利用できます。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`UPDATE` 文の `WHERE` 句にサブクエリを使用することができる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`UPDATE ... WHERE id IN (SELECT user_id FROM ...)` のように、別のテーブルの検索結果に基づいて更新対象の行を特定できます。",
+        "category": "DML",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `CAST` と `CONVERT` は、どちらもデータ型変換の機能を持つが、`CONVERT` は日付の書式設定など、より高機能な場合がある。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`CAST` は標準SQLですが、`CONVERT` はSQL Serverなど特定の方言で、日付フォーマットの指定といった追加機能を提供します。",
+        "category": "関数",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `AVG(column)` は、`SUM(column) / COUNT(*)` と常に同じ結果になる。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "`AVG(column)` は `NULL` を無視して計算しますが、`COUNT(*)` は `NULL` を含めて行数を数えるため、`NULL` が存在すると結果が異なります。`SUM(column) / COUNT(column)` と等価です。",
+        "category": "ひっかけ",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `LEFT JOIN` では、`ON` 句の条件が必須である。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`INNER JOIN` や `OUTER JOIN` では、どのようにテーブルを結合するかを指定する `ON` 句（または `USING` 句）が必ず必要です。`CROSS JOIN` では不要です。",
+        "category": "JOIN",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "インデックスは、テーブル内のデータ量が多いほど、検索パフォーマンスの向上に貢献する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "データ量が少ないテーブルでは、インデックスをスキャンするコストがテーブル全体をスキャンするコストを上回ることがありますが、データ量が増えるにつれてインデックスの有効性が増します。",
+        "category": "DDL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "ビューは、それ自体が物理的なデータを持っている。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "通常のビューは保存されたクエリ定義だけであり、データは持っていません。データを持つのは実体化ビュー（Materialized View）です。",
+        "category": "DDL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "`SELECT` 文で `IN` 演算子のリストに `NULL` を含めた場合、`NULL` とのマッチングは行われない。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`WHERE col IN (1, 2, NULL)` という条件は、`col = 1 OR col = 2 OR col = NULL` と展開されますが、`col = NULL` の部分は `UNKNOWN` と評価されるため、`NULL` である行はヒットしません。",
+        "category": "ひっかけ",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `CUBE` 演算子は、`GROUP BY` で指定された列のすべての可能な組み合わせの小計を生成する。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "YES",
+        "explanation": "`GROUP BY CUBE (A, B)` は、`(A, B)`, `(A)`, `(B)`, `()` のすべての組み合わせで集計を行います。`ROLLUP` よりも多くの集計結果を生成します。",
+        "category": "高度なSQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "SQLの `IS` 演算子は、`IS NULL` と `IS NOT NULL` という形式でのみ使用される。",
+        "choice_a": "YES",
+        "choice_b": "NO",
+        "correct_answer": "NO",
+        "explanation": "標準SQLでは `IS TRUE`, `IS FALSE`, `IS UNKNOWN` のように、ブール値や三値論理の真理値との比較にも使用されます。",
+        "category": "DQL",
+        "difficulty": "easy"
+    },
+    {
+        "question_text": "テーブルからデータを取得するために使用する、最も基本的なSQL文は何ですか？",
+        "choice_a": "GET",
+        "choice_b": "SELECT",
+        "choice_c": "FETCH",
+        "choice_d": "QUERY",
+        "correct_answer": "b",
+        "explanation": "`SELECT` 文は、データベースからデータを検索・取得するための最も基本的な命令です。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`users` テーブルからすべての列を取得するための正しい構文はどれですか？",
+        "choice_a": "SELECT ALL FROM users;",
+        "choice_b": "SELECT COLUMNS(*) FROM users;",
+        "choice_c": "SELECT users FROM *;",
+        "choice_d": "SELECT * FROM users;",
+        "correct_answer": "d",
+        "explanation": "アスタリスク `*` は、テーブルのすべての列を選択するためのワイルドカードとして使用されます。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "テーブルに新しい行を追加するために使用するSQL文は何ですか？",
+        "choice_a": "ADD",
+        "choice_b": "CREATE",
+        "choice_c": "INSERT",
+        "choice_d": "UPDATE",
+        "correct_answer": "c",
+        "explanation": "`INSERT INTO` 文は、テーブルに新しいレコード（行）を挿入するために使用されます。",
+        "category": "DML",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "テーブルの既存の行のデータを更新するために使用するSQL文は何ですか？",
+        "choice_a": "MODIFY",
+        "choice_b": "CHANGE",
+        "choice_c": "UPDATE",
+        "choice_d": "ALTER",
+        "correct_answer": "c",
+        "explanation": "`UPDATE` 文は、`SET` 句で更新する列と値を指定し、`WHERE` 句で対象の行を特定します。",
+        "category": "DML",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "テーブルから行を削除するために使用するSQL文は何ですか？",
+        "choice_a": "DELETE",
+        "choice_b": "DROP",
+        "choice_c": "REMOVE",
+        "choice_d": "ERASE",
+        "correct_answer": "a",
+        "explanation": "`DELETE FROM` 文は、`WHERE` 句で指定した条件に一致する行をテーブルから削除します。",
+        "category": "DML",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`SELECT` 文の結果を特定の条件でフィルタリング（絞り込み）するために使用する句は何ですか？",
+        "choice_a": "FILTER BY",
+        "choice_b": "HAVING",
+        "choice_c": "GROUP BY",
+        "choice_d": "WHERE",
+        "correct_answer": "d",
+        "explanation": "`WHERE` 句は、`age > 20` のような条件式を指定し、それに一致する行だけを結果セットに含めます。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "検索結果を指定した列の値で並べ替えるために使用する句は何ですか？",
+        "choice_a": "SORT BY",
+        "choice_b": "ALIGN BY",
+        "choice_c": "GROUP BY",
+        "choice_d": "ORDER BY",
+        "correct_answer": "d",
+        "explanation": "`ORDER BY` 句は、`ASC`（昇順）または `DESC`（降順）を指定して、結果セットをソートします。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`age` 列の値が `NULL` である行を検索するための正しい `WHERE` 句の条件式はどれですか？",
+        "choice_a": "WHERE age = NULL",
+        "choice_b": "WHERE age == NULL",
+        "choice_c": "WHERE age IS NULL",
+        "choice_d": "WHERE age.isNull()",
+        "correct_answer": "c",
+        "explanation": "`NULL` との比較には `=` 演算子は使えず、`IS NULL` または `IS NOT NULL` という専用の構文を使用する必要があります。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`name` 列が `'Pico'` で始まるすべてのユーザーを検索するための `LIKE` 演算子のパターンはどれですか？",
+        "choice_a": "LIKE 'Pico_'",
+        "choice_b": "LIKE '%Pico'",
+        "choice_c": "LIKE 'Pico%'",
+        "choice_d": "LIKE '_Pico_'",
+        "correct_answer": "c",
+        "explanation": "ワイルドカード `%` は0文字以上の任意の文字列にマッチするため、`'Pico%'` は `'Pico'` で始まるすべての文字列にマッチします。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`score` 列の値が `80` と `100` の間（両端を含む）にある行を検索するのに最も適した演算子はどれですか？",
+        "choice_a": "IN",
+        "choice_b": "LIKE",
+        "choice_c": "BETWEEN",
+        "choice_d": "ANY",
+        "correct_answer": "c",
+        "explanation": "`WHERE score BETWEEN 80 AND 100` は、`WHERE score >= 80 AND score <= 100` と等価であり、範囲検索を簡潔に記述できます。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`country` 列の値が `'Japan'`, `'USA'`, `'UK'` のいずれかである行を検索するのに最も適した演算子はどれですか？",
+        "choice_a": "IN",
+        "choice_b": "OR",
+        "choice_c": "ANY",
+        "choice_d": "ALL",
+        "correct_answer": "a",
+        "explanation": "`WHERE country IN ('Japan', 'USA', 'UK')` は、複数の `OR` 条件を簡潔に書くためのものです。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "検索結果から重複する行を除外するために、`SELECT` の直後に付けるキーワードは何ですか？",
+        "choice_a": "UNIQUE",
+        "choice_b": "DISTINCT",
+        "choice_c": "SINGLE",
+        "choice_d": "DIFFERENT",
+        "correct_answer": "b",
+        "explanation": "`SELECT DISTINCT` は、指定した列の値の組み合わせがユニークな行だけを結果として返します。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "テーブルの総行数を数えるための最も一般的な集計関数はどれですか？",
+        "choice_a": "SUM(*)",
+        "choice_b": "ROWS()",
+        "choice_c": "COUNT(*)",
+        "choice_d": "TOTAL()",
+        "correct_answer": "c",
+        "explanation": "`COUNT(*)` は、テーブルに含まれるすべての行の数を返します。",
+        "category": "集計関数",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`salary` 列の平均値を計算する集計関数は何ですか？",
+        "choice_a": "AVG(salary)",
+        "choice_b": "MEAN(salary)",
+        "choice_c": "AVERAGE(salary)",
+        "choice_d": "MEDIAN(salary)",
+        "correct_answer": "a",
+        "explanation": "`AVG()` (Average) は、数値列の算術平均を計算します。",
+        "category": "集計関数",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`price` 列の合計値を計算する集計関数は何ですか？",
+        "choice_a": "TOTAL(price)",
+        "choice_b": "SUM(price)",
+        "choice_c": "PLUS(price)",
+        "choice_d": "ADD(price)",
+        "correct_answer": "b",
+        "explanation": "`SUM()` は、数値列の合計値を計算します。",
+        "category": "集計関数",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "指定した列の値が同じ行をグループ化し、集計関数を適用するために使用する句は何ですか？",
+        "choice_a": "AGGREGATE BY",
+        "choice_b": "SUMMARIZE BY",
+        "choice_c": "GROUP BY",
+        "choice_d": "ARRANGE BY",
+        "correct_answer": "c",
+        "explanation": "`GROUP BY` 句は、`SUM` や `COUNT` といった集計関数と組み合わせて、グループごとの集計値を求めるために使用します。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`GROUP BY` でグループ化された後の結果セットに対して、集計関数の結果を使ってフィルタリングを行う句は何ですか？",
+        "choice_a": "WHERE",
+        "choice_b": "FILTER",
+        "choice_c": "HAVING",
+        "choice_d": "RESTRICT",
+        "correct_answer": "c",
+        "explanation": "`HAVING` 句は、`GROUP BY` の後に記述し、`HAVING COUNT(*) > 10` のように集計結果に対する条件を指定します。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`users` テーブルと `orders` テーブルを、`user_id` 列をキーとして結合する最も一般的な句は何ですか？",
+        "choice_a": "CONNECT",
+        "choice_b": "COMBINE",
+        "choice_c": "UNION",
+        "choice_d": "JOIN",
+        "correct_answer": "d",
+        "explanation": "`JOIN` 句は、複数のテーブルを関連する列を基に結合し、一つの結果セットとして返すために使用します。",
+        "category": "JOIN",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "両方のテーブルに結合条件を満たす行が存在する場合にのみ、その行を結果に含める結合の種類は何ですか？",
+        "choice_a": "INNER JOIN",
+        "choice_b": "OUTER JOIN",
+        "choice_c": "LEFT JOIN",
+        "choice_d": "FULL JOIN",
+        "correct_answer": "a",
+        "explanation": "`INNER JOIN` は、両方のテーブルに関連データが存在する行だけを抽出します。単に `JOIN` と書いた場合も `INNER JOIN` と見なされることが多いです。",
+        "category": "JOIN",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "左側のテーブルのすべての行を結果に含め、右側のテーブルに一致する行がない場合は `NULL` で埋める結合の種類は何ですか？",
+        "choice_a": "RIGHT JOIN",
+        "choice_b": "INNER JOIN",
+        "choice_c": "LEFT JOIN",
+        "choice_d": "CROSS JOIN",
+        "correct_answer": "c",
+        "explanation": "`LEFT JOIN` (または `LEFT OUTER JOIN`) は、左側のテーブルを基準として、関連するデータを右側のテーブルから取得します。",
+        "category": "JOIN",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "2つの `SELECT` 文の結果を縦に結合し、和集合（重複を除く）を得る演算子は何ですか？",
+        "choice_a": "COMBINE",
+        "choice_b": "MERGE",
+        "choice_c": "JOIN",
+        "choice_d": "UNION",
+        "correct_answer": "d",
+        "explanation": "`UNION` 演算子は、互換性のある列を持つ2つの結果セットを一つにまとめます。重複を含めたい場合は `UNION ALL` を使います。",
+        "category": "集合演算子",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "新しいテーブルを作成するために使用するSQL文は何ですか？",
+        "choice_a": "CREATE TABLE",
+        "choice_b": "NEW TABLE",
+        "choice_c": "MAKE TABLE",
+        "choice_d": "DEFINE TABLE",
+        "correct_answer": "a",
+        "explanation": "`CREATE TABLE` 文は、テーブル名と、そのテーブルに含まれる列の名前やデータ型、制約などを定義します。",
+        "category": "DDL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "テーブルをデータごと完全に削除するために使用するSQL文は何ですか？",
+        "choice_a": "DELETE TABLE",
+        "choice_b": "DROP TABLE",
+        "choice_c": "REMOVE TABLE",
+        "choice_d": "TRUNCATE TABLE",
+        "correct_answer": "b",
+        "explanation": "`DROP TABLE` は、テーブルの構造とデータ、インデックスなどをすべて削除します。元に戻すことはできません。",
+        "category": "DDL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "既存のテーブルの構造（例: 列の追加）を変更するために使用するSQL文は何ですか？",
+        "choice_a": "CHANGE TABLE",
+        "choice_b": "MODIFY TABLE",
+        "choice_c": "ALTER TABLE",
+        "choice_d": "UPDATE TABLE",
+        "correct_answer": "c",
+        "explanation": "`ALTER TABLE` 文は、列の追加 (`ADD COLUMN`)、削除 (`DROP COLUMN`)、データ型の変更など、テーブル定義を後から変更するために使います。",
+        "category": "DDL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "テーブル内の各行を一意に識別するための列に設定される制約は何ですか？",
+        "choice_a": "FOREIGN KEY",
+        "choice_b": "UNIQUE",
+        "choice_c": "PRIMARY KEY",
+        "choice_d": "CHECK",
+        "correct_answer": "c",
+        "explanation": "主キー（PRIMARY KEY）は、テーブルに一つだけ設定でき、重複する値や `NULL` 値は許可されません。",
+        "category": "制約",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "あるテーブルの列が、別のテーブルの主キーを参照するように設定される制約は何ですか？",
+        "choice_a": "PRIMARY KEY",
+        "choice_b": "REFERENCE KEY",
+        "choice_c": "FOREIGN KEY",
+        "choice_d": "LINK KEY",
+        "correct_answer": "c",
+        "explanation": "外部キー（FOREIGN KEY）は、2つのテーブル間の参照関係を定義し、データの整合性を保ちます。",
+        "category": "制約",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "列に `NULL` 値が入ることを禁止する制約は何ですか？",
+        "choice_a": "NO NULL",
+        "choice_b": "NOT NULL",
+        "choice_c": "MUST HAVE VALUE",
+        "choice_d": "REQUIRED",
+        "correct_answer": "b",
+        "explanation": "`NOT NULL` 制約が設定された列には、必ず何らかの値を挿入または更新する必要があります。",
+        "category": "制約",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`SELECT` 文の結果に基づいて作られる、仮想的なテーブルを何と呼びますか？",
+        "choice_a": "ALIAS",
+        "choice_b": "TEMP TABLE",
+        "choice_c": "VIEW",
+        "choice_d": "SNAPSHOT",
+        "correct_answer": "c",
+        "explanation": "ビュー（VIEW）は、実データを持たず、保存されたクエリとして機能します。複雑なクエリを単純化したり、セキュリティを確保したりするのに役立ちます。",
+        "category": "DDL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "テーブルのデータ検索を高速化するために、特定の列に対して作成されるデータ構造を何と呼びますか？",
+        "choice_a": "INDEX",
+        "choice_b": "KEY",
+        "choice_c": "CACHE",
+        "choice_d": "POINTER",
+        "correct_answer": "a",
+        "explanation": "インデックス（INDEX）は、本の索引のように、特定のデータがどこにあるかを素早く見つけるためのものです。`WHERE` 句や `JOIN` のパフォーマンスを向上させます。",
+        "category": "DDL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "列名やテーブル名に別名（エイリアス）を付けるために使うキーワードは何ですか？",
+        "choice_a": "ALIAS",
+        "choice_b": "RENAME",
+        "choice_c": "AS",
+        "choice_d": "LABEL",
+        "correct_answer": "c",
+        "explanation": "`AS` キーワードは、`SELECT user_name AS name` のように、結果の列名を分かりやすくしたり、クエリを短くしたりするのに使われます。",
+        "category": "基本構文",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "テーブルのすべての行を、`DELETE` よりも高速に削除するSQL文は何ですか？",
+        "choice_a": "ERASE",
+        "choice_b": "CLEAR",
+        "choice_c": "TRUNCATE",
+        "choice_d": "FAST DELETE",
+        "correct_answer": "c",
+        "explanation": "`TRUNCATE TABLE` は、テーブルを一度初期化するような操作で、トランザクションログを最小限にしか使わないため、`DELETE` よりもはるかに高速です。",
+        "category": "DML",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`SELECT` 文の中にネストされた別の `SELECT` 文のことを何と呼びますか？",
+        "choice_a": "INNER QUERY",
+        "choice_b": "NESTED QUERY",
+        "choice_c": "SUBQUERY",
+        "choice_d": "CHILD QUERY",
+        "correct_answer": "c",
+        "explanation": "サブクエリ（副問い合わせ）は、`WHERE` 句や `FROM` 句など様々な場所で使うことができ、複雑なデータ抽出を可能にします。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`price` 列の最大値を求める集計関数は何ですか？",
+        "choice_a": "MAX(price)",
+        "choice_b": "MAXIMUM(price)",
+        "choice_c": "HIGHEST(price)",
+        "choice_d": "TOP(price)",
+        "correct_answer": "a",
+        "explanation": "`MAX()` は、数値だけでなく、文字列や日付に対しても辞書順や時系列順で最大値を求めることができます。",
+        "category": "集計関数",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "検索結果の行数を `10` 件に制限する場合、MySQLやPostgreSQLで一般的に使われる句は何ですか？",
+        "choice_a": "LIMIT 10",
+        "choice_b": "TOP 10",
+        "choice_c": "ROWS 10",
+        "choice_d": "FETCH 10",
+        "correct_answer": "a",
+        "explanation": "`LIMIT` 句は、結果セットの最初の `N` 行だけを取得するのに便利です。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "検索結果の最初の `20` 行をスキップするために使われる句は何ですか？",
+        "choice_a": "SKIP 20",
+        "choice_b": "OFFSET 20",
+        "choice_c": "JUMP 20",
+        "choice_d": "START AT 20",
+        "correct_answer": "b",
+        "explanation": "`OFFSET` 句は、`LIMIT` 句と組み合わせて、ページネーション（結果を複数のページに分割して表示）を実装するのによく使われます。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`if...then...else` のように、条件に応じて返す値を分岐させるために `SELECT` 句などで使われる式は何ですか？",
+        "choice_a": "IF",
+        "choice_b": "WHEN",
+        "choice_c": "DECODE",
+        "choice_d": "CASE",
+        "correct_answer": "d",
+        "explanation": "`CASE` 式は、`CASE WHEN condition THEN result END` のように、データの内容に基づいて新しい値を生成するのに便利です。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "一連の処理を一つのまとまりとして扱い、すべて成功するか、すべて失敗するかのどちらかを保証する仕組みを何と呼びますか？",
+        "choice_a": "SESSION",
+        "choice_b": "TRANSACTION",
+        "choice_c": "PROCEDURE",
+        "choice_d": "BATCH",
+        "correct_answer": "b",
+        "explanation": "トランザクションは、`BEGIN`, `COMMIT`, `ROLLBACK` といったコマンドで制御され、データベースの整合性を保つための重要な機能です。",
+        "category": "TCL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "ユーザーにテーブルへの `SELECT` 権限を与えるためのSQL文は何ですか？",
+        "choice_a": "ALLOW",
+        "choice_b": "PERMIT",
+        "choice_c": "GRANT",
+        "choice_d": "ACCESS",
+        "correct_answer": "c",
+        "explanation": "`GRANT` 文は、データベースオブジェクトに対する操作権限をユーザーやロールに付与するために使用します。",
+        "category": "DCL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "列の値がテーブル内で一意であることを保証する制約で、`NULL` 値を許容する場合があるものはどれですか？",
+        "choice_a": "PRIMARY KEY",
+        "choice_b": "UNIQUE",
+        "choice_c": "DISTINCT",
+        "choice_d": "CHECK",
+        "correct_answer": "b",
+        "explanation": "`UNIQUE` 制約は、主キーと同様に値の重複を許しませんが、テーブルに複数設定でき、データベースによっては `NULL` を複数許容します。",
+        "category": "制約",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "左右両方のテーブルのすべての行を結果に含め、一致しない部分は `NULL` で埋める結合の種類は何ですか？",
+        "choice_a": "FULL OUTER JOIN",
+        "choice_b": "INNER JOIN",
+        "choice_c": "LEFT JOIN",
+        "choice_d": "CROSS JOIN",
+        "correct_answer": "a",
+        "explanation": "`FULL OUTER JOIN` は、両方のテーブルのすべての情報を失うことなく結合します。",
+        "category": "JOIN",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "複数の文字列を連結する標準的なSQL関数は何ですか？",
+        "choice_a": "JOIN()",
+        "choice_b": "MERGE()",
+        "choice_c": "CONCAT()",
+        "choice_d": "APPEND()",
+        "correct_answer": "c",
+        "explanation": "`CONCAT()` 関数は、引数として渡された複数の文字列を一つに連結します。",
+        "category": "関数",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "文字列の文字数を返す一般的なSQL関数は何ですか？",
+        "choice_a": "COUNT()",
+        "choice_b": "SIZE()",
+        "choice_c": "WIDTH()",
+        "choice_d": "LENGTH() or LEN()",
+        "correct_answer": "d",
+        "explanation": "関数名はデータベースシステムによって `LENGTH` だったり `LEN` だったりしますが、機能は同じです。",
+        "category": "関数",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "文字列をすべて大文字に変換するSQL関数は何ですか？",
+        "choice_a": "CAPITALIZE()",
+        "choice_b": "UPPER() or UCASE()",
+        "choice_c": "TO_UPPER()",
+        "choice_d": "STRING_UPPER()",
+        "correct_answer": "b",
+        "explanation": "多くのデータベースでは `UPPER()` または `UCASE()` という名前で、文字列を大文字に変換する関数が提供されています。",
+        "category": "関数",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "文字列の一部を抽出する一般的なSQL関数は何ですか？",
+        "choice_a": "SLICE()",
+        "choice_b": "SUBSTRING() or SUBSTR()",
+        "choice_c": "PART()",
+        "choice_d": "EXTRACT()",
+        "correct_answer": "b",
+        "explanation": "`SUBSTRING(string, start, length)` のように、開始位置と文字数を指定して部分文字列を取り出します。",
+        "category": "関数",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "文字列内のある部分文字列を別の文字列に置換するSQL関数は何ですか？",
+        "choice_a": "REPLACE()",
+        "choice_b": "CHANGE()",
+        "choice_c": "SUBSTITUTE()",
+        "choice_d": "MODIFY()",
+        "correct_answer": "a",
+        "explanation": "`REPLACE(string, from_string, to_string)` のように、対象の文字列、置換前の文字列、置換後の文字列を指定します。",
+        "category": "関数",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "現在の日付と時刻を取得する一般的なSQL関数またはキーワードは何ですか？",
+        "choice_a": "TODAY()",
+        "choice_b": "GETDATE()",
+        "choice_c": "NOW() or CURRENT_TIMESTAMP",
+        "choice_d": "DATETIME()",
+        "correct_answer": "c",
+        "explanation": "これらの関数は、レコードが作成された時刻を記録する `created_at` 列のデフォルト値としてよく使われます。",
+        "category": "関数",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "ある値を別のデータ型に明示的に変換するために使用する標準的なSQL関数は何ですか？",
+        "choice_a": "CONVERT()",
+        "choice_b": "CAST()",
+        "choice_c": "TO_TYPE()",
+        "choice_d": "TRANSFORM()",
+        "correct_answer": "b",
+        "explanation": "`CAST(value AS new_type)` という構文で、例えば文字列を整数に変換 (`CAST('123' AS INTEGER)`) することができます。",
+        "category": "関数",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "引数リストの中で最初に見つかった `NULL` でない値を返す関数は何ですか？",
+        "choice_a": "IFNULL()",
+        "choice_b": "NVL()",
+        "choice_c": "ISNULL()",
+        "choice_d": "COALESCE()",
+        "correct_answer": "d",
+        "explanation": "`COALESCE` は標準SQLで定義されており、複数の引数を取ることができます。他の関数は特定のデータベースの方言で、通常2つの引数しか取れません。",
+        "category": "関数",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "結果セットの各行に連番を振るような、現在の行に関連する行セットに対して計算を行う高度な関数を総称して何と呼びますか？",
+        "choice_a": "集計関数 (Aggregate Functions)",
+        "choice_b": "ウィンドウ関数 (Window Functions)",
+        "choice_c": "スカラー関数 (Scalar Functions)",
+        "choice_d": "テーブル関数 (Table Functions)",
+        "correct_answer": "b",
+        "explanation": "ウィンドウ関数は `OVER()` 句を伴い、行のランキング付け、移動平均、累計などを計算するのに使われます。",
+        "category": "高度なSQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`SELECT` 文の前に `WITH` 句を使って定義される、一時的な名前付き結果セットを何と呼びますか？",
+        "choice_a": "TEMP TABLE",
+        "choice_b": "VIEW",
+        "choice_c": "SUBQUERY",
+        "choice_d": "COMMON TABLE EXPRESSION (CTE)",
+        "correct_answer": "d",
+        "explanation": "共通テーブル式（CTE）は、複雑なクエリを複数の論理的なステップに分割し、可読性を向上させるのに役立ちます。",
+        "category": "高度なSQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQL文の種類で、`INSERT`, `UPDATE`, `DELETE` は何に分類されますか？",
+        "choice_a": "DDL (データ定義言語)",
+        "choice_b": "DML (データ操作言語)",
+        "choice_c": "DQL (データ問い合わせ言語)",
+        "choice_d": "DCL (データ制御言語)",
+        "correct_answer": "b",
+        "explanation": "DMLは、テーブル内の具体的なデータを操作するための命令群です。",
+        "category": "SQLの分類",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQL文の種類で、`CREATE`, `ALTER`, `DROP` は何に分類されますか？",
+        "choice_a": "DDL (データ定義言語)",
+        "choice_b": "DML (データ操作言語)",
+        "choice_c": "DQL (データ問い合わせ言語)",
+        "choice_d": "DCL (データ制御言語)",
+        "correct_answer": "a",
+        "explanation": "DDLは、テーブルやデータベースなどのオブジェクトの構造を定義・変更・削除するための命令群です。",
+        "category": "SQLの分類",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQL文の種類で、`SELECT` は何に分類されますか？",
+        "choice_a": "DDL (データ定義言語)",
+        "choice_b": "DML (データ操作言語)",
+        "choice_c": "DQL (データ問い合わせ言語)",
+        "choice_d": "DCL (データ制御言語)",
+        "correct_answer": "c",
+        "explanation": "DQLは、データベースに問い合わせてデータを取得するための命令です。（DMLの一部として扱われることもあります）",
+        "category": "SQLの分類",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQL文の種類で、`GRANT`, `REVOKE` は何に分類されますか？",
+        "choice_a": "DDL (データ定義言語)",
+        "choice_b": "DML (データ操作言語)",
+        "choice_c": "DQL (データ問い合わせ言語)",
+        "choice_d": "DCL (データ制御言語)",
+        "correct_answer": "d",
+        "explanation": "DCLは、ユーザーのアクセス権限を制御するための命令群です。",
+        "category": "SQLの分類",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQL文の種類で、`COMMIT`, `ROLLBACK` は何に分類されますか？",
+        "choice_a": "DDL (データ定義言語)",
+        "choice_b": "TCL (トランザクション制御言語)",
+        "choice_c": "DQL (データ問い合わせ言語)",
+        "choice_d": "DCL (データ制御言語)",
+        "correct_answer": "b",
+        "explanation": "TCLは、トランザクションの処理を管理するための命令群です。",
+        "category": "SQLの分類",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`WHERE` 句で `SELECT` 句で付けた列のエイリアスを直接使用できないのはなぜですか？",
+        "choice_a": "パフォーマンス上の理由から",
+        "choice_b": "SQL文の論理的な評価順序で、`WHERE` 句が `SELECT` 句より先に評価されるから",
+        "choice_c": "エイリアスは `ORDER BY` 句でしか使えないから",
+        "choice_d": "歴史的な経緯によるもので、特に理由はない",
+        "correct_answer": "b",
+        "explanation": "SQLクエリは書かれた順序通りに実行されるわけではありません。まず `FROM` でテーブルが特定され、`WHERE` で行がフィルタリングされた後に、`SELECT` で列が選択・計算されます。",
+        "category": "高度なSQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "最初の `SELECT` の結果から、2番目の `SELECT` の結果に含まれる行を除外する（差集合）演算子は何ですか？",
+        "choice_a": "MINUS",
+        "choice_b": "EXCEPT",
+        "choice_c": "DIFFERENCE",
+        "choice_d": "aまたはb",
+        "correct_answer": "d",
+        "explanation": "標準SQLでは `EXCEPT` が定義されていますが、Oracleなど一部のデータベースでは `MINUS` というキーワードが同じ機能で使われます。",
+        "category": "集合演算子",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "両方の `SELECT` の結果に共通して存在する行のみを返す（積集合）演算子は何ですか？",
+        "choice_a": "COMMON",
+        "choice_b": "INTERSECT",
+        "choice_c": "AND",
+        "choice_d": "BOTH",
+        "correct_answer": "b",
+        "explanation": "`INTERSECT` は、2つのクエリ結果に共通する行だけを抽出します。",
+        "category": "集合演算子",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`LIKE` 演算子のワイルドカードで、任意の一文字を表すのはどれですか？",
+        "choice_a": "%",
+        "choice_b": "*",
+        "choice_c": "?",
+        "choice_d": "_",
+        "correct_answer": "d",
+        "explanation": "`_` (アンダースコア) は、任意の「1文字」にマッチします。`%` は0文字以上の任意の文字列にマッチします。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "同じテーブルを、異なる役割を持つものとして（例: 従業員と上司）結合することを何と呼びますか？",
+        "choice_a": "SELF JOIN",
+        "choice_b": "RECURSIVE JOIN",
+        "choice_c": "INNER JOIN",
+        "choice_d": "NATURAL JOIN",
+        "correct_answer": "a",
+        "explanation": "自己結合（Self Join）では、同じテーブルに異なるエイリアスを付けて、自分自身と結合します。",
+        "category": "JOIN",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`GROUP BY` 句を使うとき、`SELECT` 句に含めることができるのは、集計関数か、あるいは何の列ですか？",
+        "choice_a": "主キー列",
+        "choice_b": "任意の列",
+        "choice_c": "GROUP BY句で指定した列",
+        "choice_d": "最初の列",
+        "correct_answer": "c",
+        "explanation": "これはSQLの重要なルールです。グループ化されていない列を `SELECT` 句に含めると、どの行の値を返すべきか一意に決まらないため、エラーになります。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`LEFT JOIN` において、`ON` 句と `WHERE` 句のどちらに条件を書くかで結果が変わることがあるのはなぜですか？",
+        "choice_a": "`ON` は結合前に、`WHERE` は結合後にフィルタリングするから",
+        "choice_b": "`WHERE` はインデックスを使い、`ON` は使わないから",
+        "choice_c": "パフォーマンスが違うだけで、結果は同じになる",
+        "choice_d": "`ON` は等価条件しか書けないから",
+        "correct_answer": "a",
+        "explanation": "`ON` 句で右テーブルをフィルタすると、左テーブルの行はすべて残ります。しかし `WHERE` 句でフィルタすると、結合後に条件を満たさない行が全体から除外されるため、`INNER JOIN` と同じ結果になることがあります。",
+        "category": "JOIN",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLインジェクション攻撃を防ぐための最も基本的な対策は何ですか？",
+        "choice_a": "パスワードを強化する",
+        "choice_b": "HTTPSを使う",
+        "choice_c": "プレースホルダ（バインド変数）を使う",
+        "choice_d": "Webアプリケーションファイアウォールを導入する",
+        "correct_answer": "c",
+        "explanation": "ユーザーからの入力をSQL文に直接埋め込むのではなく、プレースホルダを使ってデータベースドライバに値のエスケープ処理を任せることで、SQLインジェクションを原理的に防ぐことができます。",
+        "category": "セキュリティ",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "データベースのテーブル設計において、データの冗長性を減らし一貫性を高めるプロセスを何と呼びますか？",
+        "choice_a": "最適化",
+        "choice_b": "正規化",
+        "choice_c": "抽象化",
+        "choice_d": "カプセル化",
+        "correct_answer": "b",
+        "explanation": "正規化には複数の段階（第一正規形、第二正規形など）があり、データの重複をなくし、更新時の不整合を防ぐことを目的とします。",
+        "category": "データベース設計",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "ウィンドウ関数の `PARTITION BY` 句の役割として最も近いものは、`GROUP BY` 句と比べてどれですか？",
+        "choice_a": "結果セットの行をグループに集約し、行数を減らす",
+        "choice_b": "計算対象となる行の範囲（窓）をグループに分割するが、行数は減らさない",
+        "choice_c": "グループ内の行を並べ替える",
+        "choice_d": "グループ化された結果をフィルタリングする",
+        "correct_answer": "b",
+        "explanation": "`PARTITION BY` は、ウィンドウ関数の計算範囲を区切るためのもので、`GROUP BY` のように元の行を集約することはありません。これが両者の大きな違いです。",
+        "category": "高度なSQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`UNION` と `UNION ALL` の主な違いは何ですか？",
+        "choice_a": "パフォーマンスの違い",
+        "choice_b": "結合できるテーブルの数の違い",
+        "choice_c": "重複行を結果に含めるかどうかの違い",
+        "choice_d": "構文上の違いだけで、機能は同じ",
+        "correct_answer": "c",
+        "explanation": "`UNION` は重複行を除外しますが、`UNION ALL` は重複行をそのまま含めます。重複排除の必要がない場合、`UNION ALL` の方が高速です。",
+        "category": "集合演算子",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLにおいて、`NULL` 値に関する比較で `True` を返す式はどれですか？",
+        "choice_a": "NULL = NULL",
+        "choice_b": "NULL <> NULL",
+        "choice_c": "NULL IS NULL",
+        "choice_d": "NOT (NULL = NULL)",
+        "correct_answer": "c",
+        "explanation": "`NULL` との比較には、`IS NULL` または `IS NOT NULL` を使います。`=` や `<>` などの比較演算子を使った `NULL` との比較は、常に `UNKNOWN` (多くの場合は `False` のように扱われる) となります。",
+        "category": "基本構文",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "データベースシステムによって、テーブル名や列名の大文字と小文字の扱いが異なる主な理由は何ですか？",
+        "choice_a": "SQL標準で厳密に定められていないから",
+        "choice_b": "パフォーマンス上の理由から",
+        "choice_c": "基盤となるオペレーティングシステムのファイルシステムに依存することがあるから",
+        "choice_d": "bとcの両方",
+        "correct_answer": "c",
+        "explanation": "例えば、Windowsのファイルシステムは通常、大文字と小文字を区別しないため、MySQL on Windowsもデフォルトでは区別しません。一方、Linuxは区別するため、MySQL on Linuxもデフォルトで区別します。",
+        "category": "基本構文",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "トランザクションの分離レベルで最も厳密な（一貫性が高いが同時実行性が低い）レベルはどれですか？",
+        "choice_a": "READ UNCOMMITTED",
+        "choice_b": "READ COMMITTED",
+        "choice_c": "REPEATABLE READ",
+        "choice_d": "SERIALIZABLE",
+        "correct_answer": "d",
+        "explanation": "`SERIALIZABLE` は、トランザクションが一つずつ順番に実行されるのと等価な結果を保証し、ダーティリード、ノンリピータブルリード、ファントムリードといった問題をすべて防ぎます。",
+        "category": "TCL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "ビューの定義を削除するが、ビューが参照している元のテーブルには影響を与えないSQL文は何ですか？",
+        "choice_a": "DELETE VIEW",
+        "choice_b": "REMOVE VIEW",
+        "choice_c": "DROP VIEW",
+        "choice_d": "ALTER VIEW",
+        "correct_answer": "c",
+        "explanation": "`DROP VIEW` はビューの定義のみを削除します。元のテーブルのデータや構造は変更されません。",
+        "category": "DDL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`LIKE` 演算子で、`%` や `_` の文字自体を検索したい場合に使用する句は何ですか？",
+        "choice_a": "ESCAPE",
+        "choice_b": "LITERAL",
+        "choice_c": "RAW",
+        "choice_d": "NO_WILDCARD",
+        "correct_answer": "a",
+        "explanation": "`LIKE '... \\% ...' ESCAPE '\\'` のように、エスケープ文字を定義して、その直後のワイルドカード文字を通常の文字として扱わせることができます。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "外部キー制約で `ON DELETE CASCADE` を設定すると、どのような動作をしますか？",
+        "choice_a": "親レコードの削除を禁止する",
+        "choice_b": "親レコードが削除されたら、関連する子レコードの外部キー列をNULLにする",
+        "choice_c": "親レコードが削除されたら、関連する子レコードも自動的に削除する",
+        "choice_d": "親レコードが削除されたら、関連する子レコードの外部キー列にデフォルト値を設定する",
+        "correct_answer": "c",
+        "explanation": "`ON DELETE CASCADE` は、参照整合性を保つための強力なオプションですが、意図しない大量のデータ削除を引き起こす可能性もあるため、注意して使用する必要があります。",
+        "category": "制約",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`FROM table1, table2` という古い形式の結合構文は、どの `JOIN` と等価ですか？",
+        "choice_a": "INNER JOIN",
+        "choice_b": "LEFT JOIN",
+        "choice_c": "FULL OUTER JOIN",
+        "choice_d": "CROSS JOIN",
+        "correct_answer": "d",
+        "explanation": "この構文は、両テーブルのすべての行の組み合わせ（デカルト積）を生成する `CROSS JOIN` と同じです。通常は `WHERE` 句で結合条件を指定して、実質的な `INNER JOIN` として使用されます。",
+        "category": "JOIN",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "サブクエリが返す複数の値の「すべて」と条件が一致する場合に `True` を返す演算子はどれですか？",
+        "choice_a": "ANY",
+        "choice_b": "ALL",
+        "choice_c": "IN",
+        "choice_d": "EXISTS",
+        "correct_answer": "b",
+        "explanation": "`ALL` 演算子は、`> ALL (サブクエリ)` のように使い、サブクエリが返す全ての値よりも大きい、といった条件を表現します。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "データベースごとに方言（独自拡張）が最も多いSQLの機能分野はどれですか？",
+        "choice_a": "基本的なSELECT, INSERT, UPDATE, DELETE文",
+        "choice_b": "データ型、組み込み関数（特に日付や文字列）",
+        "choice_c": "トランザクション制御（BEGIN, COMMIT, ROLLBACK）",
+        "choice_d": "主キー、外部キー制約",
+        "correct_answer": "b",
+        "explanation": "基本的なCRUD操作や制約は標準化が進んでいますが、具体的なデータ型や便利な関数については、各データベースベンダーが独自に拡張している部分が多く、移植性の問題になりやすいです。",
+        "category": "関数",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "インデックスが設定されている列を更新するコストが、インデックスがない列よりも高いのはなぜですか？",
+        "choice_a": "トランザクションログが増えるから",
+        "choice_b": "テーブルがロックされる時間が長くなるから",
+        "choice_c": "テーブル本体のデータに加えて、インデックスのデータ構造も更新する必要があるから",
+        "choice_d": "CPUキャッシュの効率が下がるから",
+        "correct_answer": "c",
+        "explanation": "データが更新されると、それに対応するインデックス内のキーの順序やポインタも維持する必要があるため、追加の書き込みコストが発生します。",
+        "category": "DDL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`BETWEEN` 演算子の範囲指定は、境界値を含みますか？",
+        "choice_a": "常に含みます",
+        "choice_b": "常に含みません",
+        "choice_c": "データベースの設定によります",
+        "choice_d": "文字列の場合は含み、数値の場合は含みません",
+        "correct_answer": "a",
+        "explanation": "`BETWEEN A AND B` は、`>= A AND <= B` と等価な閉区間として扱われます。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "組織階層や部品表のような階層構造データを扱うのに適した、`WITH` 句を使った高度なSQL機能は何ですか？",
+        "choice_a": "ウィンドウ関数",
+        "choice_b": "相関サブクエリ",
+        "choice_c": "再帰共通テーブル式 (Recursive CTE)",
+        "choice_d": "ピボット",
+        "correct_answer": "c",
+        "explanation": "再帰CTEは、`WITH RECURSIVE` 構文を使い、初期メンバーと、それに続く再帰的メンバーを `UNION ALL` で結合することで、階層をたどるクエリを記述できます。",
+        "category": "高度なSQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`AVG(DISTINCT price)` はどのような値を計算しますか？",
+        "choice_a": "`price` 列のすべての値の平均",
+        "choice_b": "`price` 列の `NULL` を除いた平均",
+        "choice_c": "`price` 列の重複する値を除外した上での平均",
+        "choice_d": "構文エラーになる",
+        "correct_answer": "c",
+        "explanation": "集計関数の中で `DISTINCT` を使うことで、集計対象を一意な値に限定することができます。",
+        "category": "集計関数",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLにおいて `HAVING` 句が使われるのは、どのような句の後ですか？",
+        "choice_a": "SELECT",
+        "choice_b": "WHERE",
+        "choice_c": "FROM",
+        "choice_d": "GROUP BY",
+        "correct_answer": "d",
+        "explanation": "`HAVING` 句は、`GROUP BY` によって作成されたグループに対してフィルタリングを行うため、必ず `GROUP BY` 句の後に記述されます。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`UNION ALL` が `UNION` よりも高速な主な理由は何ですか？",
+        "choice_a": "インデックスをより効率的に使うから",
+        "choice_b": "結果セットから重複行を除外する処理を行わないから",
+        "choice_c": "より少ないメモリしか使わないから",
+        "choice_d": "並列で実行されるから",
+        "correct_answer": "b",
+        "explanation": "重複を除外するためには、結果セットをソートしたりハッシュしたりする内部的な処理が必要になります。`UNION ALL` はその処理を省略するため、高速になります。",
+        "category": "集合演算子",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "データベースにおける「カーディナリティ」とは、具体的に何を指しますか？",
+        "choice_a": "テーブルの総行数",
+        "choice_b": "テーブルの列数",
+        "choice_c": "ある列に含まれる一意な値の数",
+        "choice_d": "テーブル間のリレーションシップの数",
+        "correct_answer": "c",
+        "explanation": "カーディナリティは、クエリオプティマイザが最適な実行計画を選択する際の重要な統計情報となります。",
+        "category": "データベース設計",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`TRUNCATE` と `DELETE` の違いとして正しくないものはどれですか？",
+        "choice_a": "`TRUNCATE` は `WHERE` 句を使えないが、`DELETE` は使える",
+        "choice_b": "`TRUNCATE` は通常ロールバックできないが、`DELETE` はできる",
+        "choice_c": "`TRUNCATE` は行ごとのトリガーを起動しないが、`DELETE` はする",
+        "choice_d": "`TRUNCATE` はテーブル構造を削除し、`DELETE` はデータを削除する",
+        "correct_answer": "d",
+        "explanation": "どちらもテーブルから「データ（行）」を削除します。テーブル構造ごと削除するのは `DROP TABLE` です。",
+        "category": "DML",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `FLOAT` と `DECIMAL` の主な違いは何ですか？",
+        "choice_a": "`FLOAT` は整数、`DECIMAL` は小数",
+        "choice_b": "`FLOAT` は近似値、`DECIMAL` は正確な値",
+        "choice_c": "`FLOAT` は正の数のみ、`DECIMAL` は負の数も扱える",
+        "choice_d": "`FLOAT` はより大きな値を格納できる",
+        "correct_answer": "b",
+        "explanation": "`FLOAT` は2進数で数値を表現するため高速ですが丸め誤差が発生する可能性があります。`DECIMAL` は10進数として値を保持するため、金融計算などの正確性が求められる場面で使われます。",
+        "category": "データ型",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `CASE` 式で、どの `WHEN` 条件にも一致しなかった場合に `ELSE` 句を省略すると、何が返されますか？",
+        "choice_a": "エラー",
+        "choice_b": "0",
+        "choice_c": "空文字列",
+        "choice_d": "NULL",
+        "correct_answer": "d",
+        "explanation": "`ELSE` 句はオプションであり、省略した場合はデフォルトで `NULL` が返されます。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`ORDER BY` 句で、複数の列をソートキーとして指定した場合、どのように並べ替えられますか？",
+        "choice_a": "すべての列の値を総合的に評価して並べ替える",
+        "choice_b": "指定した最後の列だけで並べ替える",
+        "choice_c": "最初に指定した列で並べ替え、値が同じ場合は次に指定した列で並べ替える",
+        "choice_d": "列をランダムに選んで並べ替える",
+        "correct_answer": "c",
+        "explanation": "`ORDER BY department, salary DESC` のように、複数のキーを指定することで、より詳細な順序で結果をソートできます。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `NOT` 演算子は、`WHERE NOT (age > 20)` のように条件式全体を否定するために使えますか？",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "`NOT` は `LIKE`, `IN`, `NULL` だけでなく、括弧で囲んだ複雑な条件式全体を否定するためにも使用できます。",
+        "category": "演算子",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "テーブルの列に `AUTO_INCREMENT` (MySQL) や `SERIAL` (PostgreSQL) を設定する主な目的は何ですか？",
+        "choice_a": "データの挿入順序を保証するため",
+        "choice_b": "行が挿入されるたびに、一意な連番を自動的に生成するため",
+        "choice_c": "ストレージ容量を節約するため",
+        "choice_d": "検索を高速化するため",
+        "correct_answer": "b",
+        "explanation": "これは主キー列に設定することが多く、手動で一意なIDを管理する手間を省き、重複キーエラーを防ぎます。",
+        "category": "DDL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLで3つ以上のテーブルを `JOIN` することは可能ですか？",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "`FROM A JOIN B ON ... JOIN C ON ...` のように `JOIN` 句を連結させることで、複数のテーブルを一度に結合できます。",
+        "category": "JOIN",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`GROUP BY` 句で列の位置番号（例: `GROUP BY 1`）を指定する書き方が非推奨とされる主な理由は何ですか？",
+        "choice_a": "パフォーマンスが悪いから",
+        "choice_b": "`SELECT` 句の列の順序を変更した際に、クエリの意味が変わってしまい、バグの原因になりやすいから",
+        "choice_c": "すべてのデータベースでサポートされていないから",
+        "choice_d": "インデックスが使われなくなるから",
+        "correct_answer": "b",
+        "explanation": "列名を明示することで、クエリの保守性や可読性が向上し、意図しない動作を防ぐことができます。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`UPDATE users SET name = 'Pico', age = 30 WHERE id = 1` のように、`UPDATE` 文で複数の列を一度に更新することは可能ですか？",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "`SET` 句にカンマで区切って複数の `列 = 値` のペアを記述することで、一度に複数の列を更新できます。",
+        "category": "DML",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`INSERT INTO users (id, name) VALUES (1, 'Pico'), (2, 'Jiro')` のように、`INSERT` 文で複数の行を一度に挿入することは可能ですか？",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "値のタプルをカンマで区切ることで、効率的に複数行を挿入できます。これは標準SQLの機能です。",
+        "category": "DML",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "データウェアハウス（DWH）でよく使われるスタースキーマとは、どのようなデータモデルですか？",
+        "choice_a": "すべてのデータを一つの巨大なテーブルにまとめたモデル",
+        "choice_b": "正規化を極限まで進めた、多数の小さなテーブルからなるモデル",
+        "choice_c": "一つのファクトテーブル（事実データ）と、それを取り囲む複数のディメンションテーブル（分析の切り口）からなるモデル",
+        "choice_d": "グラフ構造を持つデータを表現するためのモデル",
+        "correct_answer": "c",
+        "explanation": "スタースキーマはその形状が星のように見えることから名付けられました。分析クエリがシンプルで高速になるように設計されています。",
+        "category": "データベースの種類",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "ウィンドウ関数の `LAG()` は、現在の行より「後」の行の値を取得する関数である。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "`LAG()` は現在の行より「前」の行のデータを取得します。「後」の行のデータを取得するのは `LEAD()` 関数です。",
+        "category": "ひっかけ",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`UNION` で結合する2つの `SELECT` 文の列名は、完全に一致している必要がある。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "列名は一致している必要はありません。列の数とデータ型（または互換性のある型）が一致している必要があります。最終的な結果セットの列名は、最初の `SELECT` 文のものが使われます。",
+        "category": "ひっかけ",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`COUNT(*)` と `COUNT(1)` は、常に異なる結果を返す。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "`COUNT(1)` は各行に対して定数 `1` をカウントするため、結果的に `COUNT(*)` と同じく、すべての行数を返します。パフォーマンスの違いもほとんどありません。",
+        "category": "ひっかけ",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`LEFT JOIN` は `LEFT INNER JOIN` と同じ意味である。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "`LEFT INNER JOIN` という構文は存在しません。`LEFT JOIN` は `LEFT OUTER JOIN` の略です。",
+        "category": "ひっかけ",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `PIVOT` 演算子は、`GROUP BY` と `CASE` 式を組み合わせることで常に再現できる。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "`PIVOT` は、条件付き集計（`SUM(CASE WHEN ...)`）と `GROUP BY` を使った書き方を、より簡潔に記述するためのシンタックスシュガーと考えることができます。",
+        "category": "高度なSQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`TRUNCATE` 文は `DELETE` 文の一種なので、行ごとの `DELETE` トリガーを起動させる。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "`TRUNCATE` は行ごとの削除処理を行わないため、通常、行トリガーは起動しません。これが `DELETE` との大きな違いの一つです。",
+        "category": "ひっかけ",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `LIKE` 演算子は正規表現である。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "`LIKE` は `%` と `_` を使うシンプルなワイルドカードマッチングです。正規表現を使うには `REGEXP` などの専用の演算子が必要です。",
+        "category": "ひっかけ",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLにおいて行値コンストラクタの比較 `(a, b) > (c, d)` は、`a > c AND b > d` と同じ意味である。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "辞書式順序で比較されます。まず `a` と `c` が比較され、`a > c` なら `True` です。`a = c` の場合にのみ、次に `b` と `d` が比較されます。",
+        "category": "ひっかけ",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "データベースのトランザクションは、`BEGIN` 文で開始し、`COMMIT` または `ROLLBACK` で終了するが、ネスト（入れ子に）することはできない。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "多くのデータベースシステムは `SAVEPOINT` を使って、ネストされたトランザクション（サブトランザクション）をサポートしています。",
+        "category": "ひっかけ",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `FETCH FIRST 1 ROWS ONLY` は、`LIMIT 1` と同じ機能を持つ。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "`FETCH` 句は標準SQLで定義されており、`LIMIT` はPostgreSQLやMySQLなどの方言です。機能は同じです。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `CREATE DOMAIN` 文は、Webサイトのドメイン名をデータベースに登録するために使われる。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "`CREATE DOMAIN` は、特定のデータ型に制約を追加した、ユーザー定義のデータ型（ドメイン）を作成するためのものです。",
+        "category": "ひっかけ",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `UPDATE` 文の `SET` 句では、サブクエリを使って他のテーブルから取得した値で更新することができる。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "`SET column = (SELECT ...)` のように、スカラーサブクエリ（単一の値を返すサブクエリ）を使って値を設定することが可能です。",
+        "category": "DML",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `AVG(column)` は、`SUM(column) / COUNT(*)` と常に同じ結果になる。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "`AVG(column)` は `NULL` を無視して計算しますが、`COUNT(*)` は `NULL` を含めて行数を数えるため、`NULL` が存在すると結果が異なります。`SUM(column) / COUNT(column)` と等価です。",
+        "category": "ひっかけ",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`ON` 句は `JOIN` のため、`WHERE` 句は `SELECT` のためのものなので、`INNER JOIN` であれば `ON` と `WHERE` のどちらに結合条件を書いても結果は変わらない。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "`INNER JOIN` に限っては、`ON` と `WHERE` のどちらに結合条件を書いても、論理的には同じ結果セットが得られます。ただし、可読性と保守性のため、結合条件は `ON` に、フィルタ条件は `WHERE` に書くべきです。",
+        "category": "ひっかけ",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "インデックスは検索を高速化するが、データの挿入、更新、削除のパフォーマンスを常に低下させる。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "通常はインデックスの更新コストにより書き込みは遅くなりますが、主キーやユニークインデックスがある場合、重複チェックが高速化されるため、結果的に挿入が速くなるケースもあります。",
+        "category": "DDL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "ビューは常に読み取り専用である。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "特定の条件（単一テーブル、集計なしなど）を満たすビューは更新可能であり、ビューに対して `INSERT` や `UPDATE` を行うと、元のテーブルが更新されます。",
+        "category": "DDL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`NOT IN (1, 2, NULL)` という条件は、`NULL` でないすべての値にマッチする。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "`IN` リストに `NULL` が含まれている場合、`NOT IN` は常に `UNKNOWN` と評価され、どの行も返しません。これはSQLの有名な罠です。",
+        "category": "ひっかけ",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `CUBE` 演算子は、`ROLLUP` 演算子と全く同じ機能を持つ。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "`CUBE` は指定された列の「すべての組み合わせ」の小計を生成するのに対し、`ROLLUP` は階層的な小計のみを生成します。`CUBE` の方がより多くの集計結果を返します。",
+        "category": "ひっかけ",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `IS` 演算子は `NULL` との比較専用である。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "`IS TRUE`, `IS FALSE`, `IS UNKNOWN` のように、三値論理の真理値との比較にも使用されます。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`SELECT` 文の `FROM` 句にテーブルを指定せず、`VALUES` 句だけを書くことはできない。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "`SELECT * FROM (VALUES (1, 'a'), (2, 'b')) AS t(id, name)` のように、`VALUES` 句を使ってインメモリの一時的なテーブルを作成し、そこから `SELECT` することができます。",
+        "category": "ひっかけ",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`ORDER BY` 句に、`SELECT` 句で付けた列のエイリアスを使うことができる。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "SQL文の論理的な評価順序で `ORDER BY` は `SELECT` の後に評価されるため、`SELECT` 句で定義したエイリアスを `ORDER BY` 句で参照することができます。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "すべてのリレーショナルデータベースは、トランザクションのACID特性を完全にサポートしている。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "例えばMySQLのストレージエンジンMyISAMのように、パフォーマンスと引き換えにトランザクションをサポートしない（ACID特性を満たさない）ものもあります。",
+        "category": "ひっかけ",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "テーブルのすべてのデータを削除する場合、`TRUNCATE` は `DELETE` よりも常に高速である。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "`TRUNCATE` は最小限のロギングでテーブル領域を解放するため、行を一つずつ削除する `DELETE` よりも原理的に高速です。",
+        "category": "DML",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`COUNT(column)` は、指定した列が主キーであれば `COUNT(*)` と常に同じ結果になる。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "主キー列は定義上 `NULL` を含むことができないため、`COUNT(pk_column)` はテーブルの総行数と一致します。",
+        "category": "集計関数",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `MERGE` 文は、`INSERT` と `UPDATE` の両方の操作を行える。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "`MERGE` 文（または `UPSERT`）は、対象の行が存在すれば更新し、存在しなければ挿入するという操作をアトミックに行います。",
+        "category": "DML",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "テーブルに列を追加する `ALTER TABLE ... ADD COLUMN` 操作は、常にテーブルをロックし、他のユーザーはアクセスできなくなる。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "近年のデータベースシステムでは、`DEFAULT`値なしで `NULL` 許容の列を追加する場合など、テーブルをロックせずにオンラインで実行できるケースが増えています。",
+        "category": "ひっかけ",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `VARCHAR` 型は、格納する文字列の長さに関わらず、常に定義された最大長のストレージを消費する。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "これは固定長の `CHAR` 型の説明です。`VARCHAR` (Variable-length Character) は、実際のデータ長に応じた可変長のストレージを消費します。",
+        "category": "ひっかけ",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの実行計画は、同じクエリであっても、テーブルのデータ量や統計情報によって変化することがある。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "クエリオプティマイザは、インデックスのカーディナリティなどの統計情報を基に、最も効率的と判断される実行計画を動的に選択します。",
+        "category": "高度なSQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "照合順序（Collation）は、ソート順序にのみ影響し、文字列の比較（`=`）には影響しない。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "照合順序は文字列の比較ルール（大文字小文字を区別するかどうかなど）も定義するため、`WHERE` 句での比較結果にも影響します。",
+        "category": "ひっかけ",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`TRIM()` 関数は、文字列の先頭、末尾、そして「中間」にある空白文字をすべて取り除く。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "`TRIM()` は文字列の「先頭と末尾」の空白のみを取り除きます。中間にある空白（例: `'Hello World'` の間のスペース）はそのまま残ります。",
+        "category": "ひっかけ",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "ウィンドウ関数の `PARTITION BY` 句は、`GROUP BY` 句と比べてどのような役割を果たしますか？",
+        "choice_a": "結果セットの行をグループに集約し、行数を減らす",
+        "choice_b": "計算対象となる行の範囲（窓）をグループに分割するが、行数は減らさない",
+        "choice_c": "グループ内の行を並べ替える",
+        "choice_d": "グループ化された結果をフィルタリングする",
+        "correct_answer": "b",
+        "explanation": "`PARTITION BY` は、ウィンドウ関数の計算範囲を区切るためのもので、`GROUP BY` のように元の行を集約することはありません。これが両者の大きな違いです。",
+        "category": "高度なSQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`UNION` と `UNION ALL` の主な違いは何ですか？",
+        "choice_a": "パフォーマンスの違い",
+        "choice_b": "結合できるテーブルの数の違い",
+        "choice_c": "重複行を結果に含めるかどうかの違い",
+        "choice_d": "構文上の違いだけで、機能は同じ",
+        "correct_answer": "c",
+        "explanation": "`UNION` は重複行を除外しますが、`UNION ALL` は重複行をそのまま含めます。重複排除の必要がない場合、`UNION ALL` の方が高速です。",
+        "category": "集合演算子",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLにおいて、`NULL` 値に関する比較で `True` を返す式はどれですか？",
+        "choice_a": "NULL = NULL",
+        "choice_b": "NULL <> NULL",
+        "choice_c": "NULL IS NULL",
+        "choice_d": "NOT (NULL = NULL)",
+        "correct_answer": "c",
+        "explanation": "`NULL` との比較には、`IS NULL` または `IS NOT NULL` を使います。`=` や `<>` などの比較演算子を使った `NULL` との比較は、常に `UNKNOWN` (多くの場合は `False` のように扱われる) となります。",
+        "category": "基本構文",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "データベースシステムによって、テーブル名や列名の大文字と小文字の扱いが異なる主な理由は何ですか？",
+        "choice_a": "SQL標準で厳密に定められていないから",
+        "choice_b": "パフォーマンス上の理由から",
+        "choice_c": "基盤となるオペレーティングシステムのファイルシステムに依存することがあるから",
+        "choice_d": "bとcの両方",
+        "correct_answer": "c",
+        "explanation": "例えば、Windowsのファイルシステムは通常、大文字と小文字を区別しないため、MySQL on Windowsもデフォルトでは区別しません。一方、Linuxは区別するため、MySQL on Linuxもデフォルトで区別します。",
+        "category": "基本構文",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "トランザクションの分離レベルで最も厳密な（一貫性が高いが同時実行性が低い）レベルはどれですか？",
+        "choice_a": "READ UNCOMMITTED",
+        "choice_b": "READ COMMITTED",
+        "choice_c": "REPEATABLE READ",
+        "choice_d": "SERIALIZABLE",
+        "correct_answer": "d",
+        "explanation": "`SERIALIZABLE` は、トランザクションが一つずつ順番に実行されるのと等価な結果を保証し、ダーティリード、ノンリピータブルリード、ファントムリードといった問題をすべて防ぎます。",
+        "category": "TCL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "ビューの定義を削除するが、ビューが参照している元のテーブルには影響を与えないSQL文は何ですか？",
+        "choice_a": "DELETE VIEW",
+        "choice_b": "REMOVE VIEW",
+        "choice_c": "DROP VIEW",
+        "choice_d": "ALTER VIEW",
+        "correct_answer": "c",
+        "explanation": "`DROP VIEW` はビューの定義のみを削除します。元のテーブルのデータや構造は変更されません。",
+        "category": "DDL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`LIKE` 演算子で、`%` や `_` の文字自体を検索したい場合に使用する句は何ですか？",
+        "choice_a": "ESCAPE",
+        "choice_b": "LITERAL",
+        "choice_c": "RAW",
+        "choice_d": "NO_WILDCARD",
+        "correct_answer": "a",
+        "explanation": "`LIKE '... \\% ...' ESCAPE '\\'` のように、エスケープ文字を定義して、その直後のワイルドカード文字を通常の文字として扱わせることができます。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "外部キー制約で `ON DELETE CASCADE` を設定すると、どのような動作をしますか？",
+        "choice_a": "親レコードの削除を禁止する",
+        "choice_b": "親レコードが削除されたら、関連する子レコードの外部キー列をNULLにする",
+        "choice_c": "親レコードが削除されたら、関連する子レコードも自動的に削除する",
+        "choice_d": "親レコードが削除されたら、関連する子レコードの外部キー列にデフォルト値を設定する",
+        "correct_answer": "c",
+        "explanation": "`ON DELETE CASCADE` は、参照整合性を保つための強力なオプションですが、意図しない大量のデータ削除を引き起こす可能性もあるため、注意して使用する必要があります。",
+        "category": "制約",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`FROM table1, table2` という古い形式の結合構文は、どの `JOIN` と等価ですか？",
+        "choice_a": "INNER JOIN",
+        "choice_b": "LEFT JOIN",
+        "choice_c": "FULL OUTER JOIN",
+        "choice_d": "CROSS JOIN",
+        "correct_answer": "d",
+        "explanation": "この構文は、両テーブルのすべての行の組み合わせ（デカルト積）を生成する `CROSS JOIN` と同じです。通常は `WHERE` 句で結合条件を指定して、実質的な `INNER JOIN` として使用されます。",
+        "category": "JOIN",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "サブクエリが返す複数の値の「すべて」と条件が一致する場合に `True` を返す演算子はどれですか？",
+        "choice_a": "ANY",
+        "choice_b": "ALL",
+        "choice_c": "IN",
+        "choice_d": "EXISTS",
+        "correct_answer": "b",
+        "explanation": "`ALL` 演算子は、`> ALL (サブクエリ)` のように使い、サブクエリが返す全ての値よりも大きい、といった条件を表現します。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "データベースごとに方言（独自拡張）が最も多いSQLの機能分野はどれですか？",
+        "choice_a": "基本的なSELECT, INSERT, UPDATE, DELETE文",
+        "choice_b": "データ型、組み込み関数（特に日付や文字列）",
+        "choice_c": "トランザクション制御（BEGIN, COMMIT, ROLLBACK）",
+        "choice_d": "主キー、外部キー制約",
+        "correct_answer": "b",
+        "explanation": "基本的なCRUD操作や制約は標準化が進んでいますが、具体的なデータ型や便利な関数については、各データベースベンダーが独自に拡張している部分が多く、移植性の問題になりやすいです。",
+        "category": "関数",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "インデックスが設定されている列を更新するコストが、インデックスがない列よりも高いのはなぜですか？",
+        "choice_a": "トランザクションログが増えるから",
+        "choice_b": "テーブルがロックされる時間が長くなるから",
+        "choice_c": "テーブル本体のデータに加えて、インデックスのデータ構造も更新する必要があるから",
+        "choice_d": "CPUキャッシュの効率が下がるから",
+        "correct_answer": "c",
+        "explanation": "データが更新されると、それに対応するインデックス内のキーの順序やポインタも維持する必要があるため、追加の書き込みコストが発生します。",
+        "category": "DDL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`BETWEEN` 演算子の範囲指定は、境界値を含みますか？",
+        "choice_a": "常に含みます",
+        "choice_b": "常に含みません",
+        "choice_c": "データベースの設定によります",
+        "choice_d": "文字列の場合は含み、数値の場合は含みません",
+        "correct_answer": "a",
+        "explanation": "`BETWEEN A AND B` は、`>= A AND <= B` と等価な閉区間として扱われます。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "組織階層や部品表のような階層構造データを扱うのに適した、`WITH` 句を使った高度なSQL機能は何ですか？",
+        "choice_a": "ウィンドウ関数",
+        "choice_b": "相関サブクエリ",
+        "choice_c": "再帰共通テーブル式 (Recursive CTE)",
+        "choice_d": "ピボット",
+        "correct_answer": "c",
+        "explanation": "再帰CTEは、`WITH RECURSIVE` 構文を使い、初期メンバーと、それに続く再帰的メンバーを `UNION ALL` で結合することで、階層をたどるクエリを記述できます。",
+        "category": "高度なSQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`AVG(DISTINCT price)` はどのような値を計算しますか？",
+        "choice_a": "`price` 列のすべての値の平均",
+        "choice_b": "`price` 列の `NULL` を除いた平均",
+        "choice_c": "`price` 列の重複する値を除外した上での平均",
+        "choice_d": "構文エラーになる",
+        "correct_answer": "c",
+        "explanation": "集計関数の中で `DISTINCT` を使うことで、集計対象を一意な値に限定することができます。",
+        "category": "集計関数",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLにおいて `HAVING` 句が使われるのは、どのような句の後ですか？",
+        "choice_a": "SELECT",
+        "choice_b": "WHERE",
+        "choice_c": "FROM",
+        "choice_d": "GROUP BY",
+        "correct_answer": "d",
+        "explanation": "`HAVING` 句は、`GROUP BY` によって作成されたグループに対してフィルタリングを行うため、必ず `GROUP BY` 句の後に記述されます。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`UNION ALL` が `UNION` よりも高速な主な理由は何ですか？",
+        "choice_a": "インデックスをより効率的に使うから",
+        "choice_b": "結果セットから重複行を除外する処理を行わないから",
+        "choice_c": "より少ないメモリしか使わないから",
+        "choice_d": "並列で実行されるから",
+        "correct_answer": "b",
+        "explanation": "重複を除外するためには、結果セットをソートしたりハッシュしたりする内部的な処理が必要になります。`UNION ALL` はその処理を省略するため、高速になります。",
+        "category": "集合演算子",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "データベースにおける「カーディナリティ」とは、具体的に何を指しますか？",
+        "choice_a": "テーブルの総行数",
+        "choice_b": "テーブルの列数",
+        "choice_c": "ある列に含まれる一意な値の数",
+        "choice_d": "テーブル間のリレーションシップの数",
+        "correct_answer": "c",
+        "explanation": "カーディナリティは、クエリオプティマイザが最適な実行計画を選択する際の重要な統計情報となります。",
+        "category": "データベース設計",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`TRUNCATE` と `DELETE` の違いとして正しくないものはどれですか？",
+        "choice_a": "`TRUNCATE` は `WHERE` 句を使えないが、`DELETE` は使える",
+        "choice_b": "`TRUNCATE` は通常ロールバックできないが、`DELETE` はできる",
+        "choice_c": "`TRUNCATE` は行ごとのトリガーを起動しないが、`DELETE` はする",
+        "choice_d": "`TRUNCATE` はテーブル構造を削除し、`DELETE` はデータを削除する",
+        "correct_answer": "d",
+        "explanation": "どちらもテーブルから「データ（行）」を削除します。テーブル構造ごと削除するのは `DROP TABLE` です。",
+        "category": "DML",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `FLOAT` と `DECIMAL` の主な違いは何ですか？",
+        "choice_a": "`FLOAT` は整数、`DECIMAL` は小数",
+        "choice_b": "`FLOAT` は近似値、`DECIMAL` は正確な値",
+        "choice_c": "`FLOAT` は正の数のみ、`DECIMAL` は負の数も扱える",
+        "choice_d": "`FLOAT` はより大きな値を格納できる",
+        "correct_answer": "b",
+        "explanation": "`FLOAT` は2進数で数値を表現するため高速ですが丸め誤差が発生する可能性があります。`DECIMAL` は10進数として値を保持するため、金融計算などの正確性が求められる場面で使われます。",
+        "category": "データ型",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `CASE` 式で、どの `WHEN` 条件にも一致しなかった場合に `ELSE` 句を省略すると、何が返されますか？",
+        "choice_a": "エラー",
+        "choice_b": "0",
+        "choice_c": "空文字列",
+        "choice_d": "NULL",
+        "correct_answer": "d",
+        "explanation": "`ELSE` 句はオプションであり、省略した場合はデフォルトで `NULL` が返されます。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`ORDER BY` 句で、複数の列をソートキーとして指定した場合、どのように並べ替えられますか？",
+        "choice_a": "すべての列の値を総合的に評価して並べ替える",
+        "choice_b": "指定した最後の列だけで並べ替える",
+        "choice_c": "最初に指定した列で並べ替え、値が同じ場合は次に指定した列で並べ替える",
+        "choice_d": "列をランダムに選んで並べ替える",
+        "correct_answer": "c",
+        "explanation": "`ORDER BY department, salary DESC` のように、複数のキーを指定することで、より詳細な順序で結果をソートできます。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `NOT` 演算子は、`WHERE NOT (age > 20)` のように条件式全体を否定するために使えますか？",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "`NOT` は `LIKE`, `IN`, `NULL` だけでなく、括弧で囲んだ複雑な条件式全体を否定するためにも使用できます。",
+        "category": "演算子",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "テーブルの列に `AUTO_INCREMENT` (MySQL) や `SERIAL` (PostgreSQL) を設定する主な目的は何ですか？",
+        "choice_a": "データの挿入順序を保証するため",
+        "choice_b": "行が挿入されるたびに、一意な連番を自動的に生成するため",
+        "choice_c": "ストレージ容量を節約するため",
+        "choice_d": "検索を高速化するため",
+        "correct_answer": "b",
+        "explanation": "これは主キー列に設定することが多く、手動で一意なIDを管理する手間を省き、重複キーエラーを防ぎます。",
+        "category": "DDL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLで3つ以上のテーブルを `JOIN` することは可能ですか？",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "`FROM A JOIN B ON ... JOIN C ON ...` のように `JOIN` 句を連結させることで、複数のテーブルを一度に結合できます。",
+        "category": "JOIN",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`GROUP BY` 句で列の位置番号（例: `GROUP BY 1`）を指定する書き方が非推奨とされる主な理由は何ですか？",
+        "choice_a": "パフォーマンスが悪いから",
+        "choice_b": "`SELECT` 句の列の順序を変更した際に、クエリの意味が変わってしまい、バグの原因になりやすいから",
+        "choice_c": "すべてのデータベースでサポートされていないから",
+        "choice_d": "インデックスが使われなくなるから",
+        "correct_answer": "b",
+        "explanation": "列名を明示することで、クエリの保守性や可読性が向上し、意図しない動作を防ぐことができます。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`UPDATE users SET name = 'Pico', age = 30 WHERE id = 1` のように、`UPDATE` 文で複数の列を一度に更新することは可能ですか？",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "`SET` 句にカンマで区切って複数の `列 = 値` のペアを記述することで、一度に複数の列を更新できます。",
+        "category": "DML",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`INSERT INTO users (id, name) VALUES (1, 'Pico'), (2, 'Jiro')` のように、`INSERT` 文で複数の行を一度に挿入することは可能ですか？",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "値のタプルをカンマで区切ることで、効率的に複数行を挿入できます。これは標準SQLの機能です。",
+        "category": "DML",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "データウェアハウス（DWH）でよく使われるスタースキーマとは、どのようなデータモデルですか？",
+        "choice_a": "すべてのデータを一つの巨大なテーブルにまとめたモデル",
+        "choice_b": "正規化を極限まで進めた、多数の小さなテーブルからなるモデル",
+        "choice_c": "一つのファクトテーブル（事実データ）と、それを取り囲む複数のディメンションテーブル（分析の切り口）からなるモデル",
+        "choice_d": "グラフ構造を持つデータを表現するためのモデル",
+        "correct_answer": "c",
+        "explanation": "スタースキーマはその形状が星のように見えることから名付けられました。分析クエリがシンプルで高速になるように設計されています。",
+        "category": "データベースの種類",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLは、構造化問い合わせ言語（Structured Query Language）の略である。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "その通りです。リレーショナルデータベースを操作するための標準的な言語です。",
+        "category": "基本構文",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `||` 演算子は、多くのデータベースで文字列の連結を行うために使われる。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "これは標準SQLで定義されています。MySQLではデフォルトでは使えず `CONCAT()` を、SQL Serverでは `+` を使います。",
+        "category": "演算子",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`SELECT * FROM users` の `*` は、`users` テーブルの主キー列のみを意味する。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "`*` (アスタリスク) は、そのテーブルに定義されている「すべての列」を意味します。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `CREATE VIEW` 文で作成したビューは、削除するまで永続的にデータベースに保存される。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "ビューはテーブルと同様にデータベースオブジェクトとして保存され、`DROP VIEW` 文で削除できます。",
+        "category": "DDL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `HAVING` 句は、集計関数を含まない条件式を記述することができる。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "技術的には可能ですが、集計関数を含まない条件は `WHERE` 句でフィルタリングする方が、グループ化の前に行われるため効率的です。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `BLOB` (Binary Large Object) データ型は、画像や音声などのバイナリデータを格納するために使用する。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "大量のテキストデータを格納する `CLOB` (Character Large Object) と対比されます。",
+        "category": "データ型",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "外部キーの値として `NULL` を設定することは、常に許可されている。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "外部キー列に `NOT NULL` 制約が付いていなければ `NULL` を設定できます。これは「まだ関連がない」状態を表すのに使われます。",
+        "category": "制約",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `DELETE` 文は、削除した行数を返す。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "`DELETE` 文自体は値を返しません。多くのデータベースAPIでは、コマンド実行後に影響を受けた行数を取得する別の方法が提供されています。",
+        "category": "DML",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`SELECT COUNT(column_name)` は、指定した列の `NULL` 値を含めて行数を数える。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "`COUNT(column_name)` は、その列の値が `NULL` でない行の数を数えます。`NULL` を含めてすべての行数を数えたい場合は `COUNT(*)` を使います。",
+        "category": "集計関数",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`ROLLBACK` コマンドは、直前の `COMMIT` までに行われたすべての変更を取り消す。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "`ROLLBACK` は、トランザクションの「開始点」（`BEGIN` など）までに行われた変更を取り消します。一度 `COMMIT` された変更は取り消せません。",
+        "category": "TCL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `ORDER BY` 句では、`SELECT` 句で指定していない列も並べ替えのキーとして使用できる。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "`FROM` 句で指定したテーブルに存在する列であれば、`SELECT` 句で結果に含めていなくても、並べ替えの基準として使用することができます。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "ACID特性の「I」は独立性（Isolation）を表し、複数のトランザクションが互いに干渉しないことを保証する。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "これにより、あたかも各トランザクションがシステム上で単独で実行されているかのように見えます。",
+        "category": "TCL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`DROP INDEX` はインデックスを削除し、`DROP TABLE` はテーブルを削除する。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "どちらもDDL（データ定義言語）に分類されるコマンドです。",
+        "category": "DDL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `EXCEPT` と `MINUS` は、同じ差集合の演算を行うキーワードである。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "標準SQLでは `EXCEPT` が定義されていますが、Oracleなど一部のデータベースでは `MINUS` というキーワードが使われます。",
+        "category": "集合演算子",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `AS` キーワードは、エイリアスを付ける際に常に省略可能である。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "多くのデータベースでは、`SELECT column_name alias` のように列のエイリアスでは省略可能ですが、`FROM table_name alias` のようにテーブルのエイリアスでは省略できない（または推奨されない）ことが多いです。",
+        "category": "基本構文",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `DEFAULT` 値は、定数だけでなく、`CURRENT_TIMESTAMP` のような関数も指定できる。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "これにより、行が挿入された時刻を自動的に記録する、といった動的なデフォルト値を設定できます。",
+        "category": "制約",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLで `WHERE column = ''` と `WHERE column IS NULL` は同じ意味である。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "`''` は長さが0の文字列という「値」ですが、`NULL` は「値が存在しない」という状態であり、これらは明確に区別されます。（Oracleでは例外的に同じと扱われます）",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `ALTER TABLE ... RENAME TO ...` は、テーブルの名前を変更する。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "テーブル名を変更するための標準的なDDLコマンドです。",
+        "category": "DDL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `FETCH` 句は、`OFFSET` 句と組み合わせて、結果セットの特定の範囲の行を取得するために使用する。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "`OFFSET 10 ROWS FETCH NEXT 5 ROWS ONLY` は、11行目から15行目までの5行を取得します。これは `LIMIT` / `OFFSET` の標準SQL版です。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `BOOLEAN` (または `BOOL`) データ型は、`TRUE`, `FALSE`, `UNKNOWN` の3つの値を取ることができる。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "SQLの論理体系は、`NULL` の存在により三値論理に基づいています。`UNKNOWN` は `NULL` との比較の結果として生じます。",
+        "category": "データ型",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `REVOKE` 文は、ユーザーに与えられた権限を取り消すために使用する。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "`GRANT` で権限を与え、`REVOKE` で権限を剥奪します。これらはDCL（データ制御言語）です。",
+        "category": "DCL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `JOIN` は、常に2つのテーブルを結合する。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "`JOIN` 句を連結させることで、3つ以上のテーブルを一度の `SELECT` 文で結合することができます。",
+        "category": "JOIN",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `CURRENT_USER` は、現在データベースに接続しているユーザーの名前を返す関数である。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "監査ログなどで、誰が操作を行ったかを記録するのに使われます。",
+        "category": "関数",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "すべてのリレーショナルデータベースは、SQLを唯一の問い合わせ言語として使用する。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "SQLがデファクトスタンダードですが、一部のデータベースは独自の問い合わせ言語もサポートしています。",
+        "category": "基本構文",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`GROUP BY`句でグループ化された結果に対して、さらに細かいグループに分けることはできない。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "`GROUP BY ROLLUP`や`GROUP BY CUBE`といった拡張機能を使うと、小計や総計を含む階層的な集計結果を一度に得ることができます。",
+        "category": "高度なSQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`ON DELETE SET NULL` は、外部キー制約で、参照先の親レコードが削除された場合に、参照元の外部キー列の値を `NULL` に設定する動作を定義する。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "これにより、親レコードがなくなっても子レコード自体は残し、「関連先がなくなった」状態としてデータを保持できます。",
+        "category": "制約",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `THEN` は `CASE` 式の中でのみ使われるキーワードである。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "`WHEN (条件) THEN (結果)` の形式で、条件が満たされた場合に返す値を指定します。",
+        "category": "DQL",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLの `||` 演算子は、`OR` と同じ論理和を意味する。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "`||` は多くのデータベースで文字列連結を意味します。論理和は `OR` キーワードです。",
+        "category": "演算子",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLは手続き型言語である。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "SQLは主に宣言型言語です。つまり、「何をするか(What)」を記述し、「どのようにするか(How)」はデータベース管理システムが決定します。ただし、ストアドプロシージャなどでは手続き的な記述も可能です。",
+        "category": "基本構文",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "SQLで、`INTEGER` 型の列と `FLOAT` 型の列を足し算すると、結果は `INTEGER` 型になる。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "異なる数値型を演算する場合、通常はより表現範囲の広い（精度の高い）型に暗黙的に変換されます。この場合、結果は `FLOAT` またはそれに類する型になります。",
+        "category": "データ型",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "ハッシュベースのメッセージ認証コード（HMAC）を計算し、メッセージの完全性と認証の両方を検証するための標準ライブラリモジュールは何ですか？",
+        "choice_a": "hashlib",
+        "choice_b": "hmac",
+        "choice_c": "secrets",
+        "choice_d": "keychain",
+        "correct_answer": "b",
+        "explanation": "HMACは、通常のハッシュ関数に加えて共有された秘密鍵を使用します。これにより、単なる改ざん検知だけでなく、メッセージが正しい送信者から送られたものであること（認証）も確認できます。",
+        "category": "モジュール",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`itertools.combinations('ABC', 2)` が生成するすべての組み合わせを、タプルのリストとして答えてください。",
+        "choice_a": "[('A', 'B'), ('B', 'A'), ('A', 'C'), ('C', 'A'), ('B', 'C'), ('C', 'B')]",
+        "choice_b": "[('A', 'B')]",
+        "choice_c": "[('A', 'B'), ('A', 'C'), ('B', 'C')]",
+        "choice_d": "[('A', 'A'), ('B', 'B'), ('C', 'C')]",
+        "correct_answer": "c",
+        "explanation": "`combinations(iterable, r)` は、`iterable` から長さ `r` のすべての組み合わせ（順序を考慮しない）を、重複なく辞書順で生成します。",
+        "category": "モジュール",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "コンテキスト管理プロトコルにおいて、`__exit__` メソッドが `True` を返すと、`with` ブロック内で発生した例外はどうなりますか？",
+        "choice_a": "抑制され、`with`文の外には伝播しない",
+        "choice_b": "再度送出される",
+        "choice_c": "`finally`ブロックに渡される",
+        "choice_d": "プログラムが終了する",
+        "correct_answer": "a",
+        "explanation": "`__exit__` メソッドが `True` を返すと、例外は捕捉済みと見なされ、`with` 文の外には伝播しません。`False` または `None` を返すと、例外は外に伝播します。",
+        "category": "言語仕様",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "Python 3.9で導入された型ヒント `list[int]` は、それ以前のバージョンでは `typing` モジュールを使ってどのように書く必要がありましたか？",
+        "choice_a": "List(int)",
+        "choice_b": "List<int>",
+        "choice_c": "List[int]",
+        "choice_d": "list(int)",
+        "correct_answer": "c",
+        "explanation": "Python 3.9より前のバージョンでは、`from typing import List` のようにして、大文字で始まる対応する型をインポートする必要がありました (`List[int]`)。",
+        "category": "型ヒント",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "非同期処理において、`asyncio.sleep(1)` というコルーチンを `await` する主な目的は何ですか？",
+        "choice_a": "CPUを1秒間休ませて冷却するため",
+        "choice_b": "プログラム全体を1秒間ブロックするため",
+        "choice_c": "1秒間、現在のタスクを非ブロッキングで一時停止し、その間にイベントループが他のタスクを実行できるように制御を譲るため",
+        "choice_d": "次のネットワークパケットが到着するまで待機するため",
+        "correct_answer": "c",
+        "explanation": "`asyncio.sleep()` は `time.sleep()` の非同期版です。これを使うことで、ポーリング（定期的なチェック）のような処理を、他のタスクの実行を妨げることなく効率的に実装できます。",
+        "category": "非同期処理",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "Pythonの `turtle` モジュールは何のために使われますか？",
+        "choice_a": "ゲームの物理演算をシミュレートする",
+        "choice_b": "プログラムの実行速度を計測する",
+        "choice_c": "初心者向けのプログラミング教育ツールとして、画面上のタートル（カーソル）を動かして図形を描画するグラフィックス機能を提供する",
+        "choice_d": "ウェブサイトの構造を解析する",
+        "correct_answer": "c",
+        "explanation": "`turtle` グラフィックスは、プログラミングの基本的な概念（ループ、条件分岐、関数など）を視覚的に楽しく学ぶための、シンプルで直感的な方法を提供します。",
+        "category": "モジュール",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "Pandasの `DataFrame.merge()` と `DataFrame.join()` の関係性を最もよく説明しているのはどれですか？",
+        "choice_a": "これらは完全に同じ機能を持つ別名である",
+        "choice_b": "`merge` は列に基づいて、`join` は行に基づいて結合する",
+        "choice_c": "`join` はインデックスに基づいて結合するための便利なメソッドであり、内部的には `merge` を呼び出している",
+        "choice_d": "`join` は内部結合のみ、`merge` は外部結合もサポートしている",
+        "correct_answer": "c",
+        "explanation": "`.join()` は、一方または両方のDataFrameのインデックスをキーとして結合する場合のショートカットです。より複雑な結合（列とインデックス、複数の列キーなど）を行いたい場合は、より汎用的な `.merge()` を使用します。",
+        "category": "Pandas",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`memoryview` オブジェクトに対してスライス操作を行った場合、どのような結果になりますか？",
+        "choice_a": "元のデータのコピーが新しいバイト列として返される",
+        "choice_b": "元のデータと同じメモリ領域を指すが、異なる範囲を示す新しい `memoryview` オブジェクトが返される",
+        "choice_c": "スライス操作はサポートされていない",
+        "choice_d": "元のオブジェクトが変更される",
+        "correct_answer": "b",
+        "explanation": "`memoryview` のスライスは、データのコピーを一切行わない「ゼロコピースライス」です。これにより、巨大なバイナリデータの一部を非常に効率的に扱うことができます。",
+        "category": "データ型",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "デコレータをクラスとして実装する場合、そのクラスはどの特殊メソッドを実装する必要がありますか？",
+        "choice_a": "`__init__` と `__call__`",
+        "choice_b": "`__decorate__`",
+        "choice_c": "`__wrap__`",
+        "choice_d": "`__new__` と `__enter__`",
+        "correct_answer": "a",
+        "explanation": "`__init__` はデコレート対象の関数を受け取って保存し、`__call__` はデコレートされた関数が呼び出されたときに実行されるロジック（ラッパー）を実装します。状態を持つデコレータを実装する場合にクラスベースが便利なことがあります。",
+        "category": "クラス",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`locale` モジュールは何のために使われますか？",
+        "choice_a": "プログラムのソースコードのエンコーディングを変換する",
+        "choice_b": "アプリケーションの言語を翻訳する（国際化）",
+        "choice_c": "通貨、数値の桁区切り、日付/時刻の書式など、特定の国や地域（ロケール）の文化的な慣習に合わせてプログラムの振る舞いを設定する",
+        "choice_d": "ユーザーの地理的な位置情報を取得する",
+        "correct_answer": "c",
+        "explanation": "`locale.setlocale(locale.LC_ALL, '')` のように設定することで、OSの環境設定に基づいた書式設定が有効になります。",
+        "category": "モジュール",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "組み込み関数 `callable(object)` は何をチェックしますか？",
+        "choice_a": "`object` がクラスのインスタンスであるかどうか",
+        "choice_b": "`object` が `()` を付けて呼び出すことができる（関数、メソッド、`__call__`を持つクラスインスタンスなど）かどうか",
+        "choice_c": "`object` がメモリ上に確保されているかどうか",
+        "choice_d": "`object` がミュータブルであるかどうか",
+        "correct_answer": "b",
+        "explanation": "この関数は、オブジェクトが「呼び出し可能」である場合に `True` を返します。これにより、オブジェクトが関数のように振る舞えるかどうかを安全に判定できます。",
+        "category": "組み込み関数",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "正規表現の `re.search()` と `re.match()` の戻り値が `None` ではなかった場合、そのオブジェクト（マッチオブジェクト）のブール値としての評価はどうなりますか？",
+        "choice_a": "常に `True`",
+        "choice_b": "常に `False`",
+        "choice_c": "マッチした文字列の長さによる",
+        "choice_d": "マッチオブジェクトはブール値評価できない",
+        "correct_answer": "a",
+        "explanation": "マッチオブジェクトは、マッチが成功したことを示す「真（truthy）」の値です。そのため、`if re.search(pattern, string):` のように、マッチが成功したかどうかを直接 `if` 文の条件として使うことができます。",
+        "category": "正規表現",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "Pythonの `math.nan` は何を表しますか？",
+        "choice_a": "負の無限大",
+        "choice_b": "ゼロ",
+        "choice_c": "非数（Not a Number）、例えば `0/0` のような未定義の演算結果を表す浮動小数点数値",
+        "choice_d": "`None` の数値版",
+        "correct_answer": "c",
+        "explanation": "`NaN` は、それ自身を含め、どの数値と比較しても等しくならない (`nan == nan` は `False`) という特殊な性質を持ちます。値が `NaN` かどうかを調べるには `math.isnan()` を使います。",
+        "category": "データ型",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "標準ライブラリ `ctypes` の主な用途は何ですか？",
+        "choice_a": "C言語のソースコードをPythonからコンパイルする",
+        "choice_b": "Pythonのデータ型をチェックし、強制する",
+        "choice_c": "PythonからC言語でコンパイルされた共有ライブラリ（DLL, .so）の関数を直接呼び出すための外部関数インターフェースを提供する",
+        "choice_d": "型ヒントをランタイムで強制する",
+        "correct_answer": "c",
+        "explanation": "`ctypes` を使うと、Pythonコード内でC言語のデータ型を扱うことができ、既存のCライブラリをラップしてPythonから利用することが可能になります。",
+        "category": "モジュール",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "リスト `x = [1, 2, 3]` があるとき、`y = x[:]` という操作は何をしますか？",
+        "choice_a": "`y` は `x` と同じリストオブジェクトへの参照になる",
+        "choice_b": "`y` は `x` のすべての要素を含む、新しい（ただし浅い）コピーになる",
+        "choice_c": "`y` は空のリストになる",
+        "choice_d": "構文エラーである",
+        "correct_answer": "b",
+        "explanation": "フルスライス `[:]` は、リストのシャローコピー（浅いコピー）を作成するための一般的なイディオムです。`y = x.copy()` と同じです。",
+        "category": "データ構造",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`typing.TypedDict` を使う主な目的は何ですか？",
+        "choice_a": "キーと値の型がすべて同じである辞書を定義する",
+        "choice_b": "キーが文字列リテラルで、それぞれのキーに対応する値の型が固定されている辞書（構造体のような）の型を静的型チェッカに伝えるため",
+        "choice_c": "ランタイムでキーと値の型を強制する辞書を作成する",
+        "choice_d": "キーがソートされた状態に保たれる辞書を定義する",
+        "correct_answer": "b",
+        "explanation": "`TypedDict` を使うと、`{'name': str, 'age': int}` のような、特定のキーに特定の型の値が期待される辞書の「スキーマ」を定義できます。",
+        "category": "型ヒント",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "ジェネレータ関数内で `return` 文が使われた場合、どのような動作をしますか？",
+        "choice_a": "`yield` と同じように、値を返して一時停止する",
+        "choice_b": "ジェネレータの実行を終了させ、`StopIteration` 例外を送出する。`return` に値が指定されていれば、それが例外の `value` 属性に設定される",
+        "choice_c": "構文エラーとなる",
+        "choice_d": "ジェネレータを最初の状態にリセットする",
+        "correct_answer": "b",
+        "explanation": "`return` はジェネレータの終了を示します。`yield from` 構文など、より高度なジェネレータの使い方では、この `return` 値をサブジェネレータからの結果として受け取ることができます。",
+        "category": "関数",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "NumPyにおいて、`np.save('data.npy', arr)` と `np.savetxt('data.txt', arr)` の主な違いは何ですか？",
+        "choice_a": "`np.save` は圧縮し、`np.savetxt` はしない",
+        "choice_b": "`np.save` は配列を効率的なバイナリ形式（.npy）で保存し、`np.savetxt` は人間が読めるテキスト形式で保存する",
+        "choice_c": "`np.save` は1次元配列のみ、`np.savetxt` は多次元配列を保存できる",
+        "choice_d": "`np.save` は高速、`np.savetxt` は低速だが、より多くのデータ型をサポートする",
+        "correct_answer": "b",
+        "explanation": "`.npy` 形式は、配列の形状、データ型などの情報を保持したまま、高速かつ省スペースでディスクに保存・読み込みができます。",
+        "category": "NumPy",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`concurrent.futures` モジュールにある `ThreadPoolExecutor` と `ProcessPoolExecutor` の主な使い分けの基準は何ですか？",
+        "choice_a": "スレッドプールはWindows、プロセスプールはLinux/macOSで使う",
+        "choice_b": "処理がI/Oバウンドの場合は `ThreadPoolExecutor` が、CPUバウンドの場合は `ProcessPoolExecutor` が適している",
+        "choice_c": "スレッドプールは関数、プロセスプールはクラスメソッドの実行に使う",
+        "choice_d": "スレッドプールは短期的なタスク、プロセスプールは長期的なタスクに使う",
+        "correct_answer": "b",
+        "explanation": "PythonのGILのため、`ThreadPoolExecutor` はCPUバウンドな処理を並列化できませんが、I/O待ちの間に効率化できます。一方、`ProcessPoolExecutor` はGILの制約を受けず、複数のCPUコアを活用できます。",
+        "category": "モジュール",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "Pythonの `global` キーワードが宣言する変数のスコープはどれですか？",
+        "choice_a": "現在のクラスのスコープ",
+        "choice_b": "現在の関数のスコープ",
+        "choice_c": "現在のモジュールのトップレベルスコープ",
+        "choice_d": "Pythonインタプリタ全体の組み込みスコープ",
+        "correct_answer": "c",
+        "explanation": "`global` は、関数内で代入する際に、その変数がローカル変数ではなく、モジュールのグローバルスコープに属するものであることを伝えます。",
+        "category": "スコープ",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "標準ライブラリの `difflib` モジュールの主な用途は何ですか？",
+        "choice_a": "2つの数値の差を計算する",
+        "choice_b": "2つのシーケンス（特にテキストの行リスト）間の差分（diff）を計算し、比較結果を生成する",
+        "choice_c": "異なるデータ型間の変換を行う",
+        "choice_d": "ファイルのパーミッションの違いを比較する",
+        "correct_answer": "b",
+        "explanation": "`difflib` は、テキストファイルのバージョン管理システム（git diffなど）で見られるような、追加・削除・変更された行を示す差分を生成するのに便利です。",
+        "category": "モジュール",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`x = {1, 2, 3}` と `y = {3, 4, 5}` という2つの集合があるとき、`x.symmetric_difference(y)` または `x ^ y` の結果はどうなりますか？",
+        "choice_a": "{3}",
+        "choice_b": "{1, 2, 4, 5}",
+        "choice_c": "{1, 2, 3, 4, 5}",
+        "choice_d": "{1, 2}",
+        "correct_answer": "b",
+        "explanation": "対称差は、どちらか一方の集合にのみ存在する要素の集合を計算します。",
+        "category": "データ構造",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "Pythonの `exec(object)` 組み込み関数に関する説明として、最も正確なものはどれですか？",
+        "choice_a": "文字列を式として評価し、結果を返す",
+        "choice_b": "Pythonのソースコードを文字列またはコードオブジェクトとして受け取り、動的に文（ステートメント）として実行する",
+        "choice_c": "外部コマンドを実行する",
+        "choice_d": "関数の実行を終了する",
+        "correct_answer": "b",
+        "explanation": "`exec()` は `eval()` と異なり、値を返しません。代入文やループなど、複数のステートメントを含むコードブロックを実行できます。",
+        "category": "組み込み関数",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`asyncio` において、`asyncio.run_in_executor()` を使う主な目的は何ですか？",
+        "choice_a": "コルーチンを別のイベントループで実行するため",
+        "choice_b": "CPUバウンドな処理や、ブロッキングI/O処理を、別のスレッドプールで実行し、イベントループのブロックを防ぐため",
+        "choice_c": "タスクの実行を将来の特定の時刻にスケジュールするため",
+        "choice_d": "複数のコルーチンの実行結果をまとめるため",
+        "correct_answer": "b",
+        "explanation": "`run_in_executor()` は、時間がかかる同期的な処理を非同期コードから安全に呼び出すための橋渡しとして機能します。",
+        "category": "非同期処理",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`array` モジュールが提供する `array.array` オブジェクトは、Pythonのリストと比較してどのような主な特徴がありますか？",
+        "choice_a": "異なるデータ型の要素を混在させることができる",
+        "choice_b": "要素の追加や削除がより高速である",
+        "choice_c": "すべての要素が同じ型でなければならず、その分メモリ効率が良い",
+        "choice_d": "ネストした配列（多次元配列）を直接サポートしている",
+        "correct_answer": "c",
+        "explanation": "`array.array` は、C言語の配列のように、特定の型の値をコンパクトに格納するためのものです。",
+        "category": "モジュール",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "クラスのインスタンスが `a[key] = value` のようなアイテム代入をサポートするために、そのクラスに実装すべき特殊メソッドはどれですか？",
+        "choice_a": "__setattr__(self, key, value)",
+        "choice_b": "__setitem__(self, key, value)",
+        "choice_c": "__setkey__(self, key, value)",
+        "choice_d": "__assign__(self, key, value)",
+        "correct_answer": "b",
+        "explanation": "コンテナ型のオブジェクトを自作する際に、`[]` を使ったアクセスを可能にする一連のメソッドの一つです。",
+        "category": "クラス",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "Webサーバゲートウェイインターフェース（WSGI）の主な役割は何ですか？",
+        "choice_a": "WebサーバとPythonのWebアプリケーションとの間の標準化されたインターフェースを定義する",
+        "choice_b": "PythonでWebサーバ自体を構築するためのライブラリ",
+        "choice_c": "WebSocket通信を管理するためのプロトコル",
+        "choice_d": "Webフロントエンドとバックエンド間のデータ交換フォーマット",
+        "correct_answer": "a",
+        "explanation": "WSGIの存在により、WebサーバとWebアプリケーションを独立して選択・交換することが可能になります。",
+        "category": "エコシステム",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "Pandasの `pd.concat([df1, df2], axis=1)` という操作は何をしますか？",
+        "choice_a": "`df2` を `df1` の下に行として連結する",
+        "choice_b": "`df1` と `df2` を横に（列として）連結（結合）する",
+        "choice_c": "2つのDataFrameの共通の列だけを残す",
+        "choice_d": "エラーが発生する",
+        "correct_answer": "b",
+        "explanation": "`pd.concat()` の `axis=1` は列方向の連結を指定します。インデックスに基づいてデータが整列されます。",
+        "category": "Pandas",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "Pythonの `decimal` モジュールで `Decimal` オブジェクトを作成する際に、浮動小数点数の丸め誤差を避けるための最も推奨される方法はどれですか？",
+        "choice_a": "Decimal(0.1)",
+        "choice_b": "Decimal.from_float(0.1)",
+        "choice_c": "Decimal('0.1')",
+        "choice_d": "Decimal(1) / Decimal(10)",
+        "correct_answer": "c",
+        "explanation": "`Decimal('0.1')` と文字列で渡すことで、10進数として正確に表現されたオブジェクトを作成できます。",
+        "category": "モジュール",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "標準ライブラリの `weakref.WeakValueDictionary` はどのような特徴を持つ辞書ですか？",
+        "choice_a": "キーとして弱参照を保持する",
+        "choice_b": "値として弱参照を保持し、値が他から参照されなくなると、そのキーと値のペアが自動的に削除される",
+        "choice_c": "キーと値の両方を弱参照として保持する",
+        "choice_d": "非常にメモリ効率の良い辞書の実装である",
+        "correct_answer": "b",
+        "explanation": "このクラスは、大規模なオブジェクトをキャッシュする際に、キャッシュがオブジェクトのガベージコレクションを妨げないようにするのに便利です。",
+        "category": "モジュール",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "次の4つのソートアルゴリズムのうち、Pythonの `list.sort()` や `sorted()` で採用されている、安定ソートであるハイブリッドアルゴリズムは何ですか？",
+        "choice_a": "クイックソート (Quicksort)",
+        "choice_b": "マージソート (Mergesort)",
+        "choice_c": "ヒープソート (Heapsort)",
+        "choice_d": "ティムソート (Timsort)",
+        "correct_answer": "d",
+        "explanation": "ティムソートは、マージソートと挿入ソートを組み合わせたアルゴリズムで、実世界の多くのデータセットに対して非常に高いパフォーマンスを発揮します。",
+        "category": "言語仕様",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "正規表現において、`\\d`, `\\w`, `\\s` はそれぞれ何にマッチしますか？",
+        "choice_a": "数字(digit), 単語(word), 空白(space)",
+        "choice_b": "ドット(dot), whileループ, 文字列(string)",
+        "choice_c": "10進数(decimal), 幅(width), シングルクォート",
+        "choice_d": "日付(date), 週(week), 秒(second)",
+        "correct_answer": "a",
+        "explanation": "これらはよく使われる文字クラスのショートカットです。`\\d` は `[0-9]`、`\\w` は `[a-zA-Z0-9_]`、`\\s` は各種空白文字にほぼ相当します。",
+        "category": "正規表現",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`typing.Protocol` を使って定義されるクラスの主な目的は何ですか？",
+        "choice_a": "ネットワークプロトコルを実装するため",
+        "choice_b": "静的型チェッカに対して、明示的な継承関係なしに、特定のメソッドや属性を持つオブジェクトの型を定義するため",
+        "choice_c": "クラスのメソッドが従うべき一連のルールを定義するため",
+        "choice_d": "C言語のプロトタイプ宣言のように、関数のシグネチャを事前に定義するため",
+        "correct_answer": "b",
+        "explanation": "`Protocol` を使うと、「`.read()` メソッドを持つ任意のオブジェクト」のようなインターフェースを定義でき、Pythonの動的な性質と静的型チェックをうまく両立させます。",
+        "category": "型ヒント",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "NumPyの `ndarray` が、C言語やFortranのような低レベル言語で書かれたライブラリと効率的に連携できる主な理由は何ですか？",
+        "choice_a": "NumPyが純粋なPythonで書かれているから",
+        "choice_b": "NumPyの配列がメモリ上で連続したデータブロックとして格納されているから",
+        "choice_c": "NumPyが内部でJSON形式を使っているから",
+        "choice_d": "NumPyが自動的にPythonコードをCコードに変換するから",
+        "correct_answer": "b",
+        "explanation": "NumPy配列は、生の数値データをメモリの連続した領域に保持します。この構造はC言語の配列と互換性があり、データコピーなしで高速な計算が可能です。",
+        "category": "NumPy",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "Pillowライブラリを使って、画像にテキストを描画するために、一般的にどのモジュールからどのクラスをインポートしますか？",
+        "choice_a": "from PIL.draw import TextDrawer",
+        "choice_b": "from PIL import Image, ImageDraw, ImageFont",
+        "choice_c": "from Pillow import TextWriter",
+        "choice_d": "from PIL.graphics import draw_text",
+        "correct_answer": "b",
+        "explanation": "テキストを描画するには、`Image`で画像を開き、`ImageDraw`で描画オブジェクトを作成し、`ImageFont`でフォントを読み込む、という手順が一般的です。",
+        "category": "ライブラリ",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "Matplotlibの `pyplot.savefig()` 関数で、画像の周囲の余白を最小限にして保存するための一般的な引数はどれですか？",
+        "choice_a": "padding='tight'",
+        "choice_b": "margin=0",
+        "choice_c": "border='none'",
+        "choice_d": "bbox_inches='tight'",
+        "correct_answer": "d",
+        "explanation": "`bbox_inches='tight'` を指定すると、Figure上のすべての描画要素が収まるように、保存される画像の境界ボックスが自動的に調整されます。",
+        "category": "Matplotlib",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "標準ライブラリ `signal` の主な用途は何ですか？",
+        "choice_a": "音声信号を処理するため",
+        "choice_b": "非同期タスク間でシグナルをやり取りするため",
+        "choice_c": "OSからの非同期的なイベント（シグナル、例: `SIGINT` (Ctrl+C)）に対して、Pythonのハンドラ関数を設定するため",
+        "choice_d": "鉄道の信号システムをシミュレートするため",
+        "correct_answer": "c",
+        "explanation": "`signal` モジュールを使うと、Ctrl+Cが押されたときに独自のクリーンアップ処理を行うカスタム関数を実行させる、といった制御が可能になります。",
+        "category": "モジュール",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "コンテキストマネージャを返すジェネレータ関数において、`yield` 文を `try...finally` ブロックで囲む目的は何ですか？",
+        "choice_a": "この種の関数内では `try...finally` は使えない",
+        "choice_b": "`with` ブロック内で発生した例外を捕捉したり、`finally` 節でクリーンアップ処理を行ったりするため",
+        "choice_c": "`yield` の前に `try` を、後に `finally` を記述する",
+        "choice_d": "`try` ブロックが `__enter__`、`finally` ブロックが `__exit__` の代わりになる",
+        "correct_answer": "b",
+        "explanation": "このパターンは、`__enter__`/`__exit__` を持つクラスを定義するよりも簡潔に、リソース管理と例外処理を組み合わせたコンテキストマネージャを実装するための強力な方法です。",
+        "category": "モジュール",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "Python 3.10で導入された型ヒント `X | Y` は、`typing` モジュールの何と等価ですか？",
+        "choice_a": "Union[X, Y]",
+        "choice_b": "Tuple[X, Y]",
+        "choice_c": "Callable[[X], Y]",
+        "choice_d": "Type[X, Y]",
+        "correct_answer": "a",
+        "explanation": "この新しい構文（Union型演算子）は、`Union` を `typing` からインポートする必要なく、「X型またはY型」をより簡潔に表現できるようにするものです。",
+        "category": "型ヒント",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "リスト `my_list` に対する `my_list += [4]` という操作は、`my_list = my_list + [4]` と比較してどのような動作をしますか？",
+        "choice_a": "完全に同じ動作をする",
+        "choice_b": "元のリストオブジェクト自体をインプレースで（その場で）変更する",
+        "choice_c": "構文エラーとなる",
+        "choice_d": "`.append(4)` とは異なる動作をする",
+        "correct_answer": "b",
+        "explanation": "ミュータブルなオブジェクトの場合、`+=` (インプレース加算) は `__iadd__` を呼び出し、可能であればオブジェクト自体を変更します。これは、新しいオブジェクトを作成する `+` とは挙動が異なります。",
+        "category": "演算子",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "標準ライブラリ `graphlib` (Python 3.9+) はどのような機能を提供しますか？",
+        "choice_a": "グラフ（ネットワーク）構造の可視化",
+        "choice_b": "グラフデータに対する最短経路アルゴリズム",
+        "choice_c": "有向非巡回グラフ（DAG）に対するトポロジカルソートの実装",
+        "choice_d": "無向グラフの連結成分を検出する",
+        "correct_answer": "c",
+        "explanation": "`graphlib.TopologicalSorter` クラスは、タスクの依存関係の解決など、処理の正しい順序を見つける必要がある場合に便利です。",
+        "category": "モジュール",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "Pythonの `*` 演算子が、数値、シーケンス、関数呼び出しの文脈でそれぞれどのように使われるかの正しい組み合わせはどれですか？",
+        "choice_a": "数値: 乗算 / シーケンス: 反復 / 関数呼び出し: 引数アンパッキング",
+        "choice_b": "数値: べき乗 / シーケンス: 連結 / 関数呼び出し: キーワード引数アンパッキング",
+        "choice_c": "数値: 乗算 / シーケンス: アンパッキング / 関数呼び出し: 反復",
+        "choice_d": "数値: 乗算 / シーケンス: 反復 / 関数呼び出し: ポインタ参照",
+        "correct_answer": "a",
+        "explanation": "同じ演算子が文脈によって異なる意味を持つことを演算子オーバーロードと呼びます。",
+        "category": "演算子",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "Pandasの DataFrame `df` から、インデックスラベルと列ラベルを使って単一の値を高速に取得するためのアクセサはどれですか？",
+        "choice_a": ".get(row_label, col_label)",
+        "choice_b": ".at[row_label, col_label]",
+        "choice_c": ".fast_get(row_label, col_label)",
+        "choice_d": ".value(row_label, col_label)",
+        "correct_answer": "b",
+        "explanation": "`.at[]` はラベルベースで単一のスカラー値にアクセスするためのものです。`.loc[]` のようにスライスを受け付けない代わりに、単一の値の取得/設定においてはより高速に動作します。",
+        "category": "Pandas",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`time.sleep(0)` はどのような動作をしますか？",
+        "choice_a": "何もしない",
+        "choice_b": "エラーを発生させる",
+        "choice_c": "非常に短い時間だけスリープする",
+        "choice_d": "OSのスケジューラに、他の待機中のスレッドを実行する機会を与える可能性がある",
+        "correct_answer": "d",
+        "explanation": "長時間実行される計算ループの中で他のスレッドが餓死するのを防ぐために、意図的に制御を譲ることができます。",
+        "category": "モジュール",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`typing.Generic` を使って `class Stack(Generic[T]): ...` のようにクラスを定義する主な目的は何ですか？",
+        "choice_a": "クラスの汎用的なドキュメントを生成するため",
+        "choice_b": "静的型チェッカに対して、`Stack` が特定の型 `T` を要素として持つジェネリックなコンテナクラスであることを示すため",
+        "choice_c": "クラスのすべてのメソッドを自動的に汎用化するため",
+        "choice_d": "ランタイムで任意の型の要素を受け入れられるようにするため",
+        "correct_answer": "b",
+        "explanation": "これにより、`my_stack: Stack[int]` のように、そのスタックが整数のみを保持することを型チェッカに伝え、安全性を高めることができます。",
+        "category": "型ヒント",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "Pythonのインタプリタが対話モード（REPL）で起動されたかどうかを判定する一般的な方法はどれですか？",
+        "choice_a": "`'__repl__' in globals()` をチェックする",
+        "choice_b": "`sys.argv` の長さが1であるかどうかをチェックする",
+        "choice_c": "`hasattr(sys, 'ps1')` をチェックする",
+        "choice_d": "`os.is_interactive()` を呼び出す",
+        "correct_answer": "c",
+        "explanation": "対話モードのプライマリプロンプト（通常は `>>> `）は `sys.ps1` に格納されています。この属性は、スクリプトとして実行された場合には存在しません。",
+        "category": "モジュール",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "Pythonの `logging` モジュールにおいて、`Formatter` の主な役割は何ですか？",
+        "choice_a": "ログメッセージをフィルタリングする",
+        "choice_b": "ログレコードオブジェクトを、人間が読めるテキストにフォーマットする",
+        "choice_c": "ログの出力先を決定する",
+        "choice_d": "ログメッセージの深刻度を設定する",
+        "correct_answer": "b",
+        "explanation": "`Formatter` を使うと、`'%(asctime)s - %(levelname)s - %(message)s'` のようなフォーマット文字列を指定して、ログの出力をカスタマイズできます。",
+        "category": "モジュール",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "正規表現の `r'ab+'` と `r'(ab)+'` のパターンの違いは何ですか？",
+        "choice_a": "違いはない",
+        "choice_b": "`r'ab+'` は 'a' の後に1回以上の 'b' が続く文字列に、`r'(ab)+'` は 'ab' が1回以上繰り返される文字列にマッチする",
+        "choice_c": "`r'ab+'` は 'a' または 'b' の1回以上の繰り返しにマッチする",
+        "choice_d": "どちらも 'abab' にはマッチしない",
+        "correct_answer": "b",
+        "explanation": "量指定子 `+` は、直前の要素（文字またはグループ）の1回以上の繰り返しにマッチします。`()` でグループ化することで、量指定子の適用範囲が変わります。",
+        "category": "正規表現",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "Pythonの `__slots__` 属性に関する説明として、正しくないものはどれですか？",
+        "choice_a": "インスタンスが持つべき属性名を文字列のシーケンスで指定する",
+        "choice_b": "インスタンスごとの `__dict__` の作成を抑制し、メモリ使用量を削減する",
+        "choice_c": "属性アクセスを高速化する効果がある",
+        "choice_d": "クラス変数として定義することはできず、インスタンス変数としてのみ使える",
+        "correct_answer": "d",
+        "explanation": "`__slots__` は、クラスの属性として（つまりクラスブロック直下に）定義する必要があります。",
+        "category": "クラス",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`itertools.zip_longest(*iterables, fillvalue=None)` は `zip()` と比較してどのような主な違いがありますか？",
+        "choice_a": "より高速に動作する",
+        "choice_b": "最も長いイテラブルに合わせて処理を続け、足りない要素を指定された `fillvalue` で補う",
+        "choice_c": "3つ以上のイテラブルを扱えない",
+        "choice_d": "逆順で要素を返す",
+        "correct_answer": "b",
+        "explanation": "`zip_longest` は、長さの異なるシーケンスを、データを失うことなく並行して処理したい場合に便利です。",
+        "category": "モジュール",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "標準ライブラリ `unicodedata` の主な用途は何ですか？",
+        "choice_a": "文字列をUnicodeにエンコードする",
+        "choice_b": "Unicode文字のプロパティ（名前、カテゴリなど）にアクセスする機能を提供する",
+        "choice_c": "Unicodeフォントを管理する",
+        "choice_d": "異なるUnicodeエンコーディング間の変換を行う",
+        "correct_answer": "b",
+        "explanation": "このモジュールを使うと、文字の正規化（例: 全角と半角の変換）なども行えます。",
+        "category": "モジュール",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`asyncio.Queue` が `queue.Queue` と異なる主な点は何ですか？",
+        "choice_a": "FIFOではなくLIFOである",
+        "choice_b": "格納できる要素の型に制限がある",
+        "choice_c": "その操作（`put`, `get`）がコルーチンであり、`await` と共に使われる非同期タスク間の通信用キューである",
+        "choice_d": "サイズに上限がない",
+        "correct_answer": "c",
+        "explanation": "`asyncio.Queue` の `await queue.get()` は、キューが空の場合にスレッドをブロックするのではなく、イベントループに制御を返します。",
+        "category": "非同期処理",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "次のコードスニペットの出力はどうなりますか？ `set_a = {1, 2}; set_b = set_a; set_b.add(3); print(set_a)`",
+        "choice_a": "{1, 2}",
+        "choice_b": "{1, 2, 3}",
+        "choice_c": "{3}",
+        "choice_d": "エラーが発生する",
+        "correct_answer": "b",
+        "explanation": "`set_b = set_a` は参照の代入です。`set_b` を通してミュータブルな集合を変更すると、同じオブジェクトを指している `set_a` も変更されます。",
+        "category": "データ構造",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`pathlib.Path.glob()` と `glob.glob()` の主な違いは何ですか？",
+        "choice_a": "`pathlib` の方が低速である",
+        "choice_b": "`glob.glob()` はリストを返し、`Path.glob()` はパスオブジェクトを `yield` するジェネレータを返す",
+        "choice_c": "`pathlib` は再帰的な検索をサポートしていない",
+        "choice_d": "機能的な違いはない",
+        "correct_answer": "b",
+        "explanation": "`Path.glob()` がジェネレータを返すため、非常に多くのファイルがマッチする場合でも、メモリ効率が良いです。",
+        "category": "モジュール",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "次のうち、Pythonのキーワード（予約語）ではないものはどれですか？",
+        "choice_a": "async",
+        "choice_b": "await",
+        "choice_c": "yield",
+        "choice_d": "null",
+        "correct_answer": "d",
+        "explanation": "Pythonでは、値が存在しないことを示すキーワードは `null` ではなく `None` です。",
+        "category": "基本構文",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "クラスのインスタンスが `if instance:` のようにブールコンテキストで評価される際の真偽値を制御するために実装すべき特殊メソッドはどれですか？",
+        "choice_a": "__bool__(self)",
+        "choice_b": "__len__(self)",
+        "choice_c": "__nonzero__(self) (Python 2)",
+        "choice_d": "a または b",
+        "correct_answer": "d",
+        "explanation": "Python 3では、まず `__bool__` が探され、なければ `__len__` が探されます。両方ともなければ、オブジェクトは常に `True` と見なされます。",
+        "category": "クラス",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "WebフレームワークFlaskにおいて、リクエストのコンテキスト（`request` オブジェクトなど）を、アプリケーションのどこからでもインポートして使えるようにしている仕組みは何ですか？",
+        "choice_a": "グローバル変数",
+        "choice_b": "コンテキストローカル (Context Locals)",
+        "choice_c": "セッション管理",
+        "choice_d": "依存性注入 (Dependency Injection)",
+        "correct_answer": "b",
+        "explanation": "Flaskは、スレッドごとに独立したデータストレージであるコンテキストローカルを利用しています。これにより、`from flask import request` のように書くだけで、現在処理中のリクエストに対応する `request` オブジェクトに安全にアクセスできます。",
+        "category": "Flask",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "クラス `A` の `__init__` メソッド内で `super().__init__()` を呼び出す主な目的は何ですか？",
+        "choice_a": "`A` クラス自体の `__init__` を再帰的に呼び出す",
+        "choice_b": "親クラスの `__init__` メソッドを呼び出し、親クラスで定義されている初期化処理を実行させる",
+        "choice_c": "`A` クラスのインスタンス化が完了したことを通知する",
+        "choice_d": "`A` クラスのすべてのサブクラスの `__init__` を呼び出す",
+        "correct_answer": "b",
+        "explanation": "継承を使ったクラス設計において、サブクラスは自身の初期化処理に加えて、親クラスの初期化処理も行う必要があります。",
+        "category": "クラス",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "次のうち、Pythonの `for...in...` ループで直接使うことができない（イテラブルではない）ものはどれですか？",
+        "choice_a": "str (文字列)",
+        "choice_b": "list (リスト)",
+        "choice_c": "int (整数)",
+        "choice_d": "dict (辞書)",
+        "correct_answer": "c",
+        "explanation": "`for` ループは、要素を一つずつ取り出せるシーケンスやコレクション（イテラブル）に対して動作します。整数 `int` は単一の値であり、直接ループで使うことはできません。",
+        "category": "制御フロー",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "`typing.cast(typ, val)` の主な目的は何ですか？",
+        "choice_a": "ランタイムで `val` を `typ` にキャスト（型変換）する",
+        "choice_b": "静的型チェッカに対して、「プログラマは `val` が `typ` 型であることを知っているので、そのように扱ってほしい」というヒントを与えるだけで、ランタイムでは何もしない",
+        "choice_c": "`val` が `typ` 型であるかどうかをチェックし、違えば `TypeError` を送出する",
+        "choice_d": "`typ` 型の新しいインスタンスを `val` から作成する",
+        "correct_answer": "b",
+        "explanation": "`cast` は、型チェッカが推論できないような複雑な状況で、プログラマが型に関するより詳細な情報を提供するための「最後の手段」です。",
+        "category": "型ヒント",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "ORマッパー（ORM）であるSQLAlchemyで、データベースとのすべての対話を仲介する一時的な作業領域として機能するコンポーネントは何ですか？",
+        "choice_a": "Engine",
+        "choice_b": "Connection Pool",
+        "choice_c": "Session",
+        "choice_d": "Dialect",
+        "correct_answer": "c",
+        "explanation": "セッションは、Pythonオブジェクトへの変更を追跡し、`session.commit()` が呼び出されたときに、それらの変更をまとめて効率的なSQL文に変換してデータベースに反映させます。",
+        "category": "SQLAlchemy",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "組み込みの `NotImplemented` シングルトンオブジェクトが、特殊メソッド（例: `__eq__`）から返された場合、どのようなことが起こりますか？",
+        "choice_a": "`NotImplementedError` 例外が発生する",
+        "choice_b": "比較結果は常に `False` となる",
+        "choice_c": "Pythonは、もう一方のオブジェクトの反射的メソッドを試みる",
+        "choice_d": "比較結果は常に `True` となる",
+        "correct_answer": "c",
+        "explanation": "`NotImplemented` は、ある演算がその型の組み合わせでは実装されていないことをインタプリタに伝えるためのものです。これにより、`a == b` と `b == a` が異なる型であっても、どちらか一方が比較を実装していれば正しく動作します。",
+        "category": "言語仕様",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "Pythonの `venv` モジュールを使って `python -m venv myenv` というコマンドを実行すると、何が作成されますか？",
+        "choice_a": "`myenv` という名前の圧縮されたアーカイブファイル",
+        "choice_b": "`myenv` という名前のディレクトリに、現在のプロジェクトのための自己完結した仮想Python環境",
+        "choice_c": "`myenv` という名前のPythonスクリプト",
+        "choice_d": "`myenv` という名前の新しいPythonパッケージ",
+        "correct_answer": "b",
+        "explanation": "作成された仮想環境には、独立したPythonインタプリタのコピーと、独自の `site-packages` ディレクトリが含まれます。",
+        "category": "エコシステム",
+        "difficulty": "basic"
+    },
+    {
+        "question_text": "Pythonの `memoryview` を使って、`bytearray` `b` のスライス `v` を作成した後、`v` を通してデータを変更すると、元の `bytearray` `b` はどうなりますか？",
+        "choice_a": "変更されない",
+        "choice_b": "変更される",
+        "choice_c": "エラーが発生する",
+        "choice_d": "コピーが作成される",
+        "correct_answer": "b",
+        "explanation": "`memoryview` は元のデータのメモリを共有するため、`memoryview` を通してデータを変更すると、元のミュータブルなオブジェクトも変更されます。",
+        "category": "データ型",
+        "difficulty": "basic"
+    },
+
+    {
+        "question_text": "テーブルからデータを検索（取得）するために使用する、最も基本的なSQLのキーワードは何ですか？\n`[ ] * FROM users;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "SELECT",
+        "explanation": "`SELECT` 文は、データベースからデータを取得するための最も基本的な命令です。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`users` テーブルからすべての列を取得するには、`SELECT` の後に何を記述しますか？\n`SELECT [ ] FROM users;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "*",
+        "explanation": "アスタリスク `*` は、テーブルのすべての列を選択するためのワイルドカードとして使用されます。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "テーブルに新しい行を追加するために使用する構文を完成させてください。\n`[ ] INTO users (id, name) VALUES (1, 'Pico');`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "INSERT",
+        "explanation": "`INSERT INTO` 文は、テーブルに新しいレコード（行）を挿入するために使用されます。",
+        "category": "DML",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "テーブルの既存の行のデータを更新するために使用するキーワードは何ですか？\n`[ ] users SET name = 'Jiro' WHERE id = 1;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "UPDATE",
+        "explanation": "`UPDATE` 文は、`SET` 句で更新する列と値を指定し、`WHERE` 句で対象の行を特定します。",
+        "category": "DML",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "テーブルから行を削除するために使用する構文を完成させてください。\n`[ ] FROM users WHERE id = 1;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "DELETE",
+        "explanation": "`DELETE FROM` 文は、`WHERE` 句で指定した条件に一致する行をテーブルから削除します。",
+        "category": "DML",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`SELECT` 文の結果を `age` が `20` 以上の行だけに絞り込むための句は何ですか？\n`SELECT * FROM users [ ] age >= 20;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "WHERE",
+        "explanation": "`WHERE` 句は、条件式を指定し、それに一致する行だけを結果セットに含めます。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "検索結果を `name` 列のアルファベット順（昇順）で並べ替えるために使用する句は何ですか？\n`SELECT * FROM users [ ] BY name;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "ORDER",
+        "explanation": "`ORDER BY` 句は、結果セットをソートします。デフォルトは昇順（`ASC`）です。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`age` 列の値が `NULL` である行を検索するための正しい条件式を完成させてください。\n`WHERE age [ ] NULL`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "IS",
+        "explanation": "`NULL` との比較には `=` 演算子は使えず、`IS NULL` または `IS NOT NULL` という専用の構文を使用する必要があります。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`name` 列が `'S'` で始まるすべてのユーザーを検索するためのパターンマッチング演算子は何ですか？\n`WHERE name [ ] 'S%';`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "LIKE",
+        "explanation": "`LIKE` 演算子は、`%` (0文字以上の任意の文字列) や `_` (任意の1文字) といったワイルドカードと組み合わせて使います。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`score` 列の値が `80` と `100` の間（両端を含む）にある行を検索する演算子を完成させてください。\n`WHERE score [ ] 80 AND 100`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "BETWEEN",
+        "explanation": "`BETWEEN` 演算子は、値が指定した範囲内にあるかどうかを判定します。`>= ... AND <= ...` と等価です。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`country` 列の値が `'Japan'` または `'USA'` である行を検索する演算子を完成させてください。\n`WHERE country [ ] ('Japan', 'USA')`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "IN",
+        "explanation": "`IN` 演算子は、値が指定したリストのいずれかの値と一致するかどうかを判定し、複数の `OR` 条件を簡潔に書くことができます。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "検索結果から重複する行を除外するために、`SELECT` の直後に付けるキーワードは何ですか？\n`SELECT [ ] country FROM users;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "DISTINCT",
+        "explanation": "`SELECT DISTINCT` は、指定した列の値の組み合わせがユニークな行だけを結果として返します。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "テーブルの総行数を数えるための集計関数を完成させてください。\n`SELECT [ ](*) FROM users;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "COUNT",
+        "explanation": "`COUNT(*)` は、テーブルに含まれるすべての行の数を返します。",
+        "category": "集計関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`salary` 列の平均値を計算する集計関数は何ですか？\n`SELECT [ ](salary) FROM employees;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "AVG",
+        "explanation": "`AVG()` (Average) は、数値列の算術平均を計算します。",
+        "category": "集計関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`price` 列の合計値を計算する集計関数は何ですか？\n`SELECT [ ](price) FROM products;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "SUM",
+        "explanation": "`SUM()` は、数値列の合計値を計算します。",
+        "category": "集計関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`department` 列の値が同じ行をグループ化し、集計するために使用する句を完成させてください。\n`SELECT department, COUNT(*) FROM employees [ ] BY department;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "GROUP",
+        "explanation": "`GROUP BY` 句は、`SUM` や `COUNT` といった集計関数と組み合わせて、グループごとの集計値を求めるために使用します。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`GROUP BY` でグループ化された後の結果に対して、`COUNT(*) > 10` という条件でフィルタリングを行う句は何ですか？\n`... GROUP BY department [ ] COUNT(*) > 10;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "HAVING",
+        "explanation": "`HAVING` 句は、`GROUP BY` の後に記述し、集計結果に対する条件を指定します。グループ化する前の行をフィルタリングするのは `WHERE` 句です。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`users` テーブルと `orders` テーブルを結合する構文を完成させてください。\n`FROM users [ ] orders ON users.id = orders.user_id;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "JOIN",
+        "explanation": "`JOIN` 句は、複数のテーブルを関連する列を基に結合し、一つの結果セットとして返すために使用します。",
+        "category": "JOIN",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "両方のテーブルに結合条件を満たす行が存在する場合にのみ結果に含める、最も一般的な結合の種類は何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "INNER JOIN",
+        "explanation": "`INNER JOIN` は、両方のテーブルに関連データが存在する行だけを抽出します。単に `JOIN` と書いた場合も `INNER JOIN` と見なされることが多いです。",
+        "category": "JOIN",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "左側のテーブルのすべての行を結果に含める結合の種類を完成させてください。\n`FROM users [ ] JOIN orders ON users.id = orders.user_id;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "LEFT",
+        "explanation": "`LEFT JOIN` (または `LEFT OUTER JOIN`) は、左側のテーブルを基準として、関連するデータを右側のテーブルから取得します。",
+        "category": "JOIN",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "2つの `SELECT` 文の結果を縦に結合し、和集合（重複を除く）を得る演算子は何ですか？\n`SELECT ... [ ] SELECT ...;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "UNION",
+        "explanation": "`UNION` 演算子は、互換性のある列を持つ2つの結果セットを一つにまとめます。重複を含めたい場合は `UNION ALL` を使います。",
+        "category": "集合演算子",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "新しいテーブルを作成するために使用する構文を完成させてください。\n`[ ] TABLE users (id INT, name VARCHAR(50));`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "CREATE",
+        "explanation": "`CREATE TABLE` 文は、テーブル名と、そのテーブルに含まれる列の名前やデータ型、制約などを定義します。",
+        "category": "DDL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "テーブルをデータごと完全に削除するために使用する構文を完成させてください。\n`[ ] TABLE users;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "DROP",
+        "explanation": "`DROP TABLE` は、テーブルの構造とデータ、インデックスなどをすべて削除します。元に戻すことはできません。",
+        "category": "DDL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "既存のテーブルの構造を変更するために使用する構文を完成させてください。\n`[ ] TABLE users ADD COLUMN age INT;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "ALTER",
+        "explanation": "`ALTER TABLE` 文は、列の追加 (`ADD COLUMN`)、削除 (`DROP COLUMN`)、データ型の変更など、テーブル定義を後から変更するために使います。",
+        "category": "DDL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "テーブル内の各行を一意に識別するための制約を、英語2単語で何と言いますか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "PRIMARY KEY",
+        "explanation": "主キー（PRIMARY KEY）は、テーブルに一つだけ設定でき、重複する値や `NULL` 値は許可されません。",
+        "category": "制約",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "あるテーブルの列が、別のテーブルの主キーを参照するように設定される制約を、英語2単語で何と言いますか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "FOREIGN KEY",
+        "explanation": "外部キー（FOREIGN KEY）は、2つのテーブル間の参照関係を定義し、データの整合性を保ちます。",
+        "category": "制約",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "列に `NULL` 値が入ることを禁止する制約を、英語2単語で何と言いますか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "NOT NULL",
+        "explanation": "`NOT NULL` 制約が設定された列には、必ず何らかの値を挿入または更新する必要があります。",
+        "category": "制約",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`SELECT` 文の結果に基づいて作られる、仮想的なテーブルを何と呼びますか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "VIEW",
+        "explanation": "ビュー（VIEW）は、実データを持たず、保存されたクエリとして機能します。複雑なクエリを単純化したり、セキュリティを確保したりするのに役立ちます。",
+        "category": "DDL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "テーブルのデータ検索を高速化するために、特定の列に対して作成されるデータ構造を何と呼びますか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "INDEX",
+        "explanation": "インデックス（INDEX）は、本の索引のように、特定のデータがどこにあるかを素早く見つけるためのものです。`WHERE` 句や `JOIN` のパフォーマンスを向上させます。",
+        "category": "DDL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "列名やテーブル名に別名（エイリアス）を付けるために使うキーワードは何ですか？ `SELECT user_name [ ] name FROM users;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "AS",
+        "explanation": "`AS` キーワードは、結果の列名を分かりやすくしたり、クエリを短くしたりするのに使われます。",
+        "category": "基本構文",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "テーブルのすべての行を、`DELETE` よりも高速に削除するSQL文は何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "TRUNCATE",
+        "explanation": "`TRUNCATE TABLE` は、テーブルを一度初期化するような操作で、トランザクションログを最小限にしか使わないため、`DELETE` よりもはるかに高速です。",
+        "category": "DML",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`SELECT` 文の中にネストされた別の `SELECT` 文のことを何と呼びますか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "サブクエリ",
+        "explanation": "サブクエリ（副問い合わせ）は、`WHERE` 句や `FROM` 句など様々な場所で使うことができ、複雑なデータ抽出を可能にします。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`price` 列の最大値を求める集計関数は何ですか？ `SELECT [ ](price) FROM products;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "MAX",
+        "explanation": "`MAX()` は、数値だけでなく、文字列や日付に対しても辞書順や時系列順で最大値を求めることができます。",
+        "category": "集計関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "検索結果の行数を `10` 件に制限する場合、MySQLやPostgreSQLで一般的に使われる句は何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "LIMIT",
+        "explanation": "`LIMIT 10` は結果セットの最初の10行だけを取得するのに便利です。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "検索結果の最初の `20` 行をスキップするために使われる句は何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "OFFSET",
+        "explanation": "`OFFSET` 句は、`LIMIT` 句と組み合わせて、ページネーション（結果を複数のページに分割して表示）を実装するのによく使われます。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`if...then...else` のように、条件に応じて返す値を分岐させるために `SELECT` 句などで使われる式は何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "CASE",
+        "explanation": "`CASE` 式は、`CASE WHEN condition THEN result END` のように、データの内容に基づいて新しい値を生成するのに便利です。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "一連の処理を一つのまとまりとして扱い、すべて成功するか、すべて失敗するかのどちらかを保証する仕組みを何と呼びますか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "トランザクション",
+        "explanation": "トランザクションは、`BEGIN`, `COMMIT`, `ROLLBACK` といったコマンドで制御され、データベースの整合性を保つための重要な機能です。",
+        "category": "TCL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "ユーザーにテーブルへの `SELECT` 権限を与えるためのSQL文は何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "GRANT",
+        "explanation": "`GRANT` 文は、データベースオブジェクトに対する操作権限をユーザーやロールに付与するために使用します。",
+        "category": "DCL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "列の値がテーブル内で一意であることを保証する制約で、`NULL` 値を許容する場合があるものはどれですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "UNIQUE",
+        "explanation": "`UNIQUE` 制約は、主キーと同様に値の重複を許しませんが、テーブルに複数設定でき、データベースによっては `NULL` を複数許容します。",
+        "category": "制約",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "左右両方のテーブルのすべての行を結果に含め、一致しない部分は `NULL` で埋める結合の種類を、英語3単語で何と言いますか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "FULL OUTER JOIN",
+        "explanation": "`FULL OUTER JOIN` は、両方のテーブルのすべての情報を失うことなく結合します。",
+        "category": "JOIN",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "複数の文字列を連結する標準的なSQL関数は何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "CONCAT",
+        "explanation": "`CONCAT()` 関数は、引数として渡された複数の文字列を一つに連結します。",
+        "category": "関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "文字列の文字数を返す一般的なSQL関数は何ですか？（`LEN` または `LENGTH`）",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "LENGTH",
+        "explanation": "関数名はデータベースシステムによって `LENGTH` だったり `LEN` だったりしますが、機能は同じです。",
+        "category": "関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "文字列をすべて大文字に変換するSQL関数は何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "UPPER",
+        "explanation": "多くのデータベースでは `UPPER()` または `UCASE()` という名前で、文字列を大文字に変換する関数が提供されています。",
+        "category": "関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "文字列の一部を抽出する一般的なSQL関数は何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "SUBSTRING",
+        "explanation": "`SUBSTRING(string, start, length)` のように、開始位置と文字数を指定して部分文字列を取り出します。`SUBSTR` という名前の場合もあります。",
+        "category": "関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "文字列内のある部分文字列を別の文字列に置換するSQL関数は何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "REPLACE",
+        "explanation": "`REPLACE(string, from_string, to_string)` のように、対象の文字列、置換前の文字列、置換後の文字列を指定します。",
+        "category": "関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "現在の日付と時刻を取得する一般的なSQL関数またはキーワードは何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "CURRENT_TIMESTAMP",
+        "explanation": "これらの関数（`NOW()` なども）は、レコードが作成された時刻を記録する `created_at` 列のデフォルト値としてよく使われます。",
+        "category": "関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "ある値を別のデータ型に明示的に変換するために使用する標準的なSQL関数は何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "CAST",
+        "explanation": "`CAST(value AS new_type)` という構文で、例えば文字列を整数に変換 (`CAST('123' AS INTEGER)`) することができます。",
+        "category": "関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "引数リストの中で最初に見つかった `NULL` でない値を返す関数は何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "COALESCE",
+        "explanation": "`COALESCE` は標準SQLで定義されており、`NULL` の場合に代替値を表示するのに非常に便利です。",
+        "category": "関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "結果セットの各行に連番を振るような、現在の行に関連する行セットに対して計算を行う高度な関数を総称して何と呼びますか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "ウィンドウ関数",
+        "explanation": "ウィンドウ関数は `OVER()` 句を伴い、行のランキング付け、移動平均、累計などを計算するのに使われます。",
+        "category": "高度なSQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`SELECT` 文の前に `WITH` 句を使って定義される、一時的な名前付き結果セットを何と呼びますか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "共通テーブル式",
+        "explanation": "共通テーブル式（CTE: Common Table Expression）は、複雑なクエリを複数の論理的なステップに分割し、可読性を向上させるのに役立ちます。",
+        "category": "高度なSQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "DMLはデータ操作言語（Data Manipulation Language）の略ですが、`INSERT`, `UPDATE`, `[ ]` の3つのコマンドが主に含まれます。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "DELETE",
+        "explanation": "DMLは、テーブル内の具体的なデータを操作するための命令群です。それぞれ、追加、更新、削除を行います。",
+        "category": "SQLの分類",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "DDLはデータ定義言語（Data Definition Language）の略ですが、`CREATE`, `ALTER`, `[ ]` の3つのコマンドが主に含まれます。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "DROP",
+        "explanation": "DDLは、テーブルやデータベースなどのオブジェクトの構造を定義・変更・削除するための命令群です。",
+        "category": "SQLの分類",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "DQLはデータ問い合わせ言語（Data Query Language）の略で、主に `[ ]` 文がこれに分類されます。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "SELECT",
+        "explanation": "DQLは、データベースに問い合わせてデータを取得するための命令です。（DMLの一部として扱われることもあります）",
+        "category": "SQLの分類",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "DCLはデータ制御言語（Data Control Language）の略で、ユーザーに権限を与える `GRANT` と、権限を剥奪する `[ ]` が含まれます。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "REVOKE",
+        "explanation": "DCLは、データベースのセキュリティを管理し、ユーザーのアクセス権限を制御するための命令群です。",
+        "category": "SQLの分類",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "TCLはトランザクション制御言語（Transaction Control Language）の略で、変更を確定する `COMMIT` と、変更を取り消す `[ ]` が含まれます。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "ROLLBACK",
+        "explanation": "TCLは、トランザクションの処理を管理するための命令群です。`BEGIN` でトランザクションを開始します。",
+        "category": "SQLの分類",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`WHERE` 句で `SELECT` 句で付けた列のエイリアスを直接使用できないのは、SQL文の論理的な「[ ]」が `WHERE` 句の方が `SELECT` 句より先だからです。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "評価順序",
+        "explanation": "SQLクエリは書かれた順序通りに実行されるわけではありません。まず `FROM` でテーブルが特定され、`WHERE` で行がフィルタリングされた後に、`SELECT` で列が選択・計算されます。",
+        "category": "高度なSQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "最初の `SELECT` の結果から、2番目の `SELECT` の結果に含まれる行を除外する（差集合）演算子は何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "EXCEPT",
+        "explanation": "`EXCEPT` は標準SQLで定義されています。Oracleなど一部のデータベースでは `MINUS` というキーワードが同じ機能で使われます。",
+        "category": "集合演算子",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "両方の `SELECT` の結果に共通して存在する行のみを返す（積集合）演算子は何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "INTERSECT",
+        "explanation": "`INTERSECT` は、2つのクエリ結果に共通する行だけを抽出し、重複を除外して返します。",
+        "category": "集合演算子",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`LIKE` 演算子のワイルドカードで、任意の「1文字」を表すのは何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "_",
+        "explanation": "`_` (アンダースコア) は、任意の「1文字」にマッチします。`%` は0文字以上の任意の文字列にマッチします。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "従業員テーブルで、各従業員とその上司（同じテーブル内にいる）の情報を取得する場合のように、同じテーブルを自分自身と結合することを「[ ]」結合（英語2単語）と呼びます。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "自己結合",
+        "explanation": "自己結合（Self Join）では、同じテーブルに異なるエイリアスを付けて、`ON` 句で自分自身の別の行と関連付けます。",
+        "category": "JOIN",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`GROUP BY` 句を使うとき、`SELECT` 句に含めることができるのは、`GROUP BY` で指定した列か、「[ ]」関数だけです。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "集計",
+        "explanation": "これはSQLの重要なルールです。グループ化されていない列を `SELECT` 句に含めると、どの行の値を返すべきか一意に決まらないため、エラーになります。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`LEFT JOIN` において、結合条件は `ON` 句に書き、結合後の結果全体に対するフィルタリング条件は `[ ]` 句に書くのが基本です。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "WHERE",
+        "explanation": "`INNER JOIN` では両者の結果は同じですが、`OUTER JOIN` では `ON` と `WHERE` で条件を指定する場所によって、結果が大きく異なる場合があります。",
+        "category": "JOIN",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLインジェクションは、Webアプリケーションの「[ ]」の一種で、不正なSQL文を実行させられる攻撃です。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "脆弱性",
+        "explanation": "ユーザーからの入力を適切に処理（エスケープ）せずにSQL文に埋め込むことで発生します。プレースホルダの使用が基本的な対策です。",
+        "category": "セキュリティ",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "データベースのテーブル設計において、データの冗長性を減らし一貫性を高めるプロセスを何と呼びますか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "正規化",
+        "explanation": "正規化には複数の段階（第一正規形、第二正規形など）があり、データの重複をなくし、更新時の不整合を防ぐことを目的とします。",
+        "category": "データベース設計",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "列に `DEFAULT` 制約を設定すると、`INSERT` 時にその列の値が指定されなかった場合に、定義されたデフォルト値が自動的に設定されます。`[ ]` 制約",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "DEFAULT",
+        "explanation": "`CREATE TABLE ... ( created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP )` のように、登録日時を自動で記録するのによく使われます。",
+        "category": "制約",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`age INT [ ] (age >= 0)` のように、列に入る値が特定の条件を満たすことを保証する制約は何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "CHECK",
+        "explanation": "`CHECK` 制約を使うと、`age` が負の値にならないようにする、といったデータの整合性を保つビジネスルールを定義できます。",
+        "category": "制約",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`A LEFT JOIN B` は `B [ ] JOIN A` と等価な結果を返します。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "RIGHT",
+        "explanation": "`RIGHT JOIN` は、`LEFT JOIN` の左右のテーブルを入れ替えたものと同じです。一般的には、読みやすさから `LEFT JOIN` が好まれます。",
+        "category": "JOIN",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "データベースサーバー上に保存・実行可能な一連のSQL文の集まりを「[ ]」と呼びます。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "ストアドプロシージャ",
+        "explanation": "複雑な処理をデータベース側でカプセル化し、アプリケーションからの呼び出しを単純化したり、ネットワークトラフィックを削減したりするのに使われます。",
+        "category": "高度なSQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "テーブルへの `INSERT` や `UPDATE` が行われた際に、自動的に実行される処理を何と呼びますか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "トリガー",
+        "explanation": "トリガーを使うと、「商品が購入されたら、在庫テーブルの在庫数を減らす」といった関連する処理を自動的に実行させ、データの整合性を保つことができます。",
+        "category": "高度なSQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLで、`--` で始まる行は、その行の終わりまで「[ ]」として扱われます。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "コメント",
+        "explanation": "`--` は一行コメントです。`/* ... */` で複数行のコメントを書くこともできます。",
+        "category": "基本構文",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQL文の論理的な評価順序では、`FROM` 句は `SELECT` 句よりも「[ ]」に評価されます。（先/後 で答えてください）",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "先",
+        "explanation": "論理的な評価順序は、大まかに `FROM` -> `WHERE` -> `GROUP BY` -> `HAVING` -> `SELECT` -> `ORDER BY` となります。",
+        "category": "高度なSQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "主キーなどで使うための一意な連続番号を生成するデータベースオブジェクトを何と呼びますか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "シーケンス",
+        "explanation": "シーケンス（SEQUENCE）は、MySQLの `AUTO_INCREMENT` と似た機能ですが、テーブルから独立したオブジェクトとして存在します。",
+        "category": "DDL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "トランザクション開始前の状態にデータベースを復元するには `[ ]` を実行します。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "ROLLBACK",
+        "explanation": "`ROLLBACK` を実行すると、トランザクション内で行われた変更がすべて取り消され、処理がなかったことになります。",
+        "category": "TCL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "トランザクション内で行われた変更をデータベースに恒久的に保存するには `[ ]` を実行します。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "COMMIT",
+        "explanation": "`COMMIT` されると、変更は永続化され、後から `ROLLBACK` することはできません。",
+        "category": "TCL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "2つのテーブルのすべての行の組み合わせ（デカルト積）を返す結合の種類を、英語2単語で何と言いますか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "CROSS JOIN",
+        "explanation": "`CROSS JOIN` は `ON` 句による結合条件がないため、結果の行数は `(テーブルAの行数) * (テーブルBの行数)` となります。通常、意図しない限り使うことは少ないです。",
+        "category": "JOIN",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "サブクエリが返す複数の値の「いずれか」と条件が一致すれば `True` を返す演算子は何ですか？ `> [ ] (SELECT ...)`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "ANY",
+        "explanation": "例えば `> ANY (サブクエリ)` は、サブクエリが返す値の最小値より大きい、という意味になります。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "サブクエリが返す複数の値の「すべて」と条件が一致すれば `True` を返す演算子は何ですか？ `> [ ] (SELECT ...)`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "ALL",
+        "explanation": "例えば `> ALL (サブクエリ)` は、サブクエリが返す値の最大値より大きい、という意味になります。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`VARCHAR(50)` というデータ型は、最大50文字の「[ ]」長の文字列を格納できることを意味します。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "可変",
+        "explanation": "`CHAR(50)` が常に50文字分の領域を確保する固定長なのに対し、`VARCHAR` は実際のデータ長に応じたストレージを消費します。",
+        "category": "データ型",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLキーワード（`SELECT`, `FROM`など）は、通常、大文字と小文字を「[ ]」しません。（区別/区別）",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "区別",
+        "explanation": "SQLキーワードは通常、大文字と小文字を区別しませんが、テーブル名や列名については、データベースの設定によって区別されたりされなかったりします。",
+        "category": "基本構文",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "データベースの「[ ]」レベルは、トランザクションの同時実行性を制御するための設定です。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "分離",
+        "explanation": "分離レベル（ISOLATION LEVEL）は、ダーティリードなどの問題をどこまで許容するかを、`READ COMMITTED` や `SERIALIZABLE` といったレベルで設定します。",
+        "category": "TCL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLでは、`AND` は `OR` よりも演算子の優先順位が「[ ]」です。（高/低）",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "高",
+        "explanation": "`A OR B AND C` は `A OR (B AND C)` と解釈されます。意図しない結果を避けるため、括弧 `()` を使って評価順序を明示するのが良い習慣です。",
+        "category": "演算子",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`DELETE` はDMLですが、`TRUNCATE` は「[ ]」（データ定義言語）に分類されることが多いです。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "DDL",
+        "explanation": "`TRUNCATE` は `ROLLBACK` できない、暗黙的な `COMMIT` を伴うなどの性質から、DDL（データ定義言語）に分類されることが多いです。",
+        "category": "SQLの分類",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "ウィンドウ関数の `LAG()` は、現在の行より「[ ]」の行の値を取得します。（前/後）",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "前",
+        "explanation": "`LAG()` は現在の行より「前」の行のデータを取得します。「後」の行のデータを取得するのは `LEAD()` 関数です。",
+        "category": "高度なSQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`UNION` で結合する2つの `SELECT` 文は、同じ数の列を同じ「[ ]」で返す必要があります。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "データ型",
+        "explanation": "列の数やデータ型（または互換性のある型）が一致していないと、結果セットを正しく縦に結合できないため、エラーになります。",
+        "category": "集合演算子",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLでは、`NULL` 値は `COUNT(*)` の集計に「[ ]」ます。（含まれ/含まれ）",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "含まれ",
+        "explanation": "`COUNT(*)` は行そのものを数えるため、列の値が `NULL` かどうかに関わらずカウントされます。`COUNT(column)` は `NULL` を除外します。",
+        "category": "集計関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLの `LEFT JOIN` は、`LEFT [ ] JOIN` と完全に同じ意味です。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "OUTER",
+        "explanation": "`OUTER` キーワードはオプションであり、省略可能です。同様に `RIGHT JOIN` と `RIGHT OUTER JOIN` も同じです。",
+        "category": "JOIN",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLの `PIVOT` 演算子は、行指向のデータを「[ ]」指向のデータ（クロス集計表）に変換します。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "列",
+        "explanation": "一部のデータベースシステムでサポートされており、行の値を列の見出しに変換する強力な機能です。逆の操作は `UNPIVOT` です。",
+        "category": "高度なSQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLの `DELETE` 文は、テーブルに定義された「[ ]」を起動させることがあります。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "トリガー",
+        "explanation": "テーブルに対して `ON DELETE` トリガーが定義されている場合、`DELETE` 文が実行されると、そのトリガーも自動的に起動します。",
+        "category": "DML",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLの `TRUNCATE` 文では、`[ ]` 句を使って特定の行だけを削除することはできません。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "WHERE",
+        "explanation": "`TRUNCATE` は常にテーブルの「すべての行」を削除し、`WHERE` 句は使えません。",
+        "category": "DML",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLの `LIKE` 演算子で、大文字と小文字が区別されるかどうかは、データベースの「[ ]」設定に依存します。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "照合順序",
+        "explanation": "照合順序（Collation）の設定によって、大文字と小文字を区別するか（case-sensitive）、しないか（case-insensitive）が決まります。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "一般的な（非クラスタ化）インデックスは、テーブル内のデータの物理的な格納順序を「[ ]」ません。（決定し/決定し）",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "決定し",
+        "explanation": "物理的な順序を決定するのはクラスタ化インデックス（Clustered Index）です。非クラスタ化インデックスは、データとは別の場所にキーとポインタの構造を保持します。",
+        "category": "DDL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLの `MOD()` 関数と `%` 演算子は、どちらも「[ ]」を計算するために使えます。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "剰余",
+        "explanation": "どちらが使えるかはデータベースシステムによりますが、同じ機能を提供します。",
+        "category": "関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`SELECT ... INTO new_table` のように、`SELECT` 文はデータベースの状態を「[ ]」させることがあります。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "変更",
+        "explanation": "通常はデータを読み取るだけですが、`SELECT ... INTO` のように新しいテーブルを作成したり、ストアドファンクションを呼び出してその中でデータ変更が行われたりする可能性があります。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`PRIMARY KEY` 制約と `UNIQUE` 制約は、どちらも列の値の「[ ]」性を保証します。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "一意",
+        "explanation": "主な違いは、`PRIMARY KEY` はテーブルに1つしか設定できず、`NULL` を許さない点です。`UNIQUE` は複数設定でき、`NULL` を許す場合があります。",
+        "category": "制約",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLは自由形式の言語なので、可読性を高めるために適切にインデントや「[ ]」を入れるのが良い習慣です。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "改行",
+        "explanation": "SQLは文法的に意味を持つ場所以外では、スペースや改行を任意に入れることができます。",
+        "category": "基本構文",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`GROUP BY` 句の拡張である `[ ]` 演算子は、小計や総計の行を結果セットに追加します。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "ROLLUP",
+        "explanation": "`GROUP BY ROLLUP (A, B)` は、`(A, B)`ごとの集計、`(A)`ごとの小計、そして全体の総計を一度に計算します。",
+        "category": "高度なSQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "同じテーブルを自己結合（Self Join）する際には、必ず異なる「[ ]」を付ける必要があります。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "エイリアス",
+        "explanation": "`FROM employees AS e JOIN employees AS m ON e.manager_id = m.id` のように、テーブルを区別するために異なるエイリアスを付けます。",
+        "category": "JOIN",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`CHECK` 制約は、複数の列にまたがる条件（例: `start_date <= end_date`）を定義することができますか？（はい/いいえ）",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "はい",
+        "explanation": "`CHECK` 制約は行レベルでの複雑な整合性ルールを定義できます。",
+        "category": "制約",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`SELECT` 句の評価順序は、`FROM` 句や `WHERE` 句よりも「[ ]」です。（先/後）",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "後",
+        "explanation": "このため、`WHERE` 句で `SELECT` 句で付けた列のエイリアスを直接使うことはできません。",
+        "category": "高度なSQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`ALTER TABLE ... [ ] COLUMN ...` は、既存の列のデータ型を変更するために使われます。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "MODIFY",
+        "explanation": "キーワードはデータベースによって異なり、`ALTER COLUMN` や `CHANGE COLUMN` が使われることもあります。データ損失のリスクがあるため、注意が必要な操作です。",
+        "category": "DDL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`INTERSECT` で結合する2つのクエリは、列の数と「[ ]」が一致している必要があります。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "データ型",
+        "explanation": "`UNION` や `EXCEPT` と同じく、集合演算子は互換性のある結果セットに対してのみ機能します。",
+        "category": "集合演算子",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "テーブル `products` から `price` が `1000` より大きい商品を選択する `WHERE` 句を完成させてください。\n`WHERE price [ ] 1000`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": ">",
+        "explanation": "`>` は「より大きい」を意味する比較演算子です。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "検索結果を `id` 列の降順（大きい順）で並べ替えるには、`ORDER BY` 句の最後に何を指定しますか？\n`ORDER BY id [ ];`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "DESC",
+        "explanation": "`DESC` は descending (降順) の略です。昇順の場合は `ASC` (ascending) を指定するか、何も指定しません。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`users` テーブルに `id=3, name='Saburo'` の行を挿入する `VALUES` 句を完成させてください。\n`INSERT INTO users (id, name) [ ] (3, 'Saburo');`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "VALUES",
+        "explanation": "`VALUES` 句は、`INSERT` 文で挿入する具体的な値のリストを指定します。",
+        "category": "DML",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`id` が `5` のユーザーの `age` を `30` に更新する `SET` 句を完成させてください。\n`UPDATE users [ ] age = 30 WHERE id = 5;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "SET",
+        "explanation": "`SET` 句は、`UPDATE` 文でどの列をどの値に更新するかを指定します。",
+        "category": "DML",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`score` 列の最小値を求める集計関数は何ですか？\n`SELECT [ ](score) FROM results;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "MIN",
+        "explanation": "`MIN()` は、数値列の最小値を計算します。",
+        "category": "集計関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "新しいデータベースを作成する構文を完成させてください。\n`[ ] DATABASE my_database;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "CREATE",
+        "explanation": "`CREATE DATABASE` 文は、新しいデータベースを作成します。",
+        "category": "DDL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "テーブル `users` の名前を `customers` に変更する構文を完成させてください。\n`ALTER TABLE users [ ] TO customers;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "RENAME",
+        "explanation": "`ALTER TABLE ... RENAME TO ...` は、テーブルの名前を変更するための標準的な構文です。",
+        "category": "DDL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLで `AND` と `OR` を組み合わせる際、意図しない結果を避けるために評価順序を明示するために使う記号は何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "()",
+        "explanation": "括弧 `()` を使うことで、`WHERE (A OR B) AND C` のように、演算の優先順位を明確に制御できます。",
+        "category": "演算子",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLで文字列を囲むために標準的に使われる記号は何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "'",
+        "explanation": "標準SQLでは、文字列リテラルはシングルクォーテーション `'` で囲みます。",
+        "category": "基本構文",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`users` テーブルの `name` 列と `email` 列だけを取得する `SELECT` 文を完成させてください。\n`SELECT name, [ ] FROM users;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "email",
+        "explanation": "`SELECT` 句にカンマ区切りで列名をリストすることで、特定の列だけを取得できます。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "新しいビューを作成する構文を完成させてください。\n`[ ] VIEW my_view AS SELECT ...;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "CREATE",
+        "explanation": "`CREATE VIEW` 文は、`SELECT` 文に基づいて新しいビューを定義します。",
+        "category": "DDL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "新しいインデックスを作成する構文を完成させてください。\n`[ ] INDEX my_index ON users (name);`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "CREATE",
+        "explanation": "`CREATE INDEX` 文は、指定したテーブルの指定した列に対してインデックスを作成し、検索を高速化します。",
+        "category": "DDL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "条件 `A AND B` で、両方の条件が `TRUE` の場合にのみ全体が `TRUE` になる論理演算子は何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "AND",
+        "explanation": "`AND` 演算子は、すべての条件が真である場合にのみ、真を返します。",
+        "category": "演算子",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "条件 `A OR B` で、どちらか一方でも `TRUE` ならば全体が `TRUE` になる論理演算子は何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "OR",
+        "explanation": "`OR` 演算子は、いずれかの条件が真であれば、真を返します。",
+        "category": "演算子",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "条件 `NOT A` で、条件 `A` の真偽を反転させる論理演算子は何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "NOT",
+        "explanation": "`NOT` 演算子は、`TRUE` を `FALSE` に、`FALSE` を `TRUE` に反転させます。",
+        "category": "演算子",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`users` テーブルから `id` が `10` の行を「除く」すべての行を取得する条件式を完成させてください。\n`WHERE id [ ] 10`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "<>",
+        "explanation": "`<>` は「等しくない」を意味する比較演算子です。多くのデータベースでは `!=` も同じ意味で使えます。",
+        "category": "演算子",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "トランザクションを開始するために、いくつかのデータベースで使われるキーワードは何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "BEGIN",
+        "explanation": "`BEGIN TRANSACTION` または単に `BEGIN` でトランザクションを開始します。ここから `COMMIT` または `ROLLBACK` までの処理が一つの単位となります。",
+        "category": "TCL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "テーブルの列にデフォルト値を設定する制約を完成させてください。\n`CREATE TABLE products ( price INT [ ] 0 );`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "DEFAULT",
+        "explanation": "`DEFAULT` 制約は、`INSERT` 時に値が指定されなかった場合に、自動的に設定される値を定義します。",
+        "category": "制約",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`orders` テーブルの `user_id` 列が、`users` テーブルの `id` 列を参照する外部キー制約を定義するキーワードは何ですか？\n`FOREIGN KEY (user_id) [ ] users(id)`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "REFERENCES",
+        "explanation": "`REFERENCES` キーワードは、外部キーがどのテーブルのどの列を参照するかを指定します。",
+        "category": "制約",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`SELECT` 文の結果に `total_price` という別名を付ける構文を完成させてください。\n`SELECT price * quantity [ ] total_price FROM order_details;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "AS",
+        "explanation": "`AS` キーワードを使って、計算結果の列や元の列に分かりやすい別名（エイリアス）を付けることができます。",
+        "category": "基本構文",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`JOIN` でテーブルを結合する際、結合条件を指定するために使う句は何ですか？\n`... JOIN orders [ ] users.id = orders.user_id;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "ON",
+        "explanation": "`ON` 句は、どの列のどの値が一致した場合にテーブルを結合するか、というルールを定義します。",
+        "category": "JOIN",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLで複数行にわたるコメントを記述するために、コメントの開始と終了を示す記号は何と何ですか？（開始記号,終了記号 の形式で）",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "/*,*/",
+        "explanation": "`/*` と `*/` で囲まれた範囲が複数行のコメントとして扱われます。一行コメントは `--` です。",
+        "category": "基本構文",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`users` テーブルと `departments` テーブルがあります。`users` テーブルのすべての行を表示しつつ、部署名も表示する結合は何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "LEFT JOIN",
+        "explanation": "`FROM users LEFT JOIN departments ON ...` とすることで、部署に所属していないユーザー（`departments` に対応する行がない）も結果に含まれます。",
+        "category": "JOIN",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "データベースからすべての権限をユーザーから剥奪するには、`[ ] ALL PRIVILEGES FROM 'user'@'localhost';` のように書きます。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "REVOKE",
+        "explanation": "`REVOKE` 文は、`GRANT` で与えられた権限を取り消すために使用します。",
+        "category": "DCL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`price` 列のデータ型を `INTEGER` から `DECIMAL(10, 2)` に変更する構文を完成させてください。\n`ALTER TABLE products [ ] COLUMN price DECIMAL(10, 2);`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "MODIFY",
+        "explanation": "既存の列の定義を変更するには `ALTER TABLE ... MODIFY COLUMN ...` を使います。キーワードは `ALTER COLUMN` など、データベースによって異なる場合があります。",
+        "category": "DDL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "文字列 `'Pico'` の文字数を返す関数は何ですか？ `[ ]('Pico')`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "LENGTH",
+        "explanation": "多くのデータベースでは `LENGTH()` または `LEN()` が文字列の長さをバイト数または文字数で返します。",
+        "category": "関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "文字列 `' apple '` の先頭の空白だけを取り除く関数は何ですか？ `[ ](' apple ')`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "LTRIM",
+        "explanation": "`LTRIM` (Left Trim) は先頭の空白を、`RTRIM` (Right Trim) は末尾の空白を、`TRIM` は両方の空白を取り除きます。",
+        "category": "関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "数値 `123.456` を小数点以下第1位で四捨五入する関数を完成させてください。\n`[ ](123.456, 1)`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "ROUND",
+        "explanation": "`ROUND(number, digits)` は、数値を指定した小数点以下の桁数に丸めます。",
+        "category": "関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`3` の `4` 乗（`81`）を計算する関数は何ですか？ `[ ](3, 4)`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "POWER",
+        "explanation": "`POWER(base, exponent)` は、`base` の `exponent` 乗を計算します。",
+        "category": "関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "現在の日付だけを取得する関数またはキーワードは何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "CURRENT_DATE",
+        "explanation": "`CURRENT_DATE` は、実行された時点の日付を返します。時刻も必要な場合は `CURRENT_TIMESTAMP` を使います。",
+        "category": "関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`SELECT` 文の結果セットを一時的に `cte_name` という名前で定義する句は何ですか？ `[ ] cte_name AS (SELECT ...)`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "WITH",
+        "explanation": "`WITH` 句は共通テーブル式（CTE）を定義します。複雑なクエリを分割して可読性を高めるのに役立ちます。",
+        "category": "高度なSQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLで `score` が `NULL` でない行だけを数えるには `COUNT([ ])` と書きます。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "score",
+        "explanation": "`COUNT(column_name)` は、その列の値が `NULL` でない行の数を数えます。すべての行を数える `COUNT(*)` とは挙動が異なります。",
+        "category": "集計関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "トランザクションのACID特性の「A」は何を意味しますか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "原子性",
+        "explanation": "原子性 (Atomicity) は、トランザクション内の処理が「すべて実行される」か「まったく実行されない」かのどちらかであることを保証します。",
+        "category": "TCL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLで、列の値が一意であることを保証する制約は `PRIMARY KEY` と `[ ]` です。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "UNIQUE",
+        "explanation": "`UNIQUE` 制約は、主キーと同様に値の重複を許しませんが、テーブルに複数設定できるなどの違いがあります。",
+        "category": "制約",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`ORDER BY` 句で、`NULL` 値を常に最後に表示させたい場合、`NULLS [ ]` というキーワードを追加します（一部のDB）。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "LAST",
+        "explanation": "逆に最初に表示させたい場合は `NULLS FIRST` を使います。`NULL` のデフォルトのソート順はデータベースに依存するため、明示的に指定するのが安全です。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLの `[ ]` 演算子は、サブクエリが1行以上の行を返す場合に `True` を返します。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "EXISTS",
+        "explanation": "`WHERE EXISTS (SELECT ...)` のように使い、関連するデータが存在するかどうかを効率的にチェックするのに便利です。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`price` 列と `tax` 列の合計を計算する `SELECT` 文を完成させてください。\n`SELECT price [ ] tax FROM products;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "+",
+        "explanation": "`+`, `-`, `*`, `/` といった基本的な算術演算子は、`SELECT` 句の中で列に対して直接使うことができます。",
+        "category": "演算子",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "テーブル `A` と `B` の `INNER JOIN` は、両方のテーブルに共通するキーを持つ行だけを返します。この結合を図で表すと「[ ]」の部分になります。（和集合/積集合）",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "積集合",
+        "explanation": "`INNER JOIN` は、2つのテーブルの共通部分（積集合）を抽出する操作と考えることができます。",
+        "category": "JOIN",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "可変長の文字列を格納するのに適したデータ型は `CHAR` ではなく `[ ]` です。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "VARCHAR",
+        "explanation": "`VARCHAR` (Variable-length Character) は、実際のデータ長に応じたストレージを消費するため、効率的です。`CHAR` は固定長です。",
+        "category": "データ型",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "クエリのパフォーマンスを分析するために、データベースがクエリをどのように実行するかという内部的な手順（「[ ]」計画）を確認します。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "実行",
+        "explanation": "実行計画（Execution Plan）は、`EXPLAIN` などのコマンドで確認でき、インデックスが使われているかなどを分析するのに不可欠です。",
+        "category": "高度なSQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "文字列の比較やソートのルール（大文字小文字の区別など）を定義するものを「[ ]」（照合順序）と呼びます。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "Collation",
+        "explanation": "照合順序（Collation）は、データベースや列ごとに設定でき、`_ci` (case-insensitive) や `_cs` (case-sensitive) のように、大文字小文字を区別するかどうかなどを制御できます。",
+        "category": "データベース設計",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "画像や音声などのバイナリデータを格納するためのデータ型を、英語4文字の略称で何と言いますか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "BLOB",
+        "explanation": "`BLOB` は Binary Large Object の略です。大量のテキストデータを格納する `CLOB` (Character Large Object) と対比されます。",
+        "category": "データ型",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`ORDER BY` 句で何も指定しない場合、デフォルトのソート順序は「[ ]」です。（昇順/降順）",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "昇順",
+        "explanation": "デフォルトは昇順 (`ASC`) です。降順にしたい場合は、明示的に `DESC` を指定する必要があります。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "データベース内のすべてのオブジェクト（テーブル、ビューなど）を完全に削除する構文を完成させてください。\n`[ ] DATABASE my_database;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "DROP",
+        "explanation": "`DROP DATABASE` は、データベースとその中のすべてのオブジェクトを完全に削除する、非常に強力で危険なコマンドです。",
+        "category": "DDL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`SELECT` 文で `IN` 演算子のリストにサブクエリの結果を指定することはできますか？（はい/いいえ）",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "はい",
+        "explanation": "`WHERE user_id IN (SELECT id FROM users WHERE is_active = TRUE)` のように、サブクエリを使って動的にリストを作成することができます。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`GROUP_CONCAT()` (MySQL) や `STRING_AGG()` (PostgreSQL) は、グループ化された複数の行の文字列を、一つの文字列に「[ ]」する集計関数です。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "連結",
+        "explanation": "例えば、各ユーザーが持つタグをカンマ区切りの一つの文字列としてリストアップする、といった場合に便利です。",
+        "category": "集計関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "トランザクション内に中間的な復帰ポイントを設定するコマンドは何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "SAVEPOINT",
+        "explanation": "長いトランザクションの一部だけを取り消したい場合に `ROLLBACK TO SAVEPOINT` を使うことで、トランザクション全体をロールバックせずに済みます。",
+        "category": "TCL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`ISNULL()` (SQL Server) や `IFNULL()` (MySQL) と同じ機能を持ち、標準SQLで定義されている関数は何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "COALESCE",
+        "explanation": "これらの関数は、値が `NULL` の場合に代替値を返します。`COALESCE` は複数の引数を取れるため、より汎用性が高いです。",
+        "category": "関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLの `EXPLAIN` コマンドは、クエリの「[ ]」計画を表示します。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "実行",
+        "explanation": "`EXPLAIN` は、データベースがそのクエリをどのように実行するかという内部的な手順を表示します。パフォーマンスチューニングに不可欠なツールです。",
+        "category": "高度なSQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "ユーザーごとにテーブルへのアクセス権限を細かく制御するのは、「[ ]」（データ制御言語）の役割です。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "DCL",
+        "explanation": "`GRANT` や `REVOKE` といったDCLを使って、ユーザーごとにテーブルや列へのアクセス権限を制御します。",
+        "category": "DCL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLで `!=` と同じ「等しくない」を意味する、もう一つの比較演算子は何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "<>",
+        "explanation": "`<>` は標準SQLで定義されていますが、多くのデータベースシステムでは `!=` も同じ意味でサポートされています。",
+        "category": "演算子",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "リレーショナルデータベースではない、ドキュメント指向やキーバリュー型のデータベースを総称して「[ ]」データベースと呼びます。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "NoSQL",
+        "explanation": "NoSQL (Not only SQL) データベースは、柔軟なデータ構造を持つことが多く、大規模な分散システムで利用されることが多いです。",
+        "category": "データベースの種類",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`SELECT` 文の問い合わせ結果を、別のテーブルに直接挿入する構文を完成させてください。\n`[ ] INTO new_table SELECT * FROM old_table;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "INSERT",
+        "explanation": "`INSERT INTO ... SELECT ...` という構文は、バックアップテーブルの作成や、データの集計結果を新しいテーブルに保存する際などに便利です。",
+        "category": "DML",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLの `CURRENT_DATE` は日付のみを返しますが、時刻のみを返す関数は何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "CURRENT_TIME",
+        "explanation": "`CURRENT_TIME` は現在時刻（時、分、秒）を返します。日付と時刻の両方が必要な場合は `CURRENT_TIMESTAMP` を使います。",
+        "category": "関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "単一のテーブルに基づき、集計や `DISTINCT` を含まないなど、特定の条件を満たすビューを「[ ]」ビューと呼び、データの更新が可能です。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "更新可能",
+        "explanation": "更新可能ビュー（Updatable View）に対して `INSERT` や `UPDATE` を行うと、元のテーブルが更新されます。",
+        "category": "DDL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "すべてのテーブルに必ず主キーを設定する必要がありますか？（はい/いいえ）",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "いいえ",
+        "explanation": "主キーを設定しなくてもテーブルは作成できますが、リレーショナルデータベースの設計上、各行を一意に識別できる主キーを設定することが強く推奨されます。",
+        "category": "制約",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLの `HAVING` 句は、`WHERE` 句の代わりとして使えますか？（はい/いいえ）",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "いいえ",
+        "explanation": "役割が明確に異なります。`WHERE` は行レベルでフィルタリングし、`HAVING` はグループ化後の集計結果でフィルタリングします。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLの `DELETE` 文で `WHERE` 句を省略するとどうなりますか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "すべての行が削除される",
+        "explanation": "エラーにはならず、テーブルのすべての行が削除されてしまうため、非常に危険な操作です。",
+        "category": "DML",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLの `SELECT` 句で、`users.*` のようにテーブル名を指定してすべての列を選択することはできますか？（はい/いいえ）",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "はい",
+        "explanation": "複数のテーブルをJOINする場合に、どちらのテーブルの列かを明確にするため `SELECT users.*, orders.order_date FROM ...` のように使われます。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLの `LAG()` や `LEAD()` は、現在の行の前後の行のデータを取得できる、何という種類の関数ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "ウィンドウ関数",
+        "explanation": "ウィンドウ関数を使うと、`GROUP BY` で行を集約することなく、行をまたいだ計算（前期比の計算など）ができます。",
+        "category": "高度なSQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`UNION` で結合するクエリの `ORDER BY` 句は、どの `SELECT` 文の後に記述しますか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "最後のSELECT文",
+        "explanation": "`ORDER BY` 句は、`UNION` で結合された最終的な結果セット全体に対して適用されるため、最後の `SELECT` 文の後に一度だけ記述します。",
+        "category": "集合演算子",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLで `age` が `10`, `20`, `30` のいずれでも「ない」行を検索する条件式を完成させてください。\n`WHERE age [ ] IN (10, 20, 30)`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "NOT",
+        "explanation": "`NOT IN` を使うことで、指定したリストに含まれない値を持つ行を効率的に検索できます。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`LEFT JOIN` の基準となる、常に行がすべて結果に含まれるテーブルはどちらですか？（左側/右側）",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "左側",
+        "explanation": "`LEFT JOIN` は左側のテーブルを主軸とし、それに対応する右側のテーブルのデータを結合します。対応がなければ右側は `NULL` になります。",
+        "category": "JOIN",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "データベースのパフォーマンスを向上させるために、クエリオプティマイザが参照する、データの分布などに関する統計情報を何と呼びますか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "統計情報",
+        "explanation": "統計情報（Statistics）が古いと、非効率な実行計画が選択されてしまうことがあります。そのため、定期的な更新が重要です。",
+        "category": "高度なSQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`NULL` 値を含む列に対して `AVG()` を実行すると、`NULL` はどのように扱われますか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "無視される",
+        "explanation": "`AVG()` をはじめ、ほとんどの集計関数は `NULL` 値を計算の対象から除外します。分母の数にも含まれません。",
+        "category": "集計関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "テーブル `A` と `B` があります。`A` には存在するが `B` には存在しない行を取得する集合演算子は何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "EXCEPT",
+        "explanation": "`A EXCEPT B` は、Aの差集合（`A - B`）を計算します。Oracleでは `MINUS` を使います。",
+        "category": "集合演算子",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "主キーは、`NOT NULL` と `[ ]` という2つの制約を組み合わせたものと考えることができます。",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "UNIQUE",
+        "explanation": "主キーは、テーブル内の行を一意に識別するためのものであり、その値は `NULL` であってはならず、かつ重複も許されません。",
+        "category": "制約",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`SELECT * FROM users;` と `SELECT * from users;` のように、SQLキーワードの大文字と小文字は区別されますか？（はい/いいえ）",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "いいえ",
+        "explanation": "SQLキーワードは通常、大文字と小文字を区別しません。ただし、可読性のために大文字で書くスタイルが一般的です。",
+        "category": "基本構文",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "データベーストランザクションが持つべき4つの性質（原子性、一貫性、独立性、永続性）を総称して何と呼びますか？（アルファベット4文字）",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "ACID",
+        "explanation": "ACIDは、Atomicity, Consistency, Isolation, Durability の頭文字で、信頼性の高いトランザクションシステムの要件とされています。",
+        "category": "TCL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`SELECT` 文で、すべての行を取得する代わりに、ランダムに10%の行をサンプリングする、といった機能を持つ句は何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "TABLESAMPLE",
+        "explanation": "巨大なテーブルのデータ分布を高速に把握したい場合などに便利です。ただし、すべてのデータベースでサポートされているわけではありません。",
+        "category": "高度なSQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLで、`'abc'` と `'abc  '` のように末尾の空白が異なる文字列を `=` で比較すると、結果はどうなりますか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "等しい",
+        "explanation": "標準SQLでは、短い方の文字列が長い方の長さに合うように空白でパディングされてから比較されるため、この2つは等しいと評価されます。",
+        "category": "基本構文",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLの `SUM()` 関数は、`NULL` 値を `0` として扱って合計を計算する。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "いいえ",
+        "explanation": "`SUM()` をはじめとするほとんどの集計関数は、計算の対象から `NULL` 値を完全に無視（除外）します。",
+        "category": "集計関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLの `ROLLUP` 演算子は、`GROUP BY` 句で指定された列の階層的な小計と総計を生成する。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "はい",
+        "explanation": "`GROUP BY ROLLUP (A, B)` は、`(A, B)`ごとの集計、`(A)`ごとの小計、そして全体の総計を一度に計算します。",
+        "category": "高度なSQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`ON DELETE SET NULL` は、参照整合性を保つためのどのような制約の一部ですか？",
+        "choice_a": "主キー制約",
+        "choice_b": "外部キー制約",
+        "choice_c": "UNIQUE制約",
+        "choice_d": "CHECK制約",
+        "correct_answer": "b",
+        "explanation": "これは外部キー制約のオプションで、参照先の親レコードが削除された場合に、参照元の外部キー列の値を `NULL` に設定する動作を定義します。",
+        "category": "制約",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLの `CUBE` 演算子は、`GROUP BY` で指定された列のすべての可能な組み合わせの小計を生成する。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "はい",
+        "explanation": "`GROUP BY CUBE (A, B)` は、`(A, B)`, `(A)`, `(B)`, `()` のすべての組み合わせで集計を行います。`ROLLUP` よりも多くの集計結果を生成します。",
+        "category": "高度なSQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLの `IS` 演算子は、`IS NULL` と `IS NOT NULL` という形式でしか使えませんか？",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "標準SQLでは `IS TRUE`, `IS FALSE`, `IS UNKNOWN` のように、ブール値や三値論理の真理値との比較にも使用されます。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLの `ALTER TABLE` は、テーブル名の変更も行うことができますか？",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "`ALTER TABLE old_name RENAME TO new_name;` のような構文でテーブル名を変更します。",
+        "category": "DDL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLの `BOOLEAN` (または `BOOL`) データ型は、`TRUE` と `FALSE` の2つの値しか取れない。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "SQLの論理体系は三値論理に基づいているため、`NULL` との比較の結果として `UNKNOWN` という第3の状態も取り得ます。",
+        "category": "データ型",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`REVOKE` 文は、`GRANT` 文で与えた権限を取り消すために使用します。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "`GRANT` と `REVOKE` は、データベースのアクセス制御を行うためのDCL（データ制御言語）です。",
+        "category": "DCL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLの `CURRENT_USER` は、現在データベースに接続しているユーザーの名前を返す関数です。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "監査ログなどで、誰が操作を行ったかを記録するのに使われます。",
+        "category": "関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "すべてのリレーショナルデータベースは、SQLを唯一の問い合わせ言語として使用しますか？",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "SQLがデファクトスタンダードですが、一部のデータベースは独自の問い合わせ言語もサポートしています。",
+        "category": "基本構文",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`ON DELETE SET NULL` は、どの制約で使われるオプションですか？",
+        "choice_a": "主キー制約",
+        "choice_b": "外部キー制約",
+        "choice_c": "UNIQUE制約",
+        "choice_d": "CHECK制約",
+        "correct_answer": "b",
+        "explanation": "これは外部キー制約のオプションで、参照先の親レコードが削除された場合に、参照元の外部キー列の値を `NULL` に設定する動作を定義します。",
+        "category": "制約",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLで `INTEGER` 型と `FLOAT` 型を足し算した場合、結果の型はどうなりますか？",
+        "choice_a": "INTEGER",
+        "choice_b": "FLOAT",
+        "choice_c": "エラー",
+        "choice_d": "VARCHAR",
+        "correct_answer": "b",
+        "explanation": "異なる数値型を演算する場合、通常はより表現範囲の広い（精度の高い）型に暗黙的に変換されます。この場合、結果は `FLOAT` またはそれに類する型になります。",
+        "category": "データ型",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "ウィンドウ関数の `LAG()` は、現在の行より「[ ]」の行の値を取得します。",
+        "choice_a": "前",
+        "choice_b": "後",
+        "choice_c": "最初",
+        "choice_d": "最後",
+        "correct_answer": "a",
+        "explanation": "`LAG()` は現在の行より「前」の行のデータを取得します。「後」の行のデータを取得するのは `LEAD()` 関数です。",
+        "category": "高度なSQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`UNION` で結合する2つの `SELECT` 文は、同じ数の列を同じ「[ ]」で返す必要があります。",
+        "choice_a": "列名",
+        "choice_b": "データ型",
+        "choice_c": "順序",
+        "choice_d": "主キー",
+        "correct_answer": "b",
+        "explanation": "列の数やデータ型（または互換性のある型）が一致していないと、結果セットを正しく縦に結合できないため、エラーになります。",
+        "category": "集合演算子",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLでは、`NULL` 値は `COUNT(*)` の集計に「[ ]」ます。",
+        "choice_a": "含まれ",
+        "choice_b": "含まれ",
+        "choice_c": "場合による",
+        "choice_d": "エラーになる",
+        "correct_answer": "a",
+        "explanation": "`COUNT(*)` は行そのものを数えるため、列の値が `NULL` かどうかに関わらずカウントされます。`COUNT(column)` は `NULL` を除外します。",
+        "category": "集計関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLの `LEFT JOIN` は、`LEFT [ ] JOIN` と完全に同じ意味です。",
+        "choice_a": "INNER",
+        "choice_b": "OUTER",
+        "choice_c": "CROSS",
+        "choice_d": "SELF",
+        "correct_answer": "b",
+        "explanation": "`OUTER` キーワードはオプションであり、省略可能です。同様に `RIGHT JOIN` と `RIGHT OUTER JOIN` も同じです。",
+        "category": "JOIN",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLの `PIVOT` 演算子は、行指向のデータを「[ ]」指向のデータ（クロス集計表）に変換します。",
+        "choice_a": "列",
+        "choice_b": "キー",
+        "choice_c": "値",
+        "choice_d": "インデックス",
+        "correct_answer": "a",
+        "explanation": "一部のデータベースシステムでサポートされており、行の値を列の見出しに変換する強力な機能です。逆の操作は `UNPIVOT` です。",
+        "category": "高度なSQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLの `DELETE` 文は、テーブルに定義された「[ ]」を起動させることがあります。",
+        "choice_a": "トリガー",
+        "choice_b": "インデックス",
+        "choice_c": "シーケンス",
+        "choice_d": "ビュー",
+        "correct_answer": "a",
+        "explanation": "テーブルに対して `ON DELETE` トリガーが定義されている場合、`DELETE` 文が実行されると、そのトリガーも自動的に起動します。",
+        "category": "DML",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLの `TRUNCATE` 文では、`[ ]` 句を使って特定の行だけを削除することはできません。",
+        "choice_a": "WHERE",
+        "choice_b": "HAVING",
+        "choice_c": "GROUP BY",
+        "choice_d": "ORDER BY",
+        "correct_answer": "a",
+        "explanation": "`TRUNCATE` は常にテーブルの「すべての行」を削除し、`WHERE` 句は使えません。",
+        "category": "DML",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLの `LIKE` 演算子で、大文字と小文字が区別されるかどうかは、データベースの「[ ]」設定に依存します。",
+        "choice_a": "照合順序",
+        "choice_b": "文字コード",
+        "choice_c": "バージョン",
+        "choice_d": "ストレージエンジン",
+        "correct_answer": "a",
+        "explanation": "照合順序（Collation）の設定によって、大文字と小文字を区別するか（case-sensitive）、しないか（case-insensitive）が決まります。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "テーブル `T` が空の場合、`SELECT AVG(score) FROM T` は何を返しますか？",
+        "choice_a": "0",
+        "choice_b": "エラー",
+        "choice_c": "NULL",
+        "choice_d": "空のセット",
+        "correct_answer": "c",
+        "explanation": "`COUNT` 以外のほとんどの集計関数は、集計対象の行が存在しない場合、`0` ではなく `NULL` を返します。これはよくある勘違いです。",
+        "category": "ひっかけ",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`WHERE age = 10 OR age = 20 AND gender = 'M'` という条件式は、どのように解釈されますか？",
+        "choice_a": "(age = 10 OR age = 20) AND gender = 'M'",
+        "choice_b": "age = 10 OR (age = 20 AND gender = 'M')",
+        "choice_c": "左から順に評価される",
+        "choice_d": "構文エラーになる",
+        "correct_answer": "b",
+        "explanation": "SQLでは `AND` 演算子は `OR` 演算子よりも優先順位が高いためです。「年齢が10のすべての人」または「年齢が20の男性」が対象となり、意図しない結果になることがあります。",
+        "category": "ひっかけ",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`NOT IN (サブクエリ)` を使う際に、サブクエリの結果に `NULL` が1行でも含まれていると、クエリ全体の結果はどうなりますか？",
+        "choice_a": "NULL を除外して判定される",
+        "choice_b": "`NULL` を `0` として判定される",
+        "choice_c": "常に何も返さない（空の結果セットになる）",
+        "choice_d": "エラーになる",
+        "correct_answer": "c",
+        "explanation": "これは有名なSQLの罠です。`val NOT IN (1, NULL)` は `val <> 1 AND val <> NULL` と評価されますが、`val <> NULL` の結果が常に `UNKNOWN` となるため、全体の条件が `True` になることはありません。",
+        "category": "ひっかけ",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`LEFT JOIN` を使ったクエリで、左テーブルの行をフィルタリングしたい場合、その条件を `WHERE` 句に書くとどうなりますか？",
+        "choice_a": "意図通りに左テーブルの行がフィルタリングされる",
+        "choice_b": "右テーブルの行がフィルタリングされる",
+        "choice_c": "エラーになる",
+        "choice_d": "結果的に `INNER JOIN` と同じになってしまうことがある",
+        "correct_answer": "d",
+        "explanation": "`WHERE` 句は `JOIN` が完了した後に適用されるため、`NULL` で埋められた行が条件（例: `WHERE right_table.col IS NOT NULL`）によって除外され、`INNER JOIN` と同じ結果になることがあります。結合前にフィルタしたい場合は `ON` 句に条件を追加します。",
+        "category": "ひっかけ",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`COUNT(column)` と `COUNT(*)` の主な違いは何ですか？",
+        "choice_a": "`COUNT(*)` の方が常に高速である",
+        "choice_b": "`COUNT(column)` は `NULL` 値を数えないが、`COUNT(*)` は数える",
+        "choice_c": "`COUNT(*)` は主キー列のみを数える",
+        "choice_d": "機能的な違いはない",
+        "correct_answer": "b",
+        "explanation": "`COUNT(column)` は指定された列の値が `NULL` でない行の数を返します。一方、`COUNT(*)` は行そのものを数えるため、`NULL` の有無に関わらずテーブルの総行数を返します。",
+        "category": "ひっかけ",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLにおいて `NULLIF(expr1, expr2)` 関数はどのような値を返しますか？",
+        "choice_a": "`expr1` と `expr2` が等しい場合に `NULL` を、等しくない場合に `expr1` を返す",
+        "choice_b": "`expr1` が `NULL` の場合に `expr2` を返す",
+        "choice_c": "`expr1` と `expr2` が両方 `NULL` の場合に `True` を返す",
+        "choice_d": "`expr1` と `expr2` のうち `NULL` でない方を返す",
+        "correct_answer": "a",
+        "explanation": "ゼロ除算エラーを避けるために `AVG(price / NULLIF(quantity, 0))` のように、分母がゼロの場合に `NULL` に変換する、といった用途で使われます。",
+        "category": "関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLで文字列 `'abc'` と `'abc  '` (末尾に空白) を `=` で比較した場合、標準SQLではどのような結果になりますか？",
+        "choice_a": "等しいと評価される",
+        "choice_b": "等しくないと評価される",
+        "choice_c": "エラーになる",
+        "choice_d": "データベースの設定に依存する",
+        "correct_answer": "a",
+        "explanation": "標準SQLの比較ルールでは、短い方の文字列が長い方の長さに合うように空白でパディング（埋められて）から比較されるため、この2つは等しいと評価されます。",
+        "category": "ひっかけ",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "次のうち、DDL（データ定義言語）ではないコマンドはどれですか？",
+        "choice_a": "CREATE",
+        "choice_b": "ALTER",
+        "choice_c": "GRANT",
+        "choice_d": "DROP",
+        "correct_answer": "c",
+        "explanation": "`GRANT` はユーザーに権限を付与するコマンドで、DCL（データ制御言語）に分類されます。",
+        "category": "SQLの分類",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "ビュー（VIEW）に対する `ORDER BY` 句の扱いで正しいものはどれですか？",
+        "choice_a": "ビューの `CREATE` 文に `ORDER BY` を含めると、ビューを `SELECT` した際に常にその順序で返される",
+        "choice_b": "ビューの `CREATE` 文に `ORDER BY` は含めることができない（一部例外を除く）",
+        "choice_c": "ビューを `SELECT` する際に `ORDER BY` は使えない",
+        "choice_d": "ビューは常に主キーでソートされる",
+        "correct_answer": "b",
+        "explanation": "リレーショナルモデルではテーブル（ビューも含む）に行の順序はないため、通常ビュー定義に `ORDER BY` は含められません。順序が必要な場合は、ビューを `SELECT` する側で `ORDER BY` を指定します。",
+        "category": "ひっかけ",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】プレイヤー `'Hero'` が新しいアイテム `'Potion'` を手に入れました。`inventory` テーブルにこの情報を追加する `INSERT` 文を完成させてください。\n`INSERT INTO inventory (player_name, item_name, quantity) [ ] ('Hero', 'Potion', 1);`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "VALUES",
+        "explanation": "新しい行を挿入するには `INSERT INTO ... VALUES ...` という構文を使います。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】プレイヤー `'Hero'` が持っている `'Potion'` の数を1つ増やします。`inventory` テーブルを更新する `UPDATE` 文を完成させてください。\n`UPDATE inventory SET quantity = quantity + 1 [ ] player_name = 'Hero' AND item_name = 'Potion';`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "WHERE",
+        "explanation": "`UPDATE` 文では `WHERE` 句で更新対象の行を正確に指定することが非常に重要です。`WHERE` を忘れると、すべてのアイテムの `quantity` が増えてしまいます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】レベル `50` 以上のすべてのプレイヤーの名前を `players` テーブルから検索する `SELECT` 文を完成させてください。\n`SELECT name FROM players WHERE [ ] >= 50;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "level",
+        "explanation": "`SELECT` で列を指定し、`FROM` でテーブルを指定し、`WHERE` で条件を指定するのが検索の基本です。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】`players` テーブルと `guilds` テーブルがあります。各プレイヤーの名前と、そのプレイヤーが所属するギルドの名前を表示するために、`guild_id` で2つのテーブルを結合してください。\n`SELECT p.name, g.name FROM players AS p [ ] JOIN guilds AS g ON p.guild_id = g.id;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "INNER",
+        "explanation": "`INNER JOIN` を使うことで、両方のテーブルに関連情報が存在するプレイヤー（＝ギルドに所属しているプレイヤー）だけを抽出できます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】`boss_hp` テーブルのボスの残りHPが `0` 以下になったら、`is_defeated` 列を `TRUE` に更新する処理を自動的に行いたいです。このようなデータベースの仕組みを何と呼びますか？",
+        "choice_a": "ビュー (VIEW)",
+        "choice_b": "プロシージャ (PROCEDURE)",
+        "choice_c": "トリガー (TRIGGER)",
+        "choice_d": "シーケンス (SEQUENCE)",
+        "correct_answer": "c",
+        "explanation": "トリガーは、`INSERT`, `UPDATE`, `DELETE` といった特定のイベントが発生した際に、自動的に実行される処理を定義する仕組みです。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】すべてのプレイヤーの平均レベルを計算する `SELECT` 文を完成させてください。\n`SELECT [ ](level) FROM players;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "AVG",
+        "explanation": "`AVG()` は平均値を計算する集計関数です。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】各ギルド（`guild_name`）に所属するプレイヤーの人数を数える `SELECT` 文を完成させてください。\n`SELECT guild_name, COUNT(*) FROM players [ ] BY guild_name;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "GROUP",
+        "explanation": "`GROUP BY` 句を使うことで、`guild_name` ごとにグループ化し、それぞれのグループの行数を `COUNT(*)` で数えることができます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】プレイヤー `'Hero'` がゲームからキャラクターを削除しました。`players` テーブルから対応する行を削除する `DELETE` 文を完成させてください。\n`DELETE FROM players WHERE name = '[ ]';`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "Hero",
+        "explanation": "`DELETE` 文では `WHERE` 句で削除対象の行を正確に指定します。文字列の値はシングルクォーテーションで囲みます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】アイテム `'Sword'` または `'Shield'` を持っているすべてのプレイヤーを検索する `WHERE` 句を完成させてください。\n`WHERE item_name [ ] ('Sword', 'Shield');`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "IN",
+        "explanation": "`IN` 演算子を使うと、複数の `OR` 条件を簡潔に記述できます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】最もレベルが高いプレイヤートップ3の名前とレベルを降順で取得する `SELECT` 文を完成させてください。\n`SELECT name, level FROM players ORDER BY level [ ] LIMIT 3;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "DESC",
+        "explanation": "`ORDER BY` で `DESC` を指定すると降順（大きい順）に並べ替えられ、`LIMIT` で取得する行数を制限できます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`CHAR(10)` 型の列に `'abc'` という文字列を格納した場合、実際に格納される値はどうなりますか？",
+        "choice_a": "'abc'",
+        "choice_b": "'abc' の後に7つの空白が続く文字列",
+        "choice_c": "エラーになる",
+        "choice_d": "データベースに依存する",
+        "correct_answer": "b",
+        "explanation": "`CHAR` は固定長文字列なので、定義された長さに満たない場合は、残りの部分が空白文字で埋められます（パディングされます）。",
+        "category": "ひっかけ",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "次のうち、ウィンドウ関数ではないものはどれですか？",
+        "choice_a": "ROW_NUMBER()",
+        "choice_b": "LAG()",
+        "choice_c": "SUM()",
+        "choice_d": "RANK()",
+        "correct_answer": "c",
+        "explanation": "`SUM()` は通常、`GROUP BY` と共に使われる集計関数ですが、`SUM() OVER (...)` のように `OVER` 句を伴うことでウィンドウ関数としても機能します。この問題は、その二面性を突いたひっかけです。",
+        "category": "ひっかけ",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLの `TRIM('xyz' FROM 'xxxyyyxyyzz')` のような構文で、文字列の両端から指定した文字セットを取り除くことができます。この結果はどうなりますか？",
+        "choice_a": "yyy",
+        "choice_b": "yyyxyy",
+        "choice_c": "xxxyyyxyyzz",
+        "choice_d": "エラーになる",
+        "correct_answer": "a",
+        "explanation": "この形式の `TRIM` は、先頭と末尾から、指定された文字セット（`x`, `y`, `z` のいずれか）に一致する文字をすべて取り除きます。中間の文字はそのまま残ります。",
+        "category": "関数",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLの `ALL` 演算子は、`= ALL (サブクエリ)` のように使った場合、どのような意味になりますか？",
+        "choice_a": "サブクエリのいずれかの値と等しい",
+        "choice_b": "サブクエリのすべての値と等しい",
+        "choice_c": "サブクエリが返す行数が1行で、その値と等しい",
+        "choice_d": "bとcの両方",
+        "correct_answer": "d",
+        "explanation": "サブクエリのすべての値と等しい、ということは、サブクエリがただ一つの値しか返さず、かつその値と等しい場合にしか `True` になり得ません。これは `IN` とは大きく異なる挙動です。",
+        "category": "ひっかけ",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQL標準では、`ORDER BY` 句に `NULLS FIRST` または `NULLS LAST` を指定することで、`NULL` 値のソート順を明示的に制御できます。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "その通りです。`NULL` のデフォルトのソート順はデータベースに依存するため、順序を保証したい場合は明示的に指定するのが安全です。",
+        "category": "DQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`CHECK (price > 0)` のような制約は、既存のデータに違反があってもテーブルに追加できる。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "テーブルに `CHECK` 制約を追加する際、通常は既存のすべてのデータがその制約を満たしているかどうかがチェックされます。違反があれば制約の追加は失敗します。",
+        "category": "ひっかけ",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLで、`'a' || NULL` のように文字列と `NULL` を連結すると、結果はどうなりますか？",
+        "choice_a": "'a'",
+        "choice_b": "エラー",
+        "choice_c": "NULL",
+        "choice_d": "データベースに依存する",
+        "correct_answer": "d",
+        "explanation": "多くのデータベース（PostgreSQLなど）では `NULL` が返されますが、Oracleでは `'a'` が返されます。`CONCAT` 関数の挙動も異なるため、`NULL` の扱いは常に注意が必要です。",
+        "category": "ひっかけ",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "データベースの正規化の第一正規形（1NF）が満たすべき条件はどれですか？",
+        "choice_a": "主キーが設定されていること",
+        "choice_b": "すべての列が、主キー全体に対して関数従属していること",
+        "choice_c": "すべての列の値が、一つの値（スカラ値）であること（繰り返しグループを持たない）",
+        "choice_d": "推移的関数従属性が存在しないこと",
+        "correct_answer": "c",
+        "explanation": "第一正規形は、一つのセルに複数の値（カンマ区切りのリストなど）が入っている状態を排除し、各列の原子性を保証します。",
+        "category": "データベース設計",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "SQLの `INTERSECT` 演算子は、`JOIN` よりも常に高速である。",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "b",
+        "explanation": "両者は目的が異なるため、一概にどちらが速いとは言えません。`INTERSECT` は重複排除のためのソートやハッシュ処理を伴うため、データ量やインデックスによっては `JOIN` の方が速いことも多いです。",
+        "category": "ひっかけ",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "`SELECT` 文の `FROM` 句に、`JOIN` された結果を返す関数（テーブル値関数）を指定することはできますか？",
+        "choice_a": "はい",
+        "choice_b": "いいえ",
+        "correct_answer": "a",
+        "explanation": "PostgreSQLなど多くのデータベースでは、`FROM my_function(param)` のように、`FROM` 句でテーブルを返す関数を呼び出すことができます。",
+        "category": "高度なSQL",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】新しいプレイヤー `'Luna'` (ID: 4, Job: 'Mage', Level: 1) を `players` テーブルに登録する `INSERT` 文を完成させてください。\n`INSERT INTO players (id, name, job, level) VALUES (4, 'Luna', 'Mage', [ ]);`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "1",
+        "explanation": "`INSERT` 文の `VALUES` 句には、列の順序に合わせて挿入する値を指定します。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】プレイヤー `'Luna'` がレベルアップしました。`players` テーブルの `level` を `2` に更新する `UPDATE` 文を完成させてください。\n`UPDATE players SET level = 2 [ ] name = 'Luna';`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "WHERE",
+        "explanation": "`UPDATE` 文では、`WHERE` 句で更新対象の行を特定することが非常に重要です。忘れると、すべてのプレイヤーのレベルが2になってしまいます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】職業が `'Warrior'` のプレイヤーをすべて検索する `SELECT` 文を完成させてください。\n`SELECT * FROM players WHERE job = '[ ]';`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "Warrior",
+        "explanation": "`WHERE` 句で文字列の値を比較する場合、シングルクォーテーションで囲みます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】`inventory` テーブルから、プレイヤー `'Luna'` が持っているアイテムをすべて削除する `DELETE` 文を完成させてください。\n`DELETE FROM inventory WHERE player_name = '[ ]';`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "Luna",
+        "explanation": "`DELETE` 文でも、`WHERE` 句で削除対象の行を正確に指定することが重要です。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】すべてのプレイヤーの人数を数える `SELECT` 文を完成させてください。\n`SELECT COUNT([ ]) FROM players;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "*",
+        "explanation": "`COUNT(*)` は、テーブルの総行数を数えるための最も一般的な方法です。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】レベルが `10` から `20` までのプレイヤーを検索する `WHERE` 句を完成させてください。\n`WHERE level [ ] 10 AND 20;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "BETWEEN",
+        "explanation": "`BETWEEN` 演算子を使うと、範囲内の値を簡単に検索できます。境界値（10と20）も含まれます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】`'Potion'` を `5` 個以上持っているプレイヤーを `inventory` テーブルから検索する `WHERE` 句を完成させてください。\n`WHERE item_name = 'Potion' [ ] quantity >= 5;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "AND",
+        "explanation": "`AND` 演算子を使うことで、複数の条件を組み合わせて、より詳細な絞り込みができます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】`players` テーブルのすべてのプレイヤーの名前を、レベルが高い順に表示する `SELECT` 文を完成させてください。\n`SELECT name FROM players ORDER BY level [ ];`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "DESC",
+        "explanation": "`ORDER BY` 句で `DESC` を指定すると降順（大きい順）に並べ替えられます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】職業（`job`）の種類（重複を除く）を一覧表示する `SELECT` 文を完成させてください。\n`SELECT [ ] job FROM players;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "DISTINCT",
+        "explanation": "`DISTINCT` キーワードを使うと、結果セットから重複する行を除外できます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】すべてのプレイヤーの中で、最も高いレベルを調べる `SELECT` 文を完成させてください。\n`SELECT [ ](level) FROM players;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "MAX",
+        "explanation": "`MAX()` は、指定した列の最大値を返す集計関数です。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】職業（`job`）ごとのプレイヤーの平均レベルを計算する `SELECT` 文を完成させてください。\n`SELECT job, [ ](level) FROM players GROUP BY job;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "AVG",
+        "explanation": "`GROUP BY` 句と集計関数 `AVG()` を組み合わせることで、カテゴリごとの平均値を計算できます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】`'A'` から始まる名前のプレイヤーを検索する `WHERE` 句を完成させてください。\n`WHERE name [ ] 'A%';`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "LIKE",
+        "explanation": "`LIKE` 演算子とワイルドカード `%` を使うことで、前方一致検索ができます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】プレイヤー `'Hero'` の所持金 (`gold`) を `50` 減らす `UPDATE` 文を完成させてください。\n`UPDATE players SET gold = gold - [ ] WHERE name = 'Hero';`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "50",
+        "explanation": "`SET` 句では、`列 = 列 (演算子) 値` のように、現在の値に基づいて計算した結果で更新することができます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】ギルドに所属していない（`guild_id` が `NULL` の）プレイヤーを検索する `WHERE` 句を完成させてください。\n`WHERE guild_id [ ] NULL;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "IS",
+        "explanation": "`NULL` かどうかを判定するには、`=` ではなく `IS` 演算子を使います。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】`players` テーブルに、新しく `birthplace` (出身地) という文字列型の列を追加する `ALTER TABLE` 文を完成させてください。\n`ALTER TABLE players [ ] COLUMN birthplace VARCHAR(50);`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "ADD",
+        "explanation": "`ALTER TABLE ... ADD COLUMN ...` で、既存のテーブルに新しい列を追加できます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】プレイヤーのレベルが `10` 未満「ではない」プレイヤーを検索する `WHERE` 句を完成させてください。\n`WHERE [ ] (level < 10);`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "NOT",
+        "explanation": "`NOT` 演算子を使うと、条件式の結果を反転させることができます。これは `WHERE level >= 10` と同じ意味になります。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】`id` が `1` のプレイヤーの名前 (`name`) を `'Hero'` から `'Legend'` に変更する `UPDATE` 文を完成させてください。\n`UPDATE players SET name = 'Legend' WHERE id = [ ];`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "1",
+        "explanation": "`WHERE` 句で主キー（`id`）を指定することで、更新対象の行を一意に特定するのが最も安全な方法です。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】`monsters` テーブルから、HPが `1000` を超えるか、または攻撃力(`attack`)が `200` を超えるモンスターを検索する `WHERE` 句を完成させてください。\n`WHERE hp > 1000 [ ] attack > 200;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "OR",
+        "explanation": "`OR` 演算子は、複数の条件のうち、いずれか一つでも満たせば真となる行を抽出します。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】`items` テーブルから、`price` が `NULL` でない（価格が設定されている）アイテムだけを検索する `WHERE` 句を完成させてください。\n`WHERE price IS [ ] NULL;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "NOT",
+        "explanation": "`IS NOT NULL` を使うことで、値が `NULL` ではない行を検索できます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】`players` テーブルから、レベル上位5名を除いた、6番目以降のプレイヤーを10名取得する `LIMIT`/`OFFSET` 句を完成させてください。\n`... ORDER BY level DESC LIMIT 10 [ ] 5;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "OFFSET",
+        "explanation": "`OFFSET` を使うと、指定した行数分だけ結果セットの先頭をスキップできます。ページネーションの実装に便利です。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】プレイヤー名に `'kiro'` という文字列を含むプレイヤー（例: `'Kiro'`, `'Kirono'`）を検索する `WHERE` 句を完成させてください。\n`WHERE name LIKE '%[ ]%';`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "ken",
+        "explanation": "`%` ワイルドカードを検索文字列の前後に付けることで、中間一致検索ができます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】所属プレイヤーが3人以上のギルドの名前を検索する `HAVING` 句を完成させてください。\n`... GROUP BY guild_name [ ] COUNT(*) >= 3;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "HAVING",
+        "explanation": "`GROUP BY` で集計した結果に対して条件を指定するには、`WHERE` ではなく `HAVING` を使います。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】`inventory` テーブルに、プレイヤーID (`player_id`) とアイテムID (`item_id`) の組み合わせが重複しないようにする制約を何と呼びますか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "複合主キー",
+        "explanation": "複数の列を組み合わせて主キーとすることを複合主キーと呼びます。これにより、`(player_id, item_id)` のペアがテーブル内で一意であることが保証されます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】`quests` テーブルの `status` 列に `'pending'`, `'in_progress'`, `'completed'` の3つの値しか入らないようにする制約は何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "CHECK",
+        "explanation": "`CHECK (status IN ('pending', 'in_progress', 'completed'))` のように `CHECK` 制約を使うことで、列に入る値を特定のリストに限定し、データの整合性を保つことができます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】`skills` テーブルがあります。`skill_type` ごとのスキルの数を数える `SELECT` 文を完成させてください。\n`SELECT skill_type, [ ](*) FROM skills GROUP BY skill_type;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "COUNT",
+        "explanation": "`GROUP BY` と `COUNT(*)` を組み合わせることで、カテゴリごとの項目数を簡単に集計できます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】`players` テーブルの `name` 列と、`inventory` テーブルの `item_name` 列を結合して、誰が何を持っているかの一覧を表示します。`players` テーブルのエイリアスを `p`、`inventory` を `i` としてください。\n`SELECT p.name, i.item_name FROM players [ ] p JOIN inventory AS i ON p.id = i.player_id;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "AS",
+        "explanation": "`AS` キーワードを使ってテーブルに短い別名（エイリアス）を付けると、クエリが長くなっても、どのテーブルの列を参照しているかが分かりやすくなります。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】`id` が `1` から `100` までの範囲の `monsters` をすべて削除する `DELETE` 文を完成させてください。\n`DELETE FROM monsters WHERE id [ ] 1 AND 100;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "BETWEEN",
+        "explanation": "`DELETE` 文の `WHERE` 句でも `BETWEEN` 演算子を使って、範囲指定で削除対象の行を選択できます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】まだ誰にも倒されていない（`defeated_by` 列が `NULL` の）ボスモンスターを検索する `WHERE` 句を完成させてください。\n`WHERE defeated_by IS [ ];`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "NULL",
+        "explanation": "`IS NULL` を使って、値がまだ設定されていない（`NULL` の）行を検索します。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】`players` テーブルと `inventory` テーブルを結合し、アイテムを「何も持っていない」プレイヤーも含めて全員表示するには、どの `JOIN` を使いますか？\n`FROM players [ ] JOIN inventory ON ...`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "LEFT",
+        "explanation": "`LEFT JOIN` を使うと、左側のテーブル（`players`）の行がすべて残り、対応する右側のテーブル（`inventory`）のデータがない場合は `NULL` として表示されます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】`player_logs` テーブルに行を挿入した時刻を自動で記録したいです。`log_time` 列のデフォルト値として何を指定しますか？\n`log_time TIMESTAMP DEFAULT [ ]`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "CURRENT_TIMESTAMP",
+        "explanation": "`CURRENT_TIMESTAMP`（または `NOW()`）を `DEFAULT` 値に設定することで、`INSERT` 実行時の現在日時が自動的にその列に格納されます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】`party` テーブルを作成します。メンバーの `player_id` が `players` テーブルに実際に存在するプレイヤーIDであることを保証する制約は何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "外部キー",
+        "explanation": "外部キー（FOREIGN KEY）制約は、`party.player_id` が `players.id` を参照するように設定し、存在しないプレイヤーIDが登録されるのを防ぎ、データの整合性を保ちます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】`items` テーブルから、`name` 列と `description` 列を連結して表示する `SELECT` 文を完成させてください。\n`SELECT [ ](name, ': ', description) FROM items;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "CONCAT",
+        "explanation": "`CONCAT()` 関数（または `||` 演算子）を使うと、複数の文字列や列を一つに連結して表示できます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】プレイヤーのレベルに応じて称号を返す `CASE` 式を完成させてください。\n`SELECT name, [ ] WHEN level >= 50 THEN 'Master' ELSE 'Apprentice' END AS title FROM players;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "CASE",
+        "explanation": "`CASE` 式を使うと、`SELECT` 句の中で条件に応じた値を動的に生成できます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】レベル10のプレイヤーとレベル20のプレイヤーのすべての情報を、一つの結果セットで表示する集合演算子は何ですか？\n`SELECT * FROM players WHERE level = 10 [ ] SELECT * FROM players WHERE level = 20;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "UNION",
+        "explanation": "`UNION` を使うと、複数の `SELECT` 文の結果を縦に結合できます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】`players` テーブルから `email` 列を削除する `ALTER TABLE` 文を完成させてください。\n`ALTER TABLE players [ ] COLUMN email;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "DROP",
+        "explanation": "`ALTER TABLE ... DROP COLUMN ...` で、既存のテーブルから列を削除できます。データも一緒に消えるので注意が必要です。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】プレイヤーのレベル `level` を文字列型に変換する `CAST` 式を完成させてください。\n`SELECT CAST(level [ ] VARCHAR(10)) FROM players;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "AS",
+        "explanation": "`CAST(value AS new_type)` の構文で、データ型を明示的に変換できます。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】`player_name` 列の `'Pico'` という値を `'Pico-dono'` に置換して表示する関数は何ですか？\n`SELECT [ ](player_name, 'Pico', 'Pico-dono') FROM players;`",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "REPLACE",
+        "explanation": "`REPLACE()` 関数は、文字列内のある部分文字列を別の文字列に置換します。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】`players` テーブルの `id` 列を主キーにするための制約を何と呼びますか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "PRIMARY KEY",
+        "explanation": "主キー（PRIMARY KEY）制約は、テーブル内の各行を一意に識別し、`NULL` でないことを保証します。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】`inventory` テーブルの全データを、バックアップを取らずに高速に削除するコマンドは何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "TRUNCATE",
+        "explanation": "`TRUNCATE TABLE inventory;` は、`DELETE` よりも高速に全データを削除しますが、ロールバックできないため注意が必要です。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    },
+    {
+        "question_text": "【RPG風問題】新しいギルド `Phoenix` (id: 3) を `guilds` テーブルに追加します。この処理を確定するために実行するコマンドは何ですか？",
+        "choice_a": "",
+        "choice_b": "",
+        "choice_c": "",
+        "choice_d": "",
+        "correct_answer": "COMMIT",
+        "explanation": "`INSERT`, `UPDATE`, `DELETE` の処理をデータベースに永続的に反映させるには、トランザクションを `COMMIT` する必要があります。",
+        "category": "RPG-DB",
+        "difficulty": "hard"
+    }
+];

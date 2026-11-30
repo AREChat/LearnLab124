@@ -5,7 +5,7 @@
             padding: 0;
         }
         body {
-            font-family: 'Roboto Mono', 'Noto Sans JP', sans-serif;
+            font-family: 'Roboto Mono',ui-monospace,Menlo,Consolas, 'Noto Sans JP','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI','Yu Gothic',Meiryo, sans-serif;
             background: linear-gradient(135deg, #0f2027 0%, #2c5364 40%, #1a2980 70%, #00f2fe 100%);
             background-attachment: fixed;
             color: #f2f8ff;

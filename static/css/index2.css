@@ -29,7 +29,7 @@
     --border-color-light: #e9ecef;
 
     /* Typography */
-    --font-family-base: 'Noto Sans JP', sans-serif;
+    --font-family-base: 'Noto Sans JP','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI','Yu Gothic',Meiryo, sans-serif;
 
     /* Sizing & Radius */
     --border-radius-sm: 8px;
@@ -988,7 +988,7 @@ body::before {
         }
         #table-of-contents.open { transform: translateX(0); }
         #table-of-contents h2 {
-            color: #00e0ff; font-family: 'Roboto Mono', monospace;
+            color: #00e0ff; font-family: 'Roboto Mono',ui-monospace,Menlo,Consolas, monospace;
             margin-top: 0; font-size: 1.5em;
         }
         #table-of-contents ul { list-style: none; padding: 0; margin: 0; }
