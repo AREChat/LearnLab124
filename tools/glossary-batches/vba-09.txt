@@ -1,0 +1,210 @@
+# VBA 第9回：グラフ・スパークライン・図形
+グラフ || ChartObjects.Add || シートに埋め込みグラフの枠を追加する（位置とサイズを指定）。 || Set co = ws.ChartObjects.Add(Left:=10, Top:=10, Width:=400, Height:=250)
+グラフ || Shapes.AddChart2 || グラフを新しく作る（スタイルと種類を指定できる新しい方法）。 || Set shp = ws.Shapes.AddChart2(201, xlColumnClustered)
+グラフ || ChartObject.Chart || 埋め込みグラフの Chart オブジェクトを返す。 || Set ch = ws.ChartObjects(1).Chart
+グラフ || ChartObject.Activate || 埋め込みグラフをアクティブにする。 || ws.ChartObjects("グラフ1").Activate
+グラフ || Chart.SetSourceData || グラフのデータ元の範囲を設定する。 || ch.SetSourceData Source:=Range("A1:B6"), PlotBy:=xlColumns
+グラフ || Chart.ChartType || グラフの種類を設定・取得する。 || ch.ChartType = xlLineMarkers
+グラフ || Chart.HasTitle || グラフタイトルを表示するか設定する。 || ch.HasTitle = True
+グラフ || Chart.ChartTitle || グラフタイトルを表す ChartTitle オブジェクト。 || ch.ChartTitle.Text = "月別売上"
+グラフ || Chart.HasLegend || 凡例を表示するか設定する。 || ch.HasLegend = False
+グラフ || Chart.Legend || 凡例を表す Legend オブジェクト。 || ch.Legend.Position = xlLegendPositionBottom
+グラフ || Chart.HasAxis || 軸（項目軸・数値軸）を表示するか設定する。 || ch.HasAxis(xlCategory) = True
+グラフ || Chart.Axes || グラフの軸を返す。軸の種類と軸グループを指定する。 || Set ax = ch.Axes(xlValue)
+グラフ || Chart.SeriesCollection || グラフのデータ系列の集まりを返す。 || Set s = ch.SeriesCollection(1)
+グラフ || Chart.FullSeriesCollection || 非表示のものを含めた、すべてのデータ系列の集まり。 || Debug.Print ch.FullSeriesCollection.Count
+グラフ || Chart.ChartArea || グラフ全体の領域（外枠・背景）を表す ChartArea オブジェクト。 || ch.ChartArea.Format.Fill.ForeColor.RGB = RGB(240, 240, 240)
+グラフ || Chart.PlotArea || グラフを描く領域を表す PlotArea オブジェクト。 || ch.PlotArea.Interior.Color = vbWhite
+グラフ || Chart.ChartStyle || グラフのスタイルの番号を設定・取得する。 || ch.ChartStyle = 201
+グラフ || Chart.ChartColor || グラフの色合いのパターンを設定する。 || ch.ChartColor = 12
+グラフ || Chart.ApplyLayout || グラフにレイアウトの番号を適用する。 || ch.ApplyLayout 5
+グラフ || Chart.ClearToMatchStyle || グラフの書式を、スタイルに合わせて元に戻す。 || ch.ClearToMatchStyle
+グラフ || Chart.Export || グラフを画像ファイルとして書き出す。 || ch.Export "C:\work\graph.png", "PNG"
+グラフ || Chart.CopyPicture || グラフを図としてクリップボードにコピーする。 || ch.CopyPicture xlScreen, xlBitmap
+グラフ || Chart.Location || グラフの置き場所（シート内か新しいシートか）を変える。 || ch.Location xlLocationAsNewSheet, "グラフ1"
+グラフ || Chart.Refresh || グラフをデータの最新の状態に更新する。 || ch.Refresh
+グラフ || Chart.PlotBy || データを行方向か列方向のどちらで系列にするか設定する。 || ch.PlotBy = xlRows
+グラフ || Chart.PlotVisibleOnly || 表示されているセルのデータだけをグラフにするか設定する。 || ch.PlotVisibleOnly = True
+グラフ || Chart.DisplayBlanksAs || 空白セルをどう描くか（すき間・0・線でつなぐ）を設定する。 || ch.DisplayBlanksAs = xlInterpolated
+グラフ || Chart.ChartGroups || グラフの種類ごとのグループの集まり。 || ch.ChartGroups(1).GapWidth = 50
+グラフ || ChartGroup.GapWidth || 棒グラフの棒どうしのすき間の幅（%）を設定する。 || ch.ChartGroups(1).GapWidth = 50
+グラフ || ChartGroup.Overlap || 棒グラフで、系列の棒を重ねる割合（%）を設定する。 || ch.ChartGroups(1).Overlap = 100
+グラフ || ChartGroup.VaryByCategories || 項目ごとに色を変えるか設定する。 || ch.ChartGroups(1).VaryByCategories = False
+グラフ || Chart.SetElement || グラフ要素（タイトル・凡例・目盛線など）を、番号の定数で追加・削除する。 || ch.SetElement msoElementChartTitleAboveChart
+グラフ || Chart.ChartWizard || グラフを一度に設定する古い方法。 || ch.ChartWizard Source:=Range("A1:B6"), Gallery:=xlColumn
+グラフ || Chart.Protect || グラフを保護する。 || ch.Protect
+グラフ || Chart.Name || グラフの名前を設定・取得する。 || ch.Name = "売上グラフ"
+グラフ || Chart.Shapes || グラフの中の図形（テキストボックスなど）の集まり。 || ch.Shapes.AddTextbox(msoTextOrientationHorizontal, 10, 10, 100, 20)
+グラフ || Chart.Select || グラフを選択する。 || ch.Select
+グラフ || Chart.Parent || グラフの親（ChartObject）を返す。 || Debug.Print TypeName(ch.Parent)
+グラフ || Chart.Pictures || グラフに貼り付けた図の集まり。 || Debug.Print ch.Pictures.Count
+グラフ || Chart.ShowAllFieldButtons || ピボットグラフのフィールドボタンを表示するか設定する。 || ch.ShowAllFieldButtons = False
+グラフ || Series.Name || データ系列の名前を設定・取得する。 || ch.SeriesCollection(1).Name = "2026年"
+グラフ || Series.Values || データ系列の値の範囲（または配列）を設定・取得する。 || ch.SeriesCollection(1).Values = Range("B2:B6")
+グラフ || Series.XValues || データ系列の項目（横軸）の範囲を設定・取得する。 || ch.SeriesCollection(1).XValues = Range("A2:A6")
+グラフ || Series.Formula || データ系列の SERIES 数式を設定・取得する。 || Debug.Print ch.SeriesCollection(1).Formula
+グラフ || SeriesCollection.NewSeries || データ系列を 1 つ追加する。 || Set s = ch.SeriesCollection.NewSeries
+グラフ || SeriesCollection.Add || 範囲のデータから、系列を追加する。 || ch.SeriesCollection.Add Source:=Range("C1:C6")
+グラフ || SeriesCollection.Extend || 既存の系列に、新しいデータ点を追加する。 || ch.SeriesCollection.Extend Range("A7:B7")
+グラフ || Series.ChartType || データ系列ごとにグラフの種類を設定する（複合グラフ）。 || ch.SeriesCollection(2).ChartType = xlLine
+グラフ || Series.AxisGroup || データ系列を第 1 軸か第 2 軸に置く。 || ch.SeriesCollection(2).AxisGroup = xlSecondary
+グラフ || Series.HasDataLabels || データラベルを表示するか設定する。 || ch.SeriesCollection(1).HasDataLabels = True
+グラフ || Series.DataLabels || データラベルの集まり。書式や位置を設定する。 || ch.SeriesCollection(1).DataLabels.NumberFormat = "#,##0"
+グラフ || Series.Points || データ点の集まり。 || ch.SeriesCollection(1).Points(3).Format.Fill.ForeColor.RGB = vbRed
+グラフ || Series.MarkerStyle || 折れ線のマーカーの形を設定する。 || ch.SeriesCollection(1).MarkerStyle = xlMarkerStyleCircle
+グラフ || Series.MarkerSize || マーカーの大きさ（2〜72）を設定する。 || ch.SeriesCollection(1).MarkerSize = 8
+グラフ || Series.Smooth || 折れ線を滑らかにするか設定する。 || ch.SeriesCollection(1).Smooth = True
+グラフ || Series.Trendlines || データ系列の近似曲線の集まり。 || ch.SeriesCollection(1).Trendlines.Add xlLinear
+グラフ || Series.ErrorBar || データ系列に誤差範囲（エラーバー）を追加する。 || ch.SeriesCollection(1).ErrorBar xlY, xlErrorBarIncludeBoth, xlErrorBarTypeFixedValue, 5
+グラフ || Series.Explosion || 円グラフで、扇形を切り離す量（%）を設定する。 || ch.SeriesCollection(1).Explosion = 10
+グラフ || Series.PlotOrder || 系列を描く順序を設定する。 || ch.SeriesCollection(1).PlotOrder = 2
+グラフ || Series.Format || データ系列の塗りつぶしや線の書式を扱う ChartFormat オブジェクト。 || ch.SeriesCollection(1).Format.Line.Weight = 2.5
+グラフ || Series.Border || データ系列の枠線を設定する。 || ch.SeriesCollection(1).Border.Color = vbRed
+グラフ || Series.Interior || データ系列の塗りつぶしを設定する。 || ch.SeriesCollection(1).Interior.Color = RGB(79, 129, 189)
+グラフ || Series.InvertIfNegative || 負の値のとき、色を反転させるか設定する。 || ch.SeriesCollection(1).InvertIfNegative = False
+グラフ || Series.Delete || データ系列を削除する。 || ch.SeriesCollection(2).Delete
+グラフ || Axis.MinimumScale || 軸の最小値を設定する。 || ch.Axes(xlValue).MinimumScale = 0
+グラフ || Axis.MaximumScale || 軸の最大値を設定する。 || ch.Axes(xlValue).MaximumScale = 100
+グラフ || Axis.MajorUnit || 軸の目盛の間隔（主）を設定する。 || ch.Axes(xlValue).MajorUnit = 20
+グラフ || Axis.MinorUnit || 軸の目盛の間隔（補助）を設定する。 || ch.Axes(xlValue).MinorUnit = 5
+グラフ || Axis.MinimumScaleIsAuto || 最小値を自動にするか設定する。False にすると手動の値を使う。 || ch.Axes(xlValue).MinimumScaleIsAuto = False
+グラフ || Axis.MaximumScaleIsAuto || 最大値を自動にするか設定する。 || ch.Axes(xlValue).MaximumScaleIsAuto = False
+グラフ || Axis.ScaleType || 軸の目盛の種類（線形・対数）を設定する。 || ch.Axes(xlValue).ScaleType = xlScaleLogarithmic
+グラフ || Axis.ReversePlotOrder || 項目の並びを逆順にするか設定する。 || ch.Axes(xlCategory).ReversePlotOrder = True
+グラフ || Axis.HasTitle || 軸ラベル（軸のタイトル）を表示するか設定する。 || ch.Axes(xlValue).HasTitle = True
+グラフ || Axis.AxisTitle || 軸ラベルを表す AxisTitle オブジェクト。 || ch.Axes(xlValue).AxisTitle.Text = "売上（円）"
+グラフ || Axis.HasMajorGridlines || 主目盛線を表示するか設定する。 || ch.Axes(xlValue).HasMajorGridlines = True
+グラフ || Axis.HasMinorGridlines || 補助目盛線を表示するか設定する。 || ch.Axes(xlValue).HasMinorGridlines = False
+グラフ || Axis.MajorGridlines || 主目盛線を表す Gridlines オブジェクト。 || ch.Axes(xlValue).MajorGridlines.Format.Line.ForeColor.RGB = RGB(200, 200, 200)
+グラフ || Axis.MajorTickMark || 主目盛の種類（外向き・内向きなど）を設定する。 || ch.Axes(xlValue).MajorTickMark = xlTickMarkOutside
+グラフ || Axis.TickLabels || 軸の目盛ラベルを表す TickLabels オブジェクト。 || ch.Axes(xlValue).TickLabels.NumberFormat = "#,##0"
+グラフ || Axis.TickLabelPosition || 目盛ラベルの位置を設定する。 || ch.Axes(xlCategory).TickLabelPosition = xlTickLabelPositionLow
+グラフ || Axis.TickLabelSpacing || 項目軸で、ラベルを何個おきに表示するか設定する。 || ch.Axes(xlCategory).TickLabelSpacing = 2
+グラフ || Axis.CategoryType || 項目軸の種類（日付軸・テキスト軸など）を設定する。 || ch.Axes(xlCategory).CategoryType = xlCategoryScale
+グラフ || Axis.DisplayUnit || 軸の表示単位（千・万・百万など）を設定する。 || ch.Axes(xlValue).DisplayUnit = xlThousands
+グラフ || Axis.Crosses || もう一方の軸がこの軸と交わる位置を設定する。 || ch.Axes(xlValue).Crosses = xlMinimum
+グラフ || Axis.Format || 軸の線などの書式を扱う ChartFormat オブジェクト。 || ch.Axes(xlValue).Format.Line.Visible = msoFalse
+グラフ || DataLabel.Text || データラベルの文字列を設定する。 || ch.SeriesCollection(1).Points(1).DataLabel.Text = "最高"
+グラフ || DataLabels.ShowValue || データラベルに値を表示するか設定する。 || ch.SeriesCollection(1).DataLabels.ShowValue = True
+グラフ || DataLabels.ShowPercentage || データラベルに割合（%）を表示するか設定する（円グラフ）。 || ch.SeriesCollection(1).DataLabels.ShowPercentage = True
+グラフ || DataLabels.ShowCategoryName || データラベルに項目名を表示するか設定する。 || ch.SeriesCollection(1).DataLabels.ShowCategoryName = True
+グラフ || DataLabels.ShowSeriesName || データラベルに系列名を表示するか設定する。 || ch.SeriesCollection(1).DataLabels.ShowSeriesName = False
+グラフ || DataLabels.Separator || データラベルの項目どうしの区切り文字を設定する。 || ch.SeriesCollection(1).DataLabels.Separator = " / "
+グラフ || DataLabels.NumberFormat || データラベルの表示形式を設定する。 || ch.SeriesCollection(1).DataLabels.NumberFormat = "0.0%"
+グラフ || DataLabels.Position || データラベルの位置を設定する。 || ch.SeriesCollection(1).DataLabels.Position = xlLabelPositionOutsideEnd
+グラフ || Point.Explosion || 円グラフで、1 つの扇形を切り離す量を設定する。 || ch.SeriesCollection(1).Points(1).Explosion = 20
+グラフ || Point.ApplyDataLabels || 1 つのデータ点にデータラベルを付ける。 || ch.SeriesCollection(1).Points(1).ApplyDataLabels
+グラフ || Trendline.DisplayEquation || 近似曲線の数式をグラフに表示するか設定する。 || ch.SeriesCollection(1).Trendlines(1).DisplayEquation = True
+グラフ || Trendline.DisplayRSquared || 近似曲線の R-2 乗値をグラフに表示するか設定する。 || ch.SeriesCollection(1).Trendlines(1).DisplayRSquared = True
+グラフ || Trendline.Forward || 近似曲線を前方（右）に延長する期間を設定する。 || ch.SeriesCollection(1).Trendlines(1).Forward = 3
+グラフ || Trendline.Backward || 近似曲線を後方（左）に延長する期間を設定する。 || ch.SeriesCollection(1).Trendlines(1).Backward = 2
+グラフ || Trendline.DataLabel || 近似曲線の数式・R-2 乗値のラベルを表すオブジェクト。 || ch.SeriesCollection(1).Trendlines(1).DataLabel.Left = 100
+グラフ || Legend.Position || 凡例の位置を設定する。 || ch.Legend.Position = xlLegendPositionRight
+グラフ || Legend.LegendEntries || 凡例の各項目の集まり。 || ch.Legend.LegendEntries(2).Delete
+グラフ || Legend.IncludeInLayout || 凡例がプロット領域に重ならないようにするか設定する。 || ch.Legend.IncludeInLayout = True
+グラフ || ChartTitle.Text || グラフタイトルの文字列を設定する。 || ch.ChartTitle.Text = "売上推移"
+グラフ || ChartTitle.Caption || グラフタイトルの文字列（Text と同じ）を設定する。 || ch.ChartTitle.Caption = "売上推移"
+グラフ || ChartTitle.Characters || グラフタイトルの一部の文字を書式設定の対象にする。 || ch.ChartTitle.Characters(1, 2).Font.Bold = True
+グラフ || ChartTitle.Format || グラフタイトルの塗りや文字の書式を扱う ChartFormat オブジェクト。 || ch.ChartTitle.Format.TextFrame2.TextRange.Font.Size = 16
+グラフ || ChartArea.Format || グラフ全体の塗りや枠線の書式を扱う ChartFormat オブジェクト。 || ch.ChartArea.Format.Line.Visible = msoFalse
+グラフ || ChartArea.Font || グラフ全体のフォントを設定する。 || ch.ChartArea.Font.Name = "Meiryo UI"
+グラフ || PlotArea.InsideWidth || プロット領域の内側の幅を設定する。 || ch.PlotArea.InsideWidth = 300
+グラフ || ChartFormat.Fill || 塗りつぶし（FillFormat）を扱う。 || ch.ChartArea.Format.Fill.ForeColor.RGB = vbWhite
+グラフ || ChartFormat.Line || 線（LineFormat）を扱う。 || ch.SeriesCollection(1).Format.Line.DashStyle = msoLineDash
+グラフ || ChartFormat.Shadow || 影（ShadowFormat）を扱う。 || ch.ChartArea.Format.Shadow.Visible = msoFalse
+グラフ || ChartFormat.TextFrame2 || グラフ内の文字の書式（TextFrame2）を扱う。 || ch.Legend.Format.TextFrame2.TextRange.Font.Size = 10
+スパークライン || SparklineGroups.Add || セル内の小さなグラフ（スパークライン）を作る。 || Range("E2:E10").SparklineGroups.Add xlSparkLine, "B2:D10"
+スパークライン || SparklineGroup.Points || スパークラインの強調する点（最大・最小など）の設定。 || Range("E2").SparklineGroups(1).Points.Highpoint.Visible = True
+スパークライン || SparklineGroup.SeriesColor || スパークラインの線の色を設定する。 || Range("E2").SparklineGroups(1).SeriesColor.Color = vbBlue
+スパークライン || SparklineGroup.Type || スパークラインの種類（折れ線・縦棒・勝敗）を設定する。 || Range("E2").SparklineGroups(1).Type = xlSparkColumn
+スパークライン || xlSparkLine || スパークラインの種類「折れ線」。 || Range("E2:E10").SparklineGroups.Add xlSparkLine, "B2:D10"
+スパークライン || xlSparkColumn || スパークラインの種類「縦棒」。 || Range("E2:E10").SparklineGroups.Add xlSparkColumn, "B2:D10"
+スパークライン || xlSparkColumnStacked100 || スパークラインの種類「勝敗」。 || Range("E2:E10").SparklineGroups.Add xlSparkColumnStacked100, "B2:D10"
+図形 || Shapes.AddShape || 図形（四角・矢印など）をシートに追加する。 || Set shp = ws.Shapes.AddShape(msoShapeRoundedRectangle, 10, 10, 120, 40)
+図形 || Shapes.AddTextbox || テキストボックスをシートに追加する。 || Set shp = ws.Shapes.AddTextbox(msoTextOrientationHorizontal, 10, 10, 150, 30)
+図形 || Shapes.AddLine || 直線を追加する（始点と終点の座標を指定）。 || ws.Shapes.AddLine 10, 10, 200, 10
+図形 || Shapes.AddConnector || コネクタ（図形どうしをつなぐ線）を追加する。 || Set c = ws.Shapes.AddConnector(msoConnectorStraight, 0, 0, 100, 0)
+図形 || Shapes.AddPicture || 画像ファイルをシートに挿入する。 || ws.Shapes.AddPicture "C:\img\a.png", msoFalse, msoTrue, 10, 10, -1, -1
+図形 || Shapes.AddFormControl || フォームコントロール（ボタンなど）をシートに追加する。 || Set b = ws.Shapes.AddFormControl(xlButtonControl, 10, 10, 80, 24)
+図形 || Shapes.AddOLEObject || OLE オブジェクト（ActiveX コントロールなど）を追加する。 || Set o = ws.Shapes.AddOLEObject(ClassType:="Forms.CommandButton.1", Left:=10, Top:=10, Width:=80, Height:=24)
+図形 || Shapes.AddCurve || ベジェ曲線を追加する。 || ws.Shapes.AddCurve ptArray
+図形 || Shapes.AddPolyline || 折れ線の図形を追加する。 || ws.Shapes.AddPolyline ptArray
+図形 || Shapes.AddSmartArt || SmartArt を追加する。 || ws.Shapes.AddSmartArt Application.SmartArtLayouts(1), 10, 10, 300, 200
+図形 || Shapes.Range || 名前や番号の配列を指定して、複数の図形をまとめて扱う。 || ws.Shapes.Range(Array("図1", "図2")).Align msoAlignTops, msoFalse
+図形 || Shapes.SelectAll || シート上のすべての図形を選択する。 || ws.Shapes.SelectAll
+図形 || Shape.Name || 図形の名前を設定・取得する。 || shp.Name = "ボタン1"
+図形 || Shape.Left || 図形の左端の位置を設定・取得する（ポイント）。 || shp.Left = Range("C3").Left
+図形 || Shape.Top || 図形の上端の位置を設定・取得する（ポイント）。 || shp.Top = Range("C3").Top
+図形 || Shape.Width || 図形の幅を設定・取得する（ポイント）。 || shp.Width = 120
+図形 || Shape.Height || 図形の高さを設定・取得する（ポイント）。 || shp.Height = 40
+図形 || Shape.LockAspectRatio || 図形の縦横比を固定するか設定する。 || shp.LockAspectRatio = msoTrue
+図形 || Shape.Rotation || 図形の回転角度を設定する。 || shp.Rotation = 45
+図形 || Shape.Placement || セルの移動やサイズ変更に、図形をどう合わせるか設定する。 || shp.Placement = xlMoveAndSize
+図形 || Shape.Visible || 図形を表示するか設定する。 || shp.Visible = msoFalse
+図形 || Shape.ZOrder || 図形の重なり順を変える（前面・背面など）。 || shp.ZOrder msoBringToFront
+図形 || Shape.Fill || 図形の塗りつぶしを扱う FillFormat オブジェクト。 || shp.Fill.ForeColor.RGB = RGB(255, 200, 0)
+図形 || Shape.Line || 図形の枠線を扱う LineFormat オブジェクト。 || shp.Line.Weight = 2
+図形 || Shape.TextFrame2 || 図形の中の文字を扱う TextFrame2 オブジェクト。 || shp.TextFrame2.TextRange.Text = "実行"
+図形 || Shape.TextFrame || 図形の中の文字を扱う TextFrame オブジェクト（古い方法）。 || shp.TextFrame.Characters.Text = "実行"
+図形 || Shape.OnAction || 図形をクリックしたときに実行するマクロ名を設定する。 || shp.OnAction = "Macro1"
+図形 || Shape.AutoShapeType || 図形の種類（四角・楕円など）を設定する。 || shp.AutoShapeType = msoShapeOval
+図形 || Shape.Type || 図形の種類（オートシェイプ・図・グラフなど）を返す。 || If shp.Type = msoPicture Then Debug.Print "画像"
+図形 || Shape.TopLeftCell || 図形の左上があるセルを返す。 || Debug.Print shp.TopLeftCell.Address
+図形 || Shape.BottomRightCell || 図形の右下があるセルを返す。 || Debug.Print shp.BottomRightCell.Address
+図形 || Shape.Duplicate || 図形を複製する。 || Set cp = shp.Duplicate
+図形 || Shape.Copy || 図形をクリップボードにコピーする。 || shp.Copy
+図形 || Shape.Cut || 図形を切り取る。 || shp.Cut
+図形 || Shape.Delete || 図形を削除する。 || shp.Delete
+図形 || Shape.Flip || 図形を左右・上下に反転する。 || shp.Flip msoFlipHorizontal
+図形 || Shape.IncrementLeft || 図形を左右に、指定したポイント数だけ動かす。 || shp.IncrementLeft 10
+図形 || Shape.IncrementTop || 図形を上下に、指定したポイント数だけ動かす。 || shp.IncrementTop 10
+図形 || Shape.ScaleHeight || 図形の高さを倍率で変更する。 || shp.ScaleHeight 0.5, msoTrue
+図形 || Shape.ScaleWidth || 図形の幅を倍率で変更する。 || shp.ScaleWidth 0.5, msoTrue
+図形 || ShapeRange.Group || 図形を 1 つにグループ化する（ShapeRange の機能）。 || Set g = ws.Shapes.Range(Array("図1", "図2")).Group
+図形 || Shape.Ungroup || グループ化した図形を解除する。 || g.Ungroup
+図形 || Shape.GroupItems || グループ化された図形の中身の集まり。 || Debug.Print g.GroupItems.Count
+図形 || Shape.Select || 図形を選択する。 || shp.Select
+図形 || Shape.AlternativeText || 図形の代替テキスト（読み上げ用の説明）を設定する。 || shp.AlternativeText = "売上のグラフ"
+図形 || Shape.Shadow || 図形の影を扱う ShadowFormat オブジェクト。 || shp.Shadow.Visible = msoFalse
+図形 || Shape.Hyperlink || 図形のハイパーリンクを返す。 || shp.Hyperlink.Address = "https://example.com"
+図形 || Shape.ControlFormat || フォームコントロールのプロパティ（リンクするセルなど）を扱う。 || shp.ControlFormat.LinkedCell = "$A$1"
+図形 || Shape.ID || 図形に付けられた一意の ID 番号を返す。 || Debug.Print shp.ID
+図形 || Shape.Connector || 図形がコネクタかどうか調べる。 || If shp.Connector Then Debug.Print "コネクタ"
+図形 || ConnectorFormat.BeginConnect || コネクタの始点を、図形につなぐ。 || c.ConnectorFormat.BeginConnect shpA, 1
+図形 || ConnectorFormat.EndConnect || コネクタの終点を、図形につなぐ。 || c.ConnectorFormat.EndConnect shpB, 1
+図形 || FillFormat.ForeColor || 塗りつぶしの色（前景色）を扱う ColorFormat。 || shp.Fill.ForeColor.RGB = vbRed
+図形 || FillFormat.Transparency || 塗りつぶしの透明度（0〜1）を設定する。 || shp.Fill.Transparency = 0.5
+図形 || FillFormat.Visible || 塗りつぶしを表示するか設定する。 || shp.Fill.Visible = msoFalse
+図形 || FillFormat.TwoColorGradient || 2 色のグラデーションで塗りつぶす。 || shp.Fill.TwoColorGradient msoGradientHorizontal, 1
+図形 || FillFormat.UserPicture || 画像ファイルで塗りつぶす。 || shp.Fill.UserPicture "C:\img\a.png"
+図形 || LineFormat.Weight || 線の太さ（ポイント）を設定する。 || shp.Line.Weight = 1.5
+図形 || LineFormat.DashStyle || 線の種類（実線・破線など）を設定する。 || shp.Line.DashStyle = msoLineDash
+図形 || LineFormat.BeginArrowheadStyle || 線の始点の矢じりの種類を設定する。 || shp.Line.BeginArrowheadStyle = msoArrowheadTriangle
+図形 || LineFormat.EndArrowheadStyle || 線の終点の矢じりの種類を設定する。 || shp.Line.EndArrowheadStyle = msoArrowheadTriangle
+図形 || LineFormat.ForeColor || 線の色を扱う ColorFormat。 || shp.Line.ForeColor.RGB = vbBlue
+図形 || TextFrame2.WordWrap || 図形の中で、文字を折り返すか設定する。 || shp.TextFrame2.WordWrap = msoTrue
+図形 || TextFrame2.AutoSize || 図形の中の文字に合わせて、図形の大きさを調整するか設定する。 || shp.TextFrame2.AutoSize = msoAutoSizeShapeToFitText
+図形 || TextFrame2.VerticalAnchor || 図形の中の文字の縦の位置（上・中央・下）を設定する。 || shp.TextFrame2.VerticalAnchor = msoAnchorMiddle
+図形 || TextRange2.Font || 図形の中の文字のフォント（サイズ・色など）を扱う。 || shp.TextFrame2.TextRange.Font.Size = 14
+図形 || TextRange2.ParagraphFormat || 図形の中の文字の段落（配置・行間）を扱う。 || shp.TextFrame2.TextRange.ParagraphFormat.Alignment = msoAlignCenter
+図形 || msoShapeRectangle || 図形の種類「四角形」。AddShape で使う。 || ws.Shapes.AddShape msoShapeRectangle, 10, 10, 100, 50
+図形 || msoShapeRoundedRectangle || 図形の種類「角丸四角形」。 || ws.Shapes.AddShape msoShapeRoundedRectangle, 10, 10, 100, 50
+図形 || msoShapeOval || 図形の種類「楕円」。 || ws.Shapes.AddShape msoShapeOval, 10, 10, 60, 60
+図形 || msoShapeRightArrow || 図形の種類「右矢印」。 || ws.Shapes.AddShape msoShapeRightArrow, 10, 10, 100, 40
+図形 || msoShapeIsoscelesTriangle || 図形の種類「二等辺三角形」。 || ws.Shapes.AddShape msoShapeIsoscelesTriangle, 10, 10, 60, 60
+図形 || msoBringToFront || ZOrder の指示「最前面へ」。 || shp.ZOrder msoBringToFront
+図形 || msoSendToBack || ZOrder の指示「最背面へ」。 || shp.ZOrder msoSendToBack
+図形 || msoTrue || Office の真（True）を表す値（-1）。図形のプロパティで使う。 || shp.Visible = msoTrue
+図形 || msoFalse || Office の偽（False）を表す値（0）。図形のプロパティで使う。 || shp.Visible = msoFalse
+図形 || xlMoveAndSize || 図形の配置「セルといっしょに移動とサイズ変更」。 || shp.Placement = xlMoveAndSize
+図形 || xlMove || 図形の配置「セルといっしょに移動（サイズは変えない）」。 || shp.Placement = xlMove
+図形 || xlFreeFloating || 図形の配置「セルとは無関係に固定」。 || shp.Placement = xlFreeFloating
+図形 || xlButtonControl || フォームコントロールの種類「ボタン」。 || ws.Shapes.AddFormControl xlButtonControl, 10, 10, 80, 24
+図形 || xlCheckBox || フォームコントロールの種類「チェックボックス」。 || ws.Shapes.AddFormControl xlCheckBox, 10, 10, 80, 24
+図形 || xlDropDown || フォームコントロールの種類「コンボボックス」。 || ws.Shapes.AddFormControl xlDropDown, 10, 10, 100, 24
+図形 || xlOptionButton || フォームコントロールの種類「オプションボタン」。 || ws.Shapes.AddFormControl xlOptionButton, 10, 10, 80, 24
+図形 || xlScrollBar || フォームコントロールの種類「スクロールバー」。 || ws.Shapes.AddFormControl xlScrollBar, 10, 10, 20, 100
+図形 || xlSpinner || フォームコントロールの種類「スピンボタン」。 || ws.Shapes.AddFormControl xlSpinner, 10, 10, 20, 40
+図形 || xlListBox || フォームコントロールの種類「リストボックス」。 || ws.Shapes.AddFormControl xlListBox, 10, 10, 100, 80
+図形 || xlGroupBox || フォームコントロールの種類「グループボックス」。 || ws.Shapes.AddFormControl xlGroupBox, 10, 10, 120, 80
+図形 || xlLabel || フォームコントロールの種類「ラベル」。 || ws.Shapes.AddFormControl xlLabel, 10, 10, 80, 20

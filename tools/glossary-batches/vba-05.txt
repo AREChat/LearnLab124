@@ -1,0 +1,238 @@
+# VBA 第5回：xl 定数（グラフ・ピボット・入力規則・条件付き書式・印刷・その他）
+xl定数 || xlColumnClustered || グラフの種類「集合縦棒」。 || ActiveChart.ChartType = xlColumnClustered
+xl定数 || xlColumnStacked || グラフの種類「積み上げ縦棒」。 || ActiveChart.ChartType = xlColumnStacked
+xl定数 || xlColumnStacked100 || グラフの種類「100% 積み上げ縦棒」。 || ActiveChart.ChartType = xlColumnStacked100
+xl定数 || xlBarClustered || グラフの種類「集合横棒」。 || ActiveChart.ChartType = xlBarClustered
+xl定数 || xlBarStacked || グラフの種類「積み上げ横棒」。 || ActiveChart.ChartType = xlBarStacked
+xl定数 || xlBarStacked100 || グラフの種類「100% 積み上げ横棒」。 || ActiveChart.ChartType = xlBarStacked100
+xl定数 || xlLine || グラフの種類「折れ線」。 || ActiveChart.ChartType = xlLine
+xl定数 || xlLineMarkers || グラフの種類「マーカー付き折れ線」。 || ActiveChart.ChartType = xlLineMarkers
+xl定数 || xlLineStacked || グラフの種類「積み上げ折れ線」。 || ActiveChart.ChartType = xlLineStacked
+xl定数 || xlPie || グラフの種類「円」。 || ActiveChart.ChartType = xlPie
+xl定数 || xlPieExploded || グラフの種類「分割円（切り離した円）」。 || ActiveChart.ChartType = xlPieExploded
+xl定数 || xlPieOfPie || グラフの種類「補助円グラフ付き円」。 || ActiveChart.ChartType = xlPieOfPie
+xl定数 || xlBarOfPie || グラフの種類「補助縦棒付き円」。 || ActiveChart.ChartType = xlBarOfPie
+xl定数 || xlDoughnut || グラフの種類「ドーナツ」。 || ActiveChart.ChartType = xlDoughnut
+xl定数 || xlArea || グラフの種類「面」。 || ActiveChart.ChartType = xlArea
+xl定数 || xlAreaStacked || グラフの種類「積み上げ面」。 || ActiveChart.ChartType = xlAreaStacked
+xl定数 || xlAreaStacked100 || グラフの種類「100% 積み上げ面」。 || ActiveChart.ChartType = xlAreaStacked100
+xl定数 || xlXYScatter || グラフの種類「散布図（マーカーのみ）」。 || ActiveChart.ChartType = xlXYScatter
+xl定数 || xlXYScatterLines || グラフの種類「散布図（直線とマーカー）」。 || ActiveChart.ChartType = xlXYScatterLines
+xl定数 || xlXYScatterSmooth || グラフの種類「散布図（平滑線とマーカー）」。 || ActiveChart.ChartType = xlXYScatterSmooth
+xl定数 || xlXYScatterLinesNoMarkers || グラフの種類「散布図（直線）」。 || ActiveChart.ChartType = xlXYScatterLinesNoMarkers
+xl定数 || xlBubble || グラフの種類「バブル」。 || ActiveChart.ChartType = xlBubble
+xl定数 || xlRadar || グラフの種類「レーダー」。 || ActiveChart.ChartType = xlRadar
+xl定数 || xlRadarMarkers || グラフの種類「マーカー付きレーダー」。 || ActiveChart.ChartType = xlRadarMarkers
+xl定数 || xlRadarFilled || グラフの種類「塗りつぶしレーダー」。 || ActiveChart.ChartType = xlRadarFilled
+xl定数 || xlSurface || グラフの種類「3-D 曲面」。 || ActiveChart.ChartType = xlSurface
+xl定数 || xlStockHLC || グラフの種類「株価チャート（高値-安値-終値）」。 || ActiveChart.ChartType = xlStockHLC
+xl定数 || xlStockOHLC || グラフの種類「株価チャート（始値-高値-安値-終値）」。 || ActiveChart.ChartType = xlStockOHLC
+xl定数 || xl3DColumnClustered || グラフの種類「3-D 集合縦棒」。 || ActiveChart.ChartType = xl3DColumnClustered
+xl定数 || xl3DColumnStacked || グラフの種類「3-D 積み上げ縦棒」。 || ActiveChart.ChartType = xl3DColumnStacked
+xl定数 || xl3DColumn || グラフの種類「3-D 縦棒」。 || ActiveChart.ChartType = xl3DColumn
+xl定数 || xl3DBarClustered || グラフの種類「3-D 集合横棒」。 || ActiveChart.ChartType = xl3DBarClustered
+xl定数 || xl3DLine || グラフの種類「3-D 折れ線」。 || ActiveChart.ChartType = xl3DLine
+xl定数 || xl3DPie || グラフの種類「3-D 円」。 || ActiveChart.ChartType = xl3DPie
+xl定数 || xl3DArea || グラフの種類「3-D 面」。 || ActiveChart.ChartType = xl3DArea
+xl定数 || xlConeColClustered || グラフの種類「円錐 集合縦棒」。 || ActiveChart.ChartType = xlConeColClustered
+xl定数 || xlCylinderColClustered || グラフの種類「円柱 集合縦棒」。 || ActiveChart.ChartType = xlCylinderColClustered
+xl定数 || xlPyramidColClustered || グラフの種類「ピラミッド 集合縦棒」。 || ActiveChart.ChartType = xlPyramidColClustered
+xl定数 || xlWaterfall || グラフの種類「ウォーターフォール」（2016 以降）。 || ActiveChart.ChartType = xlWaterfall
+xl定数 || xlHistogram || グラフの種類「ヒストグラム」（2016 以降）。 || ActiveChart.ChartType = xlHistogram
+xl定数 || xlPareto || グラフの種類「パレート図」（2016 以降）。 || ActiveChart.ChartType = xlPareto
+xl定数 || xlBoxwhisker || グラフの種類「箱ひげ図」（2016 以降）。 || ActiveChart.ChartType = xlBoxwhisker
+xl定数 || xlTreemap || グラフの種類「ツリーマップ」（2016 以降）。 || ActiveChart.ChartType = xlTreemap
+xl定数 || xlSunburst || グラフの種類「サンバースト」（2016 以降）。 || ActiveChart.ChartType = xlSunburst
+xl定数 || xlFunnel || グラフの種類「じょうご」（2016 以降）。 || ActiveChart.ChartType = xlFunnel
+xl定数 || xlCategory || 軸の種類「項目軸（横軸）」。 || ActiveChart.Axes(xlCategory).HasTitle = True
+xl定数 || xlValue || 軸の種類「数値軸（縦軸）」。 || ActiveChart.Axes(xlValue).MaximumScale = 100
+xl定数 || xlSeriesAxis || 軸の種類「系列軸（3-D グラフ）」。 || ActiveChart.HasAxis(xlSeriesAxis) = True
+xl定数 || xlPrimary || 軸のグループ「第 1 軸」。 || ActiveChart.Axes(xlValue, xlPrimary).HasTitle = True
+xl定数 || xlSecondary || 軸のグループ「第 2 軸」。 || ActiveChart.SeriesCollection(2).AxisGroup = xlSecondary
+xl定数 || xlLegendPositionBottom || 凡例の位置「下」。 || ActiveChart.Legend.Position = xlLegendPositionBottom
+xl定数 || xlLegendPositionTop || 凡例の位置「上」。 || ActiveChart.Legend.Position = xlLegendPositionTop
+xl定数 || xlLegendPositionLeft || 凡例の位置「左」。 || ActiveChart.Legend.Position = xlLegendPositionLeft
+xl定数 || xlLegendPositionRight || 凡例の位置「右」。 || ActiveChart.Legend.Position = xlLegendPositionRight
+xl定数 || xlLegendPositionCorner || 凡例の位置「右上の角」。 || ActiveChart.Legend.Position = xlLegendPositionCorner
+xl定数 || xlLabelPositionCenter || データラベルの位置「中央」。 || ser.DataLabels.Position = xlLabelPositionCenter
+xl定数 || xlLabelPositionInsideEnd || データラベルの位置「内側の端」。 || ser.DataLabels.Position = xlLabelPositionInsideEnd
+xl定数 || xlLabelPositionInsideBase || データラベルの位置「内側の基部」。 || ser.DataLabels.Position = xlLabelPositionInsideBase
+xl定数 || xlLabelPositionOutsideEnd || データラベルの位置「外側の端」。 || ser.DataLabels.Position = xlLabelPositionOutsideEnd
+xl定数 || xlLabelPositionAbove || データラベルの位置「上」（折れ線・散布図など）。 || ser.DataLabels.Position = xlLabelPositionAbove
+xl定数 || xlLabelPositionBelow || データラベルの位置「下」。 || ser.DataLabels.Position = xlLabelPositionBelow
+xl定数 || xlLabelPositionLeft || データラベルの位置「左」。 || ser.DataLabels.Position = xlLabelPositionLeft
+xl定数 || xlLabelPositionRight || データラベルの位置「右」。 || ser.DataLabels.Position = xlLabelPositionRight
+xl定数 || xlLabelPositionBestFit || データラベルの位置「最適」（円グラフ）。 || ser.DataLabels.Position = xlLabelPositionBestFit
+xl定数 || xlTickMarkNone || 目盛りの種類「なし」。 || ActiveChart.Axes(xlValue).MajorTickMark = xlTickMarkNone
+xl定数 || xlTickMarkOutside || 目盛りの種類「外向き」。 || ActiveChart.Axes(xlValue).MajorTickMark = xlTickMarkOutside
+xl定数 || xlTickMarkInside || 目盛りの種類「内向き」。 || ActiveChart.Axes(xlValue).MajorTickMark = xlTickMarkInside
+xl定数 || xlTickMarkCross || 目盛りの種類「交差」。 || ActiveChart.Axes(xlValue).MajorTickMark = xlTickMarkCross
+xl定数 || xlTickLabelPositionNextToAxis || 目盛りラベルの位置「軸の横」。 || ActiveChart.Axes(xlCategory).TickLabelPosition = xlTickLabelPositionNextToAxis
+xl定数 || xlTickLabelPositionLow || 目盛りラベルの位置「下端（低い側）」。 || ActiveChart.Axes(xlCategory).TickLabelPosition = xlTickLabelPositionLow
+xl定数 || xlTickLabelPositionHigh || 目盛りラベルの位置「上端（高い側）」。 || ActiveChart.Axes(xlCategory).TickLabelPosition = xlTickLabelPositionHigh
+xl定数 || xlTickLabelPositionNone || 目盛りラベルの位置「表示しない」。 || ActiveChart.Axes(xlCategory).TickLabelPosition = xlTickLabelPositionNone
+xl定数 || xlMarkerStyleCircle || マーカーの形「丸」。 || ser.MarkerStyle = xlMarkerStyleCircle
+xl定数 || xlMarkerStyleSquare || マーカーの形「四角」。 || ser.MarkerStyle = xlMarkerStyleSquare
+xl定数 || xlMarkerStyleDiamond || マーカーの形「ひし形」。 || ser.MarkerStyle = xlMarkerStyleDiamond
+xl定数 || xlMarkerStyleTriangle || マーカーの形「三角」。 || ser.MarkerStyle = xlMarkerStyleTriangle
+xl定数 || xlMarkerStyleX || マーカーの形「×」。 || ser.MarkerStyle = xlMarkerStyleX
+xl定数 || xlMarkerStyleStar || マーカーの形「星（*）」。 || ser.MarkerStyle = xlMarkerStyleStar
+xl定数 || xlMarkerStylePlus || マーカーの形「＋」。 || ser.MarkerStyle = xlMarkerStylePlus
+xl定数 || xlMarkerStyleDash || マーカーの形「横棒」。 || ser.MarkerStyle = xlMarkerStyleDash
+xl定数 || xlMarkerStyleDot || マーカーの形「短い横棒（点）」。 || ser.MarkerStyle = xlMarkerStyleDot
+xl定数 || xlMarkerStyleNone || マーカーの形「なし」。 || ser.MarkerStyle = xlMarkerStyleNone
+xl定数 || xlMarkerStyleAutomatic || マーカーの形「自動」。 || ser.MarkerStyle = xlMarkerStyleAutomatic
+xl定数 || xlLinear || 近似曲線の種類「線形」。 || ser.Trendlines.Add Type:=xlLinear
+xl定数 || xlLogarithmic || 近似曲線の種類「対数」。 || ser.Trendlines.Add Type:=xlLogarithmic
+xl定数 || xlPolynomial || 近似曲線の種類「多項式」。Order で次数を指定する。 || ser.Trendlines.Add Type:=xlPolynomial, Order:=2
+xl定数 || xlPower || 近似曲線の種類「累乗」。 || ser.Trendlines.Add Type:=xlPower
+xl定数 || xlExponential || 近似曲線の種類「指数」。 || ser.Trendlines.Add Type:=xlExponential
+xl定数 || xlMovingAvg || 近似曲線の種類「移動平均」。Period で区間を指定する。 || ser.Trendlines.Add Type:=xlMovingAvg, Period:=3
+xl定数 || xlNotPlotted || 空白セルの扱い「プロットしない（すき間）」。 || ActiveChart.DisplayBlanksAs = xlNotPlotted
+xl定数 || xlZero || 空白セルの扱い「0 として扱う」。 || ActiveChart.DisplayBlanksAs = xlZero
+xl定数 || xlInterpolated || 空白セルの扱い「線でつなぐ」。 || ActiveChart.DisplayBlanksAs = xlInterpolated
+xl定数 || xlRowField || ピボットのフィールドの置き場所「行」。 || pt.PivotFields("地域").Orientation = xlRowField
+xl定数 || xlColumnField || ピボットのフィールドの置き場所「列」。 || pt.PivotFields("月").Orientation = xlColumnField
+xl定数 || xlPageField || ピボットのフィールドの置き場所「フィルター（ページ）」。 || pt.PivotFields("年").Orientation = xlPageField
+xl定数 || xlDataField || ピボットのフィールドの置き場所「値」。 || pt.PivotFields("売上").Orientation = xlDataField
+xl定数 || xlHidden || ピボットのフィールドの置き場所「非表示」。 || pt.PivotFields("地域").Orientation = xlHidden
+xl定数 || xlDatabase || ピボットのデータ元の種類「Excel の表（範囲）」。 || Set pc = wb.PivotCaches.Create(xlDatabase, rng)
+xl定数 || xlExternal || ピボットのデータ元の種類「外部データ」。 || Set pc = wb.PivotCaches.Create(xlExternal)
+xl定数 || xlConsolidation || ピボットのデータ元の種類「複数の統合範囲」。 || Set pc = wb.PivotCaches.Create(xlConsolidation)
+xl定数 || xlSum || 集計方法「合計」。ピボットや統合で使う。 || pt.PivotFields("売上").Function = xlSum
+xl定数 || xlCount || 集計方法「データの個数」。 || pt.PivotFields("売上").Function = xlCount
+xl定数 || xlAverage || 集計方法「平均」。 || pt.PivotFields("売上").Function = xlAverage
+xl定数 || xlMax || 集計方法「最大」。 || pt.PivotFields("売上").Function = xlMax
+xl定数 || xlMin || 集計方法「最小」。 || pt.PivotFields("売上").Function = xlMin
+xl定数 || xlProduct || 集計方法「積」。 || pt.PivotFields("売上").Function = xlProduct
+xl定数 || xlCountNums || 集計方法「数値の個数」。 || pt.PivotFields("売上").Function = xlCountNums
+xl定数 || xlStDev || 集計方法「標本標準偏差」。 || pt.PivotFields("売上").Function = xlStDev
+xl定数 || xlStDevP || 集計方法「標準偏差（母集団）」。 || pt.PivotFields("売上").Function = xlStDevP
+xl定数 || xlVar || 集計方法「標本分散」。 || pt.PivotFields("売上").Function = xlVar
+xl定数 || xlVarP || 集計方法「分散（母集団）」。 || pt.PivotFields("売上").Function = xlVarP
+xl定数 || xlCompactRow || ピボットのレイアウト「コンパクト形式」。 || pt.RowAxisLayout xlCompactRow
+xl定数 || xlTabularRow || ピボットのレイアウト「表形式」。 || pt.RowAxisLayout xlTabularRow
+xl定数 || xlOutlineRow || ピボットのレイアウト「アウトライン形式」。 || pt.RowAxisLayout xlOutlineRow
+xl定数 || xlValidateInputOnly || 入力規則の種類「すべての値」（入力メッセージだけ使う）。 || Range("A1").Validation.Add Type:=xlValidateInputOnly
+xl定数 || xlValidateWholeNumber || 入力規則の種類「整数」。 || Range("A1").Validation.Add xlValidateWholeNumber, xlValidAlertStop, xlBetween, "1", "100"
+xl定数 || xlValidateDecimal || 入力規則の種類「小数点数」。 || Range("A1").Validation.Add xlValidateDecimal, xlValidAlertStop, xlGreater, "0"
+xl定数 || xlValidateList || 入力規則の種類「リスト」（ドロップダウン）。 || Range("A1").Validation.Add xlValidateList, Formula1:="はい,いいえ"
+xl定数 || xlValidateDate || 入力規則の種類「日付」。 || Range("A1").Validation.Add xlValidateDate, xlValidAlertStop, xlGreater, "2026/1/1"
+xl定数 || xlValidateTime || 入力規則の種類「時刻」。 || Range("A1").Validation.Add xlValidateTime, xlValidAlertStop, xlGreater, "9:00"
+xl定数 || xlValidateTextLength || 入力規則の種類「文字列（長さ指定）」。 || Range("A1").Validation.Add xlValidateTextLength, xlValidAlertStop, xlLessEqual, "10"
+xl定数 || xlValidateCustom || 入力規則の種類「ユーザー設定（数式）」。 || Range("A1").Validation.Add xlValidateCustom, Formula1:="=COUNTIF(A:A,A1)=1"
+xl定数 || xlValidAlertStop || 入力規則のエラースタイル「停止」。入力を受け付けない。 || .Validation.Add xlValidateList, xlValidAlertStop, Formula1:="A,B"
+xl定数 || xlValidAlertWarning || 入力規則のエラースタイル「注意」。続けるか選べる。 || .Validation.Add xlValidateList, xlValidAlertWarning, Formula1:="A,B"
+xl定数 || xlValidAlertInformation || 入力規則のエラースタイル「情報」。メッセージだけ出す。 || .Validation.Add xlValidateList, xlValidAlertInformation, Formula1:="A,B"
+xl定数 || xlCellValue || 条件付き書式の種類「セルの値」。 || Range("A1:A10").FormatConditions.Add xlCellValue, xlGreater, "100"
+xl定数 || xlExpression || 条件付き書式の種類「数式を使用」。 || Range("A1:A10").FormatConditions.Add xlExpression, Formula1:="=$B1=""済"""
+xl定数 || xlColorScale || 条件付き書式の種類「カラースケール」。 || Range("A1:A10").FormatConditions.AddColorScale 3
+xl定数 || xlDatabar || 条件付き書式の種類「データバー」。 || Range("A1:A10").FormatConditions.AddDatabar
+xl定数 || xlIconSets || 条件付き書式の種類「アイコンセット」。 || Range("A1:A10").FormatConditions.AddIconSetCondition
+xl定数 || xlTop10 || 条件付き書式の種類「上位／下位」。 || Range("A1:A10").FormatConditions.AddTop10
+xl定数 || xlUniqueValues || 条件付き書式の種類「重複／一意の値」。 || Range("A1:A10").FormatConditions.AddUniqueValues
+xl定数 || xlTextString || 条件付き書式の種類「特定の文字列」。 || Range("A1:A10").FormatConditions.Add xlTextString, String:="エラー", TextOperator:=xlContains
+xl定数 || xlBlanksCondition || 条件付き書式の種類「空白」。 || Range("A1:A10").FormatConditions.Add xlBlanksCondition
+xl定数 || xlNoBlanksCondition || 条件付き書式の種類「空白でない」。 || Range("A1:A10").FormatConditions.Add xlNoBlanksCondition
+xl定数 || xlErrorsCondition || 条件付き書式の種類「エラー」。 || Range("A1:A10").FormatConditions.Add xlErrorsCondition
+xl定数 || xlNoErrorsCondition || 条件付き書式の種類「エラー以外」。 || Range("A1:A10").FormatConditions.Add xlNoErrorsCondition
+xl定数 || xlTimePeriod || 条件付き書式の種類「日付（期間）」。 || Range("A1:A10").FormatConditions.Add xlTimePeriod, DateOperator:=xlToday
+xl定数 || xlAboveAverageCondition || 条件付き書式の種類「平均より上／下」。 || Range("A1:A10").FormatConditions.AddAboveAverage
+xl定数 || xlBetween || 比較の種類「〜から〜の間」。 || Range("A1:A10").FormatConditions.Add xlCellValue, xlBetween, "1", "10"
+xl定数 || xlNotBetween || 比較の種類「〜の間以外」。 || Range("A1:A10").FormatConditions.Add xlCellValue, xlNotBetween, "1", "10"
+xl定数 || xlEqual || 比較の種類「等しい」。 || Range("A1:A10").FormatConditions.Add xlCellValue, xlEqual, "=0"
+xl定数 || xlNotEqual || 比較の種類「等しくない」。 || Range("A1:A10").FormatConditions.Add xlCellValue, xlNotEqual, "=0"
+xl定数 || xlGreater || 比較の種類「より大きい」。 || Range("A1:A10").FormatConditions.Add xlCellValue, xlGreater, "=100"
+xl定数 || xlLess || 比較の種類「より小さい」。 || Range("A1:A10").FormatConditions.Add xlCellValue, xlLess, "=0"
+xl定数 || xlGreaterEqual || 比較の種類「以上」。 || Range("A1:A10").FormatConditions.Add xlCellValue, xlGreaterEqual, "=60"
+xl定数 || xlLessEqual || 比較の種類「以下」。 || Range("A1:A10").FormatConditions.Add xlCellValue, xlLessEqual, "=59"
+xl定数 || xlContains || 文字列の条件「を含む」。 || fc.TextOperator = xlContains
+xl定数 || xlBeginsWith || 文字列の条件「で始まる」。 || fc.TextOperator = xlBeginsWith
+xl定数 || xlEndsWith || 文字列の条件「で終わる」。 || fc.TextOperator = xlEndsWith
+xl定数 || xlDoesNotContain || 文字列の条件「を含まない」。 || fc.TextOperator = xlDoesNotContain
+xl定数 || xlToday || 日付の条件「今日」。 || Range("A1:A10").FormatConditions.Add xlTimePeriod, DateOperator:=xlToday
+xl定数 || xlYesterday || 日付の条件「昨日」。 || fc.DateOperator = xlYesterday
+xl定数 || xlTomorrow || 日付の条件「明日」。 || fc.DateOperator = xlTomorrow
+xl定数 || xlLast7Days || 日付の条件「過去 7 日間」。 || fc.DateOperator = xlLast7Days
+xl定数 || xlThisWeek || 日付の条件「今週」。 || fc.DateOperator = xlThisWeek
+xl定数 || xlLastWeek || 日付の条件「先週」。 || fc.DateOperator = xlLastWeek
+xl定数 || xlNextWeek || 日付の条件「来週」。 || fc.DateOperator = xlNextWeek
+xl定数 || xlThisMonth || 日付の条件「今月」。 || fc.DateOperator = xlThisMonth
+xl定数 || xlLastMonth || 日付の条件「先月」。 || fc.DateOperator = xlLastMonth
+xl定数 || xlNextMonth || 日付の条件「来月」。 || fc.DateOperator = xlNextMonth
+xl定数 || xlAnd || オートフィルターの条件の結合「かつ（AND）」。 || rng.AutoFilter 1, ">=10", xlAnd, "<=20"
+xl定数 || xlOr || オートフィルターの条件の結合「または（OR）」。 || rng.AutoFilter 1, "東京", xlOr, "大阪"
+xl定数 || xlTop10Items || オートフィルターの条件「上位 n 件」。 || rng.AutoFilter 1, "3", xlTop10Items
+xl定数 || xlBottom10Items || オートフィルターの条件「下位 n 件」。 || rng.AutoFilter 1, "3", xlBottom10Items
+xl定数 || xlTop10Percent || オートフィルターの条件「上位 n %」。 || rng.AutoFilter 1, "10", xlTop10Percent
+xl定数 || xlBottom10Percent || オートフィルターの条件「下位 n %」。 || rng.AutoFilter 1, "10", xlBottom10Percent
+xl定数 || xlFilterValues || オートフィルターの条件「複数の値を選ぶ」。Criteria1 に配列を渡す。 || rng.AutoFilter 1, Array("東京", "大阪"), xlFilterValues
+xl定数 || xlFilterCellColor || オートフィルターの条件「セルの色」。 || rng.AutoFilter 1, RGB(255, 0, 0), xlFilterCellColor
+xl定数 || xlFilterFontColor || オートフィルターの条件「フォントの色」。 || rng.AutoFilter 1, RGB(255, 0, 0), xlFilterFontColor
+xl定数 || xlFilterDynamic || オートフィルターの条件「動的（今日・今月など）」。 || rng.AutoFilter 1, xlFilterToday, xlFilterDynamic
+xl定数 || xlFilterToday || 動的フィルターの値「今日」。 || rng.AutoFilter 1, xlFilterToday, xlFilterDynamic
+xl定数 || xlFilterThisMonth || 動的フィルターの値「今月」。 || rng.AutoFilter 1, xlFilterThisMonth, xlFilterDynamic
+xl定数 || xlFilterAboveAverage || 動的フィルターの値「平均より上」。 || rng.AutoFilter 1, xlFilterAboveAverage, xlFilterDynamic
+xl定数 || xlPortrait || 用紙の向き「縦」。 || ActiveSheet.PageSetup.Orientation = xlPortrait
+xl定数 || xlLandscape || 用紙の向き「横」。 || ActiveSheet.PageSetup.Orientation = xlLandscape
+xl定数 || xlPaperA4 || 用紙サイズ「A4」。 || ActiveSheet.PageSetup.PaperSize = xlPaperA4
+xl定数 || xlPaperA3 || 用紙サイズ「A3」。 || ActiveSheet.PageSetup.PaperSize = xlPaperA3
+xl定数 || xlPaperA5 || 用紙サイズ「A5」。 || ActiveSheet.PageSetup.PaperSize = xlPaperA5
+xl定数 || xlPaperB4 || 用紙サイズ「B4」。 || ActiveSheet.PageSetup.PaperSize = xlPaperB4
+xl定数 || xlPaperB5 || 用紙サイズ「B5」。 || ActiveSheet.PageSetup.PaperSize = xlPaperB5
+xl定数 || xlPaperLetter || 用紙サイズ「レター」。 || ActiveSheet.PageSetup.PaperSize = xlPaperLetter
+xl定数 || xlPaperLegal || 用紙サイズ「リーガル」。 || ActiveSheet.PageSetup.PaperSize = xlPaperLegal
+xl定数 || xlPageBreakNone || 改ページの種類「なし」。 || ws.HPageBreaks(1).Type = xlPageBreakNone
+xl定数 || xlPageBreakManual || 改ページの種類「手動」。 || ws.HPageBreaks.Add Before:=ws.Range("A21")
+xl定数 || xlPageBreakAutomatic || 改ページの種類「自動」。 || If ws.HPageBreaks(1).Type = xlPageBreakAutomatic Then Debug.Print "自動"
+xl定数 || xlPrintSheetEnd || コメントの印刷場所「シートの最後」。 || ActiveSheet.PageSetup.PrintComments = xlPrintSheetEnd
+xl定数 || xlPrintInPlace || コメントの印刷場所「表示されているとおり」。 || ActiveSheet.PageSetup.PrintComments = xlPrintInPlace
+xl定数 || xlPrintNoComments || コメントを印刷しない。 || ActiveSheet.PageSetup.PrintComments = xlPrintNoComments
+xl定数 || xlDownThenOver || ページの印刷順「下方向、その後右」。 || ActiveSheet.PageSetup.Order = xlDownThenOver
+xl定数 || xlOverThenDown || ページの印刷順「右方向、その後下」。 || ActiveSheet.PageSetup.Order = xlOverThenDown
+xl定数 || xlNoSelection || EnableSelection「どのセルも選択不可」。シート保護時に使う。 || ws.EnableSelection = xlNoSelection
+xl定数 || xlUnlockedCells || EnableSelection「ロック解除したセルだけ選択可」。 || ws.EnableSelection = xlUnlockedCells
+xl定数 || xlNoRestrictions || EnableSelection「制限なし」。 || ws.EnableSelection = xlNoRestrictions
+xl定数 || xlDelimited || テキスト分割の種類「区切り文字」。 || Range("A1:A10").TextToColumns DataType:=xlDelimited, Comma:=True
+xl定数 || xlFixedWidth || テキスト分割の種類「固定長」。 || Range("A1:A10").TextToColumns DataType:=xlFixedWidth, FieldInfo:=Array(Array(0, 1), Array(5, 1))
+xl定数 || xlTextQualifierDoubleQuote || テキストの引用符「二重引用符 "」。 || Range("A1:A10").TextToColumns TextQualifier:=xlTextQualifierDoubleQuote
+xl定数 || xlTextQualifierSingleQuote || テキストの引用符「一重引用符 '」。 || Range("A1:A10").TextToColumns TextQualifier:=xlTextQualifierSingleQuote
+xl定数 || xlTextQualifierNone || テキストの引用符「なし」。 || Range("A1:A10").TextToColumns TextQualifier:=xlTextQualifierNone
+xl定数 || xlGeneralFormat || TextToColumns の列のデータ形式「標準」（FieldInfo で指定）。 || FieldInfo:=Array(1, xlGeneralFormat)
+xl定数 || xlTextFormat || TextToColumns の列のデータ形式「文字列」（先頭の 0 を残す）。 || FieldInfo:=Array(1, xlTextFormat)
+xl定数 || xlSkipColumn || TextToColumns の列のデータ形式「取り込まない」。 || FieldInfo:=Array(2, xlSkipColumn)
+xl定数 || xlNoChange || SaveAs の AccessMode「変更しない」。 || wb.SaveAs "a.xlsx", AccessMode:=xlNoChange
+xl定数 || xlExclusive || SaveAs の AccessMode「排他的」。 || wb.SaveAs "a.xlsx", AccessMode:=xlExclusive
+xl定数 || xlLocalSessionChanges || 競合の解決「自分の変更を優先」。 || wb.SaveAs "a.xlsx", ConflictResolution:=xlLocalSessionChanges
+xl定数 || xlUserResolution || 競合の解決「ダイアログで確認」。 || wb.SaveAs "a.xlsx", ConflictResolution:=xlUserResolution
+xl定数 || xlUpdateLinksNever || リンクの更新「更新しない」。Workbooks.Open の UpdateLinks で使う。 || Workbooks.Open "a.xlsx", UpdateLinks:=xlUpdateLinksNever
+xl定数 || xlUpdateLinksAlways || リンクの更新「常に更新する」。 || Workbooks.Open "a.xlsx", UpdateLinks:=xlUpdateLinksAlways
+xl定数 || xlUpdateLinksUserSetting || リンクの更新「ユーザー設定に従う」。 || Workbooks.Open "a.xlsx", UpdateLinks:=xlUpdateLinksUserSetting
+xl定数 || xlLinkTypeExcelLinks || リンクの種類「Excel ブックへのリンク」。 || links = ActiveWorkbook.LinkSources(xlLinkTypeExcelLinks)
+xl定数 || xlLinkTypeOLELinks || リンクの種類「OLE リンク」。 || links = ActiveWorkbook.LinkSources(xlLinkTypeOLELinks)
+xl定数 || xlNoIndicator || コメントの表示「何も出さない」。 || Application.DisplayCommentIndicator = xlNoIndicator
+xl定数 || xlCommentIndicatorOnly || コメントの表示「赤い三角だけ」。 || Application.DisplayCommentIndicator = xlCommentIndicatorOnly
+xl定数 || xlCommentAndIndicator || コメントの表示「コメントも常に表示」。 || Application.DisplayCommentIndicator = xlCommentAndIndicator
+xl定数 || xlRows || 行を表す定数。Range.Find の SearchOrder や PivotTable で使う。 || Cells.Find("A", SearchOrder:=xlRows)
+xl定数 || xlColumns || 列を表す定数。Chart.SetSourceData の PlotBy などで使う。 || ActiveChart.SetSourceData rng, xlColumns
+xl定数 || xlSummaryAbove || アウトラインの集計行の位置「データの上」。 || ws.Outline.SummaryRow = xlSummaryAbove
+xl定数 || xlSummaryBelow || アウトラインの集計行の位置「データの下」。 || ws.Outline.SummaryRow = xlSummaryBelow
+xl定数 || xlCopy || CutCopyMode の状態「コピー中」。 || If Application.CutCopyMode = xlCopy Then MsgBox "コピー中"
+xl定数 || xlCut || CutCopyMode の状態「切り取り中」。 || If Application.CutCopyMode = xlCut Then MsgBox "切り取り中"
+xl定数 || xlFillDefault || AutoFill の種類「自動判断」。 || Range("A1").AutoFill Range("A1:A10"), xlFillDefault
+xl定数 || xlFillCopy || AutoFill の種類「セルのコピー」。 || Range("A1").AutoFill Range("A1:A10"), xlFillCopy
+xl定数 || xlFillSeries || AutoFill の種類「連続データ」。 || Range("A1:A2").AutoFill Range("A1:A10"), xlFillSeries
+xl定数 || xlFillFormats || AutoFill の種類「書式のみ」。 || Range("A1").AutoFill Range("A1:A10"), xlFillFormats
+xl定数 || xlFillValues || AutoFill の種類「値のみ」。 || Range("A1").AutoFill Range("A1:A10"), xlFillValues
+xl定数 || xlFillDays || AutoFill の種類「日単位」。 || Range("A1").AutoFill Range("A1:A10"), xlFillDays
+xl定数 || xlFillWeekdays || AutoFill の種類「平日」。 || Range("A1").AutoFill Range("A1:A10"), xlFillWeekdays
+xl定数 || xlFillMonths || AutoFill の種類「月単位」。 || Range("A1").AutoFill Range("A1:A12"), xlFillMonths
+xl定数 || xlFillYears || AutoFill の種類「年単位」。 || Range("A1").AutoFill Range("A1:A10"), xlFillYears
+xl定数 || xlLinearTrend || AutoFill の種類「線形近似」。 || Range("A1:A3").AutoFill Range("A1:A10"), xlLinearTrend
+xl定数 || xlGrowthTrend || AutoFill の種類「累乗近似」。 || Range("A1:A3").AutoFill Range("A1:A10"), xlGrowthTrend
+xl定数 || xlFlashFill || AutoFill の種類「フラッシュフィル」。 || Range("B1").AutoFill Range("B1:B10"), xlFlashFill
+xl定数 || xlWindows || Application.OperatingSystem などで使うプラットフォーム「Windows」。 || If Application.OperatingSystem Like "*Windows*" Then Debug.Print "Windows"
+xl定数 || xlDefault || マウスカーソルの形「標準」。Application.Cursor に使う。 || Application.Cursor = xlDefault
+xl定数 || xlWait || マウスカーソルの形「砂時計（待ち）」。 || Application.Cursor = xlWait
+xl定数 || xlIBeam || マウスカーソルの形「I ビーム（文字入力）」。 || Application.Cursor = xlIBeam
+xl定数 || xlNorthwestArrow || マウスカーソルの形「左上向きの矢印」。 || Application.Cursor = xlNorthwestArrow

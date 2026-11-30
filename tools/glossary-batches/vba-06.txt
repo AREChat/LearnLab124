@@ -1,0 +1,157 @@
+# VBA 第6回：vb 定数（MsgBox・文字列・日付・型・ファイル属性・Shell・キーコード）
+vb定数 || vbOKOnly || MsgBox のボタン「OK のみ」（初期値）。 || MsgBox "完了", vbOKOnly
+vb定数 || vbOKCancel || MsgBox のボタン「OK と キャンセル」。 || r = MsgBox("実行しますか？", vbOKCancel)
+vb定数 || vbAbortRetryIgnore || MsgBox のボタン「中止・再試行・無視」。 || r = MsgBox("失敗", vbAbortRetryIgnore)
+vb定数 || vbYesNoCancel || MsgBox のボタン「はい・いいえ・キャンセル」。 || r = MsgBox("保存しますか？", vbYesNoCancel)
+vb定数 || vbYesNo || MsgBox のボタン「はい と いいえ」。 || If MsgBox("削除しますか？", vbYesNo) = vbYes Then Kill f
+vb定数 || vbRetryCancel || MsgBox のボタン「再試行 と キャンセル」。 || r = MsgBox("もう一度？", vbRetryCancel)
+vb定数 || vbCritical || MsgBox のアイコン「重大なエラー（×）」。 || MsgBox "失敗しました", vbCritical
+vb定数 || vbQuestion || MsgBox のアイコン「問い合わせ（？）」。 || MsgBox "続けますか？", vbYesNo + vbQuestion
+vb定数 || vbExclamation || MsgBox のアイコン「警告（！）」。 || MsgBox "注意してください", vbExclamation
+vb定数 || vbInformation || MsgBox のアイコン「情報（i）」。 || MsgBox "完了しました", vbInformation
+vb定数 || vbDefaultButton1 || MsgBox の初期選択ボタン「1 番目」。 || MsgBox "確認", vbYesNo + vbDefaultButton1
+vb定数 || vbDefaultButton2 || MsgBox の初期選択ボタン「2 番目」。「いいえ」を初期選択にしたいときに便利。 || MsgBox "削除しますか？", vbYesNo + vbDefaultButton2
+vb定数 || vbDefaultButton3 || MsgBox の初期選択ボタン「3 番目」。 || MsgBox "保存しますか？", vbYesNoCancel + vbDefaultButton3
+vb定数 || vbApplicationModal || MsgBox の動作「アプリケーションモーダル（閉じるまで Excel を操作できない）」。初期値。 || MsgBox "待ってね", vbApplicationModal
+vb定数 || vbSystemModal || MsgBox の動作「システムモーダル（すべてのアプリより前面）」。 || MsgBox "重要", vbSystemModal
+vb定数 || vbMsgBoxHelpButton || MsgBox に「ヘルプ」ボタンを付ける。 || MsgBox "確認", vbOKOnly + vbMsgBoxHelpButton
+vb定数 || vbMsgBoxSetForeground || MsgBox を最前面ウィンドウにする。 || MsgBox "通知", vbMsgBoxSetForeground
+vb定数 || vbMsgBoxRight || MsgBox の文字を右揃えにする。 || MsgBox "右揃え", vbMsgBoxRight
+vb定数 || vbOK || MsgBox の戻り値「OK が押された」。 || If MsgBox("実行？", vbOKCancel) = vbOK Then Call Run1
+vb定数 || vbCancel || MsgBox の戻り値「キャンセルが押された」。 || If r = vbCancel Then Exit Sub
+vb定数 || vbAbort || MsgBox の戻り値「中止が押された」。 || If r = vbAbort Then End
+vb定数 || vbRetry || MsgBox の戻り値「再試行が押された」。 || If r = vbRetry Then Resume
+vb定数 || vbIgnore || MsgBox の戻り値「無視が押された」。 || If r = vbIgnore Then Resume Next
+vb定数 || vbYes || MsgBox の戻り値「はい が押された」。 || If r = vbYes Then ws.Delete
+vb定数 || vbNo || MsgBox の戻り値「いいえ が押された」。 || If r = vbNo Then Exit Sub
+vb定数 || vbCr || 改行コード CR（キャリッジリターン、Chr(13)）。 || s = "a" & vbCr & "b"
+vb定数 || vbLf || 改行コード LF（ラインフィード、Chr(10)）。セル内改行に使う。 || Range("A1").Value = "上" & vbLf & "下"
+vb定数 || vbNewLine || 環境に合った改行（Windows では vbCrLf）。 || MsgBox "1行目" & vbNewLine & "2行目"
+vb定数 || vbNullChar || 文字コード 0 の文字（Chr(0)）。文字列の終端などに使う。 || p = InStr(buf, vbNullChar)
+vb定数 || vbNullString || 空の文字列（メモリを使わない "" ）。API に渡す NULL としても使う。 || If s = vbNullString Then MsgBox "空"
+vb定数 || vbBack || バックスペース文字（Chr(8)）。 || s = "abc" & vbBack
+vb定数 || vbFormFeed || 改ページ文字（Chr(12)）。 || s = "p1" & vbFormFeed & "p2"
+vb定数 || vbVerticalTab || 垂直タブ文字（Chr(11)）。 || s = "a" & vbVerticalTab & "b"
+vb定数 || vbObjectError || ユーザー定義エラー番号の基準値。これに数を足して使う。 || Err.Raise vbObjectError + 1000, , "独自エラー"
+vb定数 || vbBinaryCompare || 文字列比較「バイナリ（大文字小文字を区別）」。 || n = InStr(1, s, "a", vbBinaryCompare)
+vb定数 || vbTextCompare || 文字列比較「テキスト（大文字小文字を区別しない）」。 || n = InStr(1, s, "a", vbTextCompare)
+vb定数 || vbDatabaseCompare || 文字列比較「データベース設定に従う」（Access 用）。 || n = StrComp(a, b, vbDatabaseCompare)
+vb定数 || vbSunday || 曜日の番号「日曜日（1）」。Weekday の戻り値などに使う。 || If Weekday(d) = vbSunday Then Debug.Print "日曜"
+vb定数 || vbMonday || 曜日の番号「月曜日（2）」。 || If Weekday(d) = vbMonday Then Debug.Print "月曜"
+vb定数 || vbTuesday || 曜日の番号「火曜日（3）」。 || If Weekday(d) = vbTuesday Then Debug.Print "火曜"
+vb定数 || vbWednesday || 曜日の番号「水曜日（4）」。 || If Weekday(d) = vbWednesday Then Debug.Print "水曜"
+vb定数 || vbThursday || 曜日の番号「木曜日（5）」。 || If Weekday(d) = vbThursday Then Debug.Print "木曜"
+vb定数 || vbFriday || 曜日の番号「金曜日（6）」。 || If Weekday(d) = vbFriday Then Debug.Print "金曜"
+vb定数 || vbSaturday || 曜日の番号「土曜日（7）」。 || If Weekday(d) = vbSaturday Then Debug.Print "土曜"
+vb定数 || vbUseSystemDayOfWeek || 週の始まりの曜日を「システム設定」に合わせる。 || n = Weekday(d, vbUseSystemDayOfWeek)
+vb定数 || vbFirstJan1 || 年の第 1 週の決め方「1 月 1 日を含む週」。 || n = DatePart("ww", d, vbSunday, vbFirstJan1)
+vb定数 || vbFirstFourDays || 年の第 1 週の決め方「4 日以上ある最初の週」。 || n = DatePart("ww", d, vbMonday, vbFirstFourDays)
+vb定数 || vbFirstFullWeek || 年の第 1 週の決め方「まるまる 1 週間ある最初の週」。 || n = DatePart("ww", d, vbSunday, vbFirstFullWeek)
+vb定数 || vbGeneralDate || FormatDateTime の形式「標準（日付と時刻）」。 || s = FormatDateTime(Now, vbGeneralDate)
+vb定数 || vbLongDate || FormatDateTime の形式「長い形式の日付」。 || s = FormatDateTime(Date, vbLongDate)
+vb定数 || vbShortDate || FormatDateTime の形式「短い形式の日付」。 || s = FormatDateTime(Date, vbShortDate)
+vb定数 || vbLongTime || FormatDateTime の形式「長い形式の時刻」。 || s = FormatDateTime(Now, vbLongTime)
+vb定数 || vbShortTime || FormatDateTime の形式「短い形式の時刻（24 時間）」。 || s = FormatDateTime(Now, vbShortTime)
+vb定数 || vbUpperCase || StrConv の変換「大文字にする」。 || s = StrConv("abc", vbUpperCase)
+vb定数 || vbLowerCase || StrConv の変換「小文字にする」。 || s = StrConv("ABC", vbLowerCase)
+vb定数 || vbProperCase || StrConv の変換「各単語の先頭を大文字にする」。 || s = StrConv("hello world", vbProperCase)
+vb定数 || vbWide || StrConv の変換「全角にする」。 || s = StrConv("ABC123", vbWide)
+vb定数 || vbNarrow || StrConv の変換「半角にする」。 || s = StrConv("ＡＢＣ１２３", vbNarrow)
+vb定数 || vbKatakana || StrConv の変換「ひらがなをカタカナにする」。 || s = StrConv("ひらがな", vbKatakana)
+vb定数 || vbHiragana || StrConv の変換「カタカナをひらがなにする」。 || s = StrConv("カタカナ", vbHiragana)
+vb定数 || vbUnicode || StrConv の変換「Unicode に変換する」。 || s = StrConv(b, vbUnicode)
+vb定数 || vbFromUnicode || StrConv の変換「Unicode から ANSI（バイト）に変換する」。 || b = StrConv(s, vbFromUnicode)
+vb定数 || vbEmpty || VarType の戻り値「Empty（未初期化の Variant）」。 || If VarType(v) = vbEmpty Then MsgBox "空"
+vb定数 || vbNull || VarType の戻り値「Null」。 || If VarType(v) = vbNull Then MsgBox "Null"
+vb定数 || vbInteger || VarType の戻り値「Integer」。 || If VarType(v) = vbInteger Then MsgBox "Integer"
+vb定数 || vbLong || VarType の戻り値「Long」。 || If VarType(v) = vbLong Then MsgBox "Long"
+vb定数 || vbSingle || VarType の戻り値「Single」。 || If VarType(v) = vbSingle Then MsgBox "Single"
+vb定数 || vbDouble || VarType の戻り値「Double」。セルの数値は多くが Double。 || If VarType(Range("A1").Value) = vbDouble Then MsgBox "Double"
+vb定数 || vbCurrency || VarType の戻り値「Currency」。 || If VarType(v) = vbCurrency Then MsgBox "Currency"
+vb定数 || vbDate || VarType の戻り値「Date」。 || If VarType(v) = vbDate Then MsgBox "日付"
+vb定数 || vbString || VarType の戻り値「String」。 || If VarType(v) = vbString Then MsgBox "文字列"
+vb定数 || vbObject || VarType の戻り値「Object」。 || If VarType(v) = vbObject Then MsgBox "オブジェクト"
+vb定数 || vbError || VarType の戻り値「Error（セルのエラー値など）」。 || If VarType(Range("A1").Value) = vbError Then MsgBox "エラー値"
+vb定数 || vbBoolean || VarType の戻り値「Boolean」。 || If VarType(v) = vbBoolean Then MsgBox "真偽"
+vb定数 || vbVariant || VarType の戻り値「Variant（配列の要素型として）」。 || If VarType(v) = vbArray + vbVariant Then MsgBox "Variant配列"
+vb定数 || vbDataObject || VarType の戻り値「データアクセスオブジェクト」。 || If VarType(v) = vbDataObject Then MsgBox "データ"
+vb定数 || vbDecimal || VarType の戻り値「Decimal」。 || If VarType(v) = vbDecimal Then MsgBox "Decimal"
+vb定数 || vbByte || VarType の戻り値「Byte」。 || If VarType(v) = vbByte Then MsgBox "Byte"
+vb定数 || vbLongLong || VarType の戻り値「LongLong（64 ビット整数）」。 || If VarType(v) = vbLongLong Then MsgBox "LongLong"
+vb定数 || vbUserDefinedType || VarType の戻り値「ユーザー定義型」。 || If VarType(v) = vbUserDefinedType Then MsgBox "Type"
+vb定数 || vbArray || VarType の戻り値「配列」。型の値に足して使う。 || If VarType(v) And vbArray Then MsgBox "配列"
+vb定数 || vbNormal || ファイル属性「標準（属性なし）」。 || SetAttr f, vbNormal
+vb定数 || vbReadOnly || ファイル属性「読み取り専用」。 || SetAttr f, vbReadOnly
+vb定数 || vbHidden || ファイル属性「隠しファイル」。 || SetAttr f, vbHidden
+vb定数 || vbSystem || ファイル属性「システムファイル」。 || If GetAttr(f) And vbSystem Then Debug.Print "システム"
+vb定数 || vbVolume || ファイル属性「ボリュームラベル」。 || s = Dir("C:\", vbVolume)
+vb定数 || vbDirectory || ファイル属性「フォルダ」。Dir でフォルダを調べるときに使う。 || If Dir("C:\work", vbDirectory) <> "" Then MsgBox "あり"
+vb定数 || vbArchive || ファイル属性「アーカイブ（変更あり）」。 || If GetAttr(f) And vbArchive Then Debug.Print "変更あり"
+vb定数 || vbAlias || ファイル属性「ショートカット・エイリアス」（Mac 用）。 || If GetAttr(f) And vbAlias Then Debug.Print "エイリアス"
+vb定数 || vbTrue || 真（True）を表す値（-1）。 || b = vbTrue
+vb定数 || vbFalse || 偽（False）を表す値（0）。 || b = vbFalse
+vb定数 || vbUseDefault || 「既定の設定を使う」を表す値（-2）。 || s = FormatNumber(0.5, 1, vbUseDefault)
+vb定数 || vbHide || Shell のウィンドウ「非表示」。 || Shell "cmd /c dir", vbHide
+vb定数 || vbNormalFocus || Shell のウィンドウ「通常サイズで、フォーカスあり」。 || Shell "notepad.exe", vbNormalFocus
+vb定数 || vbMinimizedFocus || Shell のウィンドウ「最小化で、フォーカスあり」（初期値）。 || Shell "notepad.exe", vbMinimizedFocus
+vb定数 || vbMaximizedFocus || Shell のウィンドウ「最大化で、フォーカスあり」。 || Shell "notepad.exe", vbMaximizedFocus
+vb定数 || vbNormalNoFocus || Shell のウィンドウ「通常サイズで、フォーカスなし」。 || Shell "notepad.exe", vbNormalNoFocus
+vb定数 || vbMinimizedNoFocus || Shell のウィンドウ「最小化で、フォーカスなし」。 || Shell "notepad.exe", vbMinimizedNoFocus
+vb定数 || vbBlack || 色の定数「黒」。 || Range("A1").Font.Color = vbBlack
+vb定数 || vbRed || 色の定数「赤」。 || Range("A1").Font.Color = vbRed
+vb定数 || vbGreen || 色の定数「緑」。 || Range("A1").Font.Color = vbGreen
+vb定数 || vbYellow || 色の定数「黄」。 || Range("A1").Interior.Color = vbYellow
+vb定数 || vbBlue || 色の定数「青」。 || Range("A1").Font.Color = vbBlue
+vb定数 || vbMagenta || 色の定数「マゼンタ（赤紫）」。 || Range("A1").Interior.Color = vbMagenta
+vb定数 || vbCyan || 色の定数「シアン（水色）」。 || Range("A1").Interior.Color = vbCyan
+vb定数 || vbWhite || 色の定数「白」。 || Range("A1").Font.Color = vbWhite
+vb定数 || vbKeyReturn || キーコード「Enter キー」。KeyDown などで使う。 || If KeyCode = vbKeyReturn Then Call Search
+vb定数 || vbKeyEscape || キーコード「Esc キー」。 || If KeyCode = vbKeyEscape Then Unload Me
+vb定数 || vbKeyTab || キーコード「Tab キー」。 || If KeyCode = vbKeyTab Then Debug.Print "Tab"
+vb定数 || vbKeyBack || キーコード「Backspace キー」。 || If KeyCode = vbKeyBack Then Debug.Print "BS"
+vb定数 || vbKeyDelete || キーコード「Delete キー」。 || If KeyCode = vbKeyDelete Then Debug.Print "Del"
+vb定数 || vbKeySpace || キーコード「スペースキー」。 || If KeyCode = vbKeySpace Then Debug.Print "空白"
+vb定数 || vbKeyLeft || キーコード「← キー」。 || If KeyCode = vbKeyLeft Then Debug.Print "左"
+vb定数 || vbKeyRight || キーコード「→ キー」。 || If KeyCode = vbKeyRight Then Debug.Print "右"
+vb定数 || vbKeyUp || キーコード「↑ キー」。 || If KeyCode = vbKeyUp Then Debug.Print "上"
+vb定数 || vbKeyDown || キーコード「↓ キー」。 || If KeyCode = vbKeyDown Then Debug.Print "下"
+vb定数 || vbKeyHome || キーコード「Home キー」。 || If KeyCode = vbKeyHome Then Debug.Print "Home"
+vb定数 || vbKeyEnd || キーコード「End キー」。 || If KeyCode = vbKeyEnd Then Debug.Print "End"
+vb定数 || vbKeyPageUp || キーコード「Page Up キー」。 || If KeyCode = vbKeyPageUp Then Debug.Print "PgUp"
+vb定数 || vbKeyPageDown || キーコード「Page Down キー」。 || If KeyCode = vbKeyPageDown Then Debug.Print "PgDn"
+vb定数 || vbKeyInsert || キーコード「Insert キー」。 || If KeyCode = vbKeyInsert Then Debug.Print "Ins"
+vb定数 || vbKeyShift || キーコード「Shift キー」。 || If KeyCode = vbKeyShift Then Debug.Print "Shift"
+vb定数 || vbKeyControl || キーコード「Ctrl キー」。 || If KeyCode = vbKeyControl Then Debug.Print "Ctrl"
+vb定数 || vbKeyMenu || キーコード「Alt キー」。 || If KeyCode = vbKeyMenu Then Debug.Print "Alt"
+vb定数 || vbKeyF1 || キーコード「F1 キー」。 || If KeyCode = vbKeyF1 Then Call ShowHelp
+vb定数 || vbKeyF2 || キーコード「F2 キー」。 || If KeyCode = vbKeyF2 Then Debug.Print "F2"
+vb定数 || vbKeyF5 || キーコード「F5 キー」。 || If KeyCode = vbKeyF5 Then Debug.Print "F5"
+vb定数 || vbKeyF12 || キーコード「F12 キー」。 || If KeyCode = vbKeyF12 Then Debug.Print "F12"
+vb定数 || vbKey0 || キーコード「数字の 0 キー」。 || If KeyCode = vbKey0 Then Debug.Print "0"
+vb定数 || vbKey9 || キーコード「数字の 9 キー」。 || If KeyCode = vbKey9 Then Debug.Print "9"
+vb定数 || vbKeyA || キーコード「A キー」。 || If KeyCode = vbKeyA Then Debug.Print "A"
+vb定数 || vbKeyZ || キーコード「Z キー」。 || If KeyCode = vbKeyZ Then Debug.Print "Z"
+vb定数 || vbKeyNumpad0 || キーコード「テンキーの 0」。 || If KeyCode = vbKeyNumpad0 Then Debug.Print "Num0"
+vb定数 || vbKeyAdd || キーコード「テンキーの +」。 || If KeyCode = vbKeyAdd Then Debug.Print "+"
+vb定数 || vbKeySubtract || キーコード「テンキーの −」。 || If KeyCode = vbKeySubtract Then Debug.Print "-"
+vb定数 || vbKeyMultiply || キーコード「テンキーの ×（*）」。 || If KeyCode = vbKeyMultiply Then Debug.Print "*"
+vb定数 || vbKeyDivide || キーコード「テンキーの ÷（/）」。 || If KeyCode = vbKeyDivide Then Debug.Print "/"
+vb定数 || vbKeyDecimal || キーコード「テンキーの 小数点」。 || If KeyCode = vbKeyDecimal Then Debug.Print "."
+vb定数 || vbKeyCapital || キーコード「Caps Lock キー」。 || If KeyCode = vbKeyCapital Then Debug.Print "Caps"
+vb定数 || vbKeyPause || キーコード「Pause キー」。 || If KeyCode = vbKeyPause Then Debug.Print "Pause"
+vb定数 || vbKeyPrint || キーコード「Print キー」。 || If KeyCode = vbKeyPrint Then Debug.Print "Print"
+vb定数 || vbKeySelect || キーコード「Select キー」。 || If KeyCode = vbKeySelect Then Debug.Print "Select"
+vb定数 || vbKeyClear || キーコード「Clear キー」。 || If KeyCode = vbKeyClear Then Debug.Print "Clear"
+vb定数 || vbKeyCancel || キーコード「Cancel キー」。 || If KeyCode = vbKeyCancel Then Debug.Print "Cancel"
+vb定数 || vbLeftButton || マウスのボタン「左ボタン」。MouseDown などの Button で使う。 || If Button = vbLeftButton Then Debug.Print "左"
+vb定数 || vbRightButton || マウスのボタン「右ボタン」。 || If Button = vbRightButton Then Debug.Print "右"
+vb定数 || vbMiddleButton || マウスのボタン「中ボタン」。 || If Button = vbMiddleButton Then Debug.Print "中"
+vb定数 || vbShiftMask || Shift 引数のマスク「Shift キーが押されている」。 || If Shift And vbShiftMask Then Debug.Print "Shift押下"
+vb定数 || vbCtrlMask || Shift 引数のマスク「Ctrl キーが押されている」。 || If Shift And vbCtrlMask Then Debug.Print "Ctrl押下"
+vb定数 || vbAltMask || Shift 引数のマスク「Alt キーが押されている」。 || If Shift And vbAltMask Then Debug.Print "Alt押下"
+vb定数 || vbModeless || UserForm の Show「モードレス（開いたまま他を操作できる）」。 || UserForm1.Show vbModeless
+vb定数 || vbModal || UserForm の Show「モーダル（閉じるまで他を操作できない）」。 || UserForm1.Show vbModal
+vb定数 || vbFormControlMenu || QueryClose の CloseMode「×ボタンや Alt+F4 で閉じられた」。 || If CloseMode = vbFormControlMenu Then Cancel = True
+vb定数 || vbFormCode || QueryClose の CloseMode「Unload 文で閉じられた」。 || If CloseMode = vbFormCode Then Debug.Print "コードから"
+vb定数 || vbAppWindows || QueryClose の CloseMode「Windows が終了する」。 || If CloseMode = vbAppWindows Then Debug.Print "Windows終了"
+vb定数 || vbAppTaskManager || QueryClose の CloseMode「タスクマネージャーが終了させる」。 || If CloseMode = vbAppTaskManager Then Debug.Print "強制終了"

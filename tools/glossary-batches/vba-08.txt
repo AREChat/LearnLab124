@@ -1,0 +1,340 @@
+# VBA 第8回：Range・Worksheet・Workbook・Application のメンバー（残り）
+Rangeの操作 || Range.AdvancedFilter || 条件範囲を使って、高度なフィルターをかける。 || Range("A1:C100").AdvancedFilter xlFilterCopy, Range("E1:E2"), Range("G1")
+Rangeの操作 || Range.ApplyNames || 数式の中のセル参照を、定義した名前に置きかえる。 || Range("B2:B10").ApplyNames Names:=Array("税率")
+Rangeの操作 || Range.AutoComplete || 入力途中の文字から、同じ列の既存の入力候補を返す。 || s = Range("A10").AutoComplete("東")
+Rangeの操作 || Range.AutoOutline || データの構造から、アウトライン（グループ化）を自動で作る。 || Range("A1:D20").AutoOutline
+Rangeの操作 || Range.BorderAround || 範囲の外側にだけ、罫線を一度に引く。 || Range("A1:C5").BorderAround xlContinuous, xlThin
+Rangeの操作 || Range.CanEdit || ロックされていないなど、編集できる範囲かどうか調べる（Boolean）。 || If Range("A1").CanEdit Then Range("A1").Value = 1
+Rangeの操作 || Range.CheckSpelling || 範囲のセルのスペルチェックを実行する。 || Range("A1:A10").CheckSpelling
+Rangeの操作 || Range.ClearComments || 範囲のコメント（メモ）を消す。 || Range("A1:A10").ClearComments
+Rangeの操作 || Range.ClearHyperlinks || ハイパーリンクを消す（書式は残る）。 || Range("A1:A10").ClearHyperlinks
+Rangeの操作 || Range.ClearNotes || 範囲のメモ（旧コメント）を消す。 || Range("A1:A10").ClearNotes
+Rangeの操作 || Range.ClearOutline || 範囲のアウトライン（グループ化）を解除する。 || Range("A1:D20").ClearOutline
+Rangeの操作 || Range.ColumnDifferences || 列ごとに、基準セルと異なるセルを返す（Ctrl+\\ の「列の相違」）。 || Range("A1:D10").ColumnDifferences(Range("A1")).Select
+Rangeの操作 || Range.RowDifferences || 行ごとに、基準セルと異なるセルを返す（「行の相違」）。 || Range("A1:D10").RowDifferences(Range("A1")).Select
+Rangeの操作 || Range.Consolidate || 複数の範囲のデータを統合して、1 つにまとめる。 || Range("A1").Consolidate Sources:=Array("Sheet1!R1C1:R5C2", "Sheet2!R1C1:R5C2"), Function:=xlSum
+Rangeの操作 || Range.CopyFromRecordset || ADO のレコードセットの中身を、セルに貼り付ける。 || Range("A2").CopyFromRecordset rs
+Rangeの操作 || Range.CopyPicture || 範囲を図としてクリップボードにコピーする。 || Range("A1:D10").CopyPicture xlScreen, xlBitmap
+Rangeの操作 || Range.CurrentArray || 配列数式の全体の範囲を返す。 || MsgBox Range("A1").CurrentArray.Address
+Rangeの操作 || Range.DataSeries || 連続データ（等差・等比・日付）を範囲に作る。 || Range("A1:A10").DataSeries xlColumns, xlLinear, , 1, 10
+Rangeの操作 || Range.Dependents || このセルを参照しているセル（従属セル）の範囲を返す。 || Range("A1").Dependents.Select
+Rangeの操作 || Range.DirectDependents || このセルを直接参照しているセルの範囲を返す。 || Range("A1").DirectDependents.Select
+Rangeの操作 || Range.Precedents || このセルが参照しているセル（参照元）の範囲を返す。 || Range("C1").Precedents.Select
+Rangeの操作 || Range.DirectPrecedents || このセルが直接参照しているセルの範囲を返す。 || Range("C1").DirectPrecedents.Select
+Rangeの操作 || Range.Dirty || 次の再計算で計算し直すセルとして印を付ける。 || Range("A1").Dirty
+Rangeの操作 || Range.DisplayFormat || 条件付き書式なども反映した、見た目どおりの書式を返す。 || c = Range("A1").DisplayFormat.Interior.Color
+Rangeの操作 || Range.Errors || セルのエラーチェック（緑の三角）の状態を調べる。 || If Range("A1").Errors(xlNumberAsText).Value Then Debug.Print "文字列の数値"
+Rangeの操作 || Range.FillLeft || 範囲の右端のセルを、左方向に埋める。 || Range("A1:E1").FillLeft
+Rangeの操作 || Range.FillRight || 範囲の左端のセルを、右方向に埋める。 || Range("A1:E1").FillRight
+Rangeの操作 || Range.FillUp || 範囲の下端のセルを、上方向に埋める。 || Range("A1:A10").FillUp
+Rangeの操作 || Range.FindPrevious || 前回の Find の続きを、前方向（逆向き）に探す。 || Set c = rng.FindPrevious(c)
+Rangeの操作 || Range.FlashFill || 隣の列の入力例をもとに、フラッシュフィルを実行する。 || Range("B1:B10").FlashFill
+Rangeの操作 || Range.FormulaArray || 配列数式を設定する（Ctrl+Shift+Enter 相当）。 || Range("C1:C3").FormulaArray = "=A1:A3*B1:B3"
+Rangeの操作 || Range.FormulaHidden || 数式バーに数式を表示しないか設定する（シート保護時に有効）。 || Range("A1").FormulaHidden = True
+Rangeの操作 || Range.FormulaLocal || 使っている言語の関数名で数式を設定・取得する。 || Range("A1").FormulaLocal = "=合計(B1:B3)"
+Rangeの操作 || Range.GoalSeek || ゴールシーク。目標値になるように、別のセルの値を調整する。 || Range("B1").GoalSeek Goal:=100, ChangingCell:=Range("A1")
+Rangeの操作 || Range.HasArray || 配列数式の一部かどうか調べる（Boolean）。 || If Range("A1").HasArray Then Debug.Print "配列数式"
+Rangeの操作 || Range.HasFormula || 数式が入っているか調べる。混在のときは Null になる。 || If Range("A1").HasFormula Then Debug.Print "数式"
+Rangeの操作 || Range.HasSpill || 動的配列のスピル（あふれ）の元のセルか調べる。 || If Range("A1").HasSpill Then Debug.Print "スピルあり"
+Rangeの操作 || Range.SpillingToRange || スピルしている範囲全体を返す。 || Debug.Print Range("A1").SpillingToRange.Address
+Rangeの操作 || Range.Height || 範囲の高さをポイント単位で返す（読み取り専用）。 || h = Range("A1:A5").Height
+Rangeの操作 || Range.Width || 範囲の幅をポイント単位で返す（読み取り専用）。 || w = Range("A1:C1").Width
+Rangeの操作 || Range.Left || シートの左端から範囲の左端までの距離（ポイント）を返す。 || x = Range("C3").Left
+Rangeの操作 || Range.Top || シートの上端から範囲の上端までの距離（ポイント）を返す。 || y = Range("C3").Top
+Rangeの操作 || Range.IndentLevel || セルのインデント（字下げ）の量を設定・取得する。 || Range("A1").IndentLevel = 2
+Rangeの操作 || Range.InsertIndent || インデントを指定した量だけ増減する。 || Range("A1").InsertIndent 1
+Rangeの操作 || Range.Item || 範囲の中の n 番目や、行・列を指定したセルを返す。 || Range("A1:C3").Item(2, 3).Value = "x"
+Rangeの操作 || Range.Justify || 文字を範囲の幅に合わせて、再配置する。 || Range("A1:A5").Justify
+Rangeの操作 || Range.ListHeaderRows || 範囲の見出し行の数を返す。 || n = Range("A1:D20").ListHeaderRows
+Rangeの操作 || Range.ListObject || 範囲を含むテーブル（ListObject）を返す。 || Debug.Print Range("A1").ListObject.Name
+Rangeの操作 || Range.LocationInTable || テーブルの中のどの部分（見出し・データなど）か返す。 || n = Range("A1").LocationInTable
+Rangeの操作 || Range.MergeArea || セルを含む結合範囲を返す。 || Debug.Print Range("A1").MergeArea.Address
+Rangeの操作 || Range.NoteText || セルのメモ（コメント）の文字列を取得・設定する。 || Range("A1").NoteText "確認済み"
+Rangeの操作 || Range.NumberFormatLocal || 使っている言語の書式記号で、表示形式を設定する。 || Range("A1").NumberFormatLocal = "yyyy""年""m""月"""
+Rangeの操作 || Range.Orientation || 文字列の角度（-90〜90 度）や縦書きを設定する。 || Range("A1").Orientation = 45
+Rangeの操作 || Range.OutlineLevel || 行・列のアウトライン（グループ）のレベルを返す。 || n = Rows(3).OutlineLevel
+Rangeの操作 || Range.PageBreak || 範囲の位置の改ページを設定・取得する。 || Range("A21").PageBreak = xlPageBreakManual
+Rangeの操作 || Range.Parse || 文字列を区切り位置どおりに分けて、セルに入れる（古い方法）。 || Range("A1:A5").Parse "[aaaaa][bbbbb]", Range("B1")
+Rangeの操作 || Range.Phonetic || セルのふりがな情報を表す Phonetic オブジェクトを返す。 || Debug.Print Range("A1").Phonetic.Text
+Rangeの操作 || Range.PrefixCharacter || セルの先頭の文字（'）を返す。文字列として入力した印。 || Debug.Print Range("A1").PrefixCharacter
+Rangeの操作 || Range.PrintOut || 範囲を印刷する。 || Range("A1:F30").PrintOut Copies:=2
+Rangeの操作 || Range.PrintPreview || 範囲の印刷プレビューを表示する。 || Range("A1:F30").PrintPreview
+Rangeの操作 || Range.ShowDependents || 従属セルへのトレース矢印を表示する。 || Range("A1").ShowDependents
+Rangeの操作 || Range.ShowPrecedents || 参照元へのトレース矢印を表示する。 || Range("C1").ShowPrecedents
+Rangeの操作 || Range.ShowDetail || ピボットのグループ・アウトラインの詳細を表示／非表示にする。 || Range("A5").ShowDetail = False
+Rangeの操作 || Range.ShrinkToFit || 文字をセルの幅に合わせて縮小して表示するか設定する。 || Range("A1").ShrinkToFit = True
+Rangeの操作 || Range.SortSpecial || 日本語の読み順などで並べ替える（古い方法）。 || Range("A1:A10").SortSpecial Key1:=Range("A1")
+Rangeの操作 || Range.Style || セルのスタイル（見出し 1 など）を設定・取得する。 || Range("A1").Style = "見出し 1"
+Rangeの操作 || Range.Summary || 範囲が、アウトラインの集計行・列かどうか調べる。 || If Rows(10).Summary Then Debug.Print "集計行"
+Rangeの操作 || Range.Table || データテーブル（What-If 分析）を作る。 || Range("B2:D6").Table Range("B1"), Range("A1")
+Rangeの操作 || Range.Speak || セルの内容を音声で読み上げる。 || Range("A1:A5").Speak
+Rangeの操作 || Range.Characters || セルの中の一部の文字（書式設定の対象）を返す。 || Range("A1").Characters(1, 2).Font.Bold = True
+Rangeの操作 || Range.Previous || 1 つ前のセル（左、または上）を返す。 || Debug.Print Range("B2").Previous.Address
+Rangeの操作 || Range.Next || 1 つ後のセル（右、または下）を返す。 || Debug.Print Range("B2").Next.Address
+Rangeの操作 || Range.Worksheet || 範囲があるシート（Worksheet）を返す。 || Debug.Print Range("A1").Worksheet.Name
+Rangeの操作 || Range.Parent || 範囲の親オブジェクト（ふつうはシート）を返す。 || Debug.Print Range("A1").Parent.Name
+Rangeの操作 || Range.ID || セルの ID（Web 用の識別子）を設定・取得する。 || Range("A1").ID = "cell1"
+Rangeの操作 || Range.SoundNote || セルに音声メモを付ける（古い機能）。 || Range("A1").SoundNote.Import "a.wav"
+Rangeの操作 || Range.RemoveSubtotal || 範囲の小計をすべて取り除く。 || Range("A1:C20").RemoveSubtotal
+Rangeの操作 || Range.DrillTo || ピボットのデータの詳細（ドリルダウン）を新しいシートに出す。 || Range("B5").DrillTo "売上"
+Rangeの操作 || Range.Application || 範囲が属する Application オブジェクトを返す。 || Debug.Print Range("A1").Application.Name
+Rangeの操作 || Range.Creator || 範囲を作ったアプリケーションを表すコードを返す。 || Debug.Print Range("A1").Creator
+Ws操作 || Worksheet.Evaluate || 文字列の数式を計算して、結果を返す（そのシートを基準にする）。 || v = ws.Evaluate("SUM(A1:A10)")
+Ws操作 || Worksheet.Outline || シートのアウトライン（グループ化）を操作する Outline オブジェクト。 || ws.Outline.ShowLevels RowLevels:=1
+Ws操作 || Worksheet.OLEObjects || シート上の ActiveX コントロールなどの OLE オブジェクトの集まり。 || ws.OLEObjects("CommandButton1").Object.Caption = "実行"
+Ws操作 || Worksheet.Comments || シート上のコメント（メモ）の集まり。 || Debug.Print ws.Comments.Count
+Ws操作 || Worksheet.HPageBreaks || 横方向の改ページの集まり。 || ws.HPageBreaks.Add Before:=ws.Range("A21")
+Ws操作 || Worksheet.VPageBreaks || 縦方向の改ページの集まり。 || ws.VPageBreaks.Add Before:=ws.Range("F1")
+Ws操作 || Worksheet.Hyperlinks || シート上のハイパーリンクの集まり。 || ws.Hyperlinks.Add ws.Range("A1"), "https://example.com"
+Ws操作 || Worksheet.Names || シートに限定した名前の集まり。 || ws.Names.Add "税率", "=Sheet1!$B$1"
+Ws操作 || Worksheet.Next || ブックの中で、次のシートを返す。 || Debug.Print ws.Next.Name
+Ws操作 || Worksheet.Previous || ブックの中で、前のシートを返す。 || Debug.Print ws.Previous.Name
+Ws操作 || Worksheet.Index || ブックの中での、シートの位置（番号）を返す。 || Debug.Print ws.Index
+Ws操作 || Worksheet.Parent || シートの親オブジェクト（ブック）を返す。 || Debug.Print ws.Parent.Name
+Ws操作 || Worksheet.Paste || クリップボードの内容を、シートに貼り付ける。 || ws.Paste Destination:=ws.Range("A1")
+Ws操作 || Worksheet.PasteSpecial || クリップボードの内容を、形式を指定してシートに貼り付ける。 || ws.PasteSpecial Format:="テキスト"
+Ws操作 || Worksheet.ProtectContents || シートのセルが保護されているか調べる（Boolean）。 || If ws.ProtectContents Then Debug.Print "保護中"
+Ws操作 || Worksheet.ProtectDrawingObjects || シートの図形が保護されているか調べる（Boolean）。 || If ws.ProtectDrawingObjects Then Debug.Print "図形も保護中"
+Ws操作 || Worksheet.ProtectionMode || ユーザーインターフェースだけ保護しているか調べる。 || Debug.Print ws.ProtectionMode
+Ws操作 || Worksheet.Protection || 保護の設定（行の挿入を許可するなど）を表す Protection オブジェクト。 || If ws.Protection.AllowFormattingCells Then Debug.Print "書式変更OK"
+Ws操作 || Worksheet.QueryTables || シート上のクエリテーブル（外部データ）の集まり。 || Debug.Print ws.QueryTables.Count
+Ws操作 || Worksheet.Scenarios || シート上のシナリオ（What-If 分析）の集まり。 || ws.Scenarios.Add "案1", ws.Range("B1:B3")
+Ws操作 || Worksheet.SetBackgroundPicture || シートの背景に画像を設定する。 || ws.SetBackgroundPicture "C:\img\bg.png"
+Ws操作 || Worksheet.ShowAllData || フィルターで隠れた行をすべて表示する（フィルターは残る）。 || If ws.FilterMode Then ws.ShowAllData
+Ws操作 || Worksheet.FilterMode || フィルターで絞り込み中か調べる（Boolean）。 || If ws.FilterMode Then ws.ShowAllData
+Ws操作 || Worksheet.ShowDataForm || データ入力用のフォーム（データフォーム）を表示する。 || ws.ShowDataForm
+Ws操作 || Worksheet.Type || シートの種類（xlWorksheet など）を返す。 || If ws.Type = xlWorksheet Then Debug.Print "ワークシート"
+Ws操作 || Worksheet.CheckSpelling || シート全体のスペルチェックをする。 || ws.CheckSpelling
+Ws操作 || Worksheet.CircularReference || 循環参照のあるセルを返す。 || If Not ws.CircularReference Is Nothing Then Debug.Print ws.CircularReference.Address
+Ws操作 || Worksheet.ClearArrows || トレース矢印をすべて消す。 || ws.ClearArrows
+Ws操作 || Worksheet.EnableAutoFilter || 保護したシートでも、オートフィルターを使えるか設定する。 || ws.EnableAutoFilter = True
+Ws操作 || Worksheet.EnableOutlining || 保護したシートでも、アウトラインを使えるか設定する。 || ws.EnableOutlining = True
+Ws操作 || Worksheet.EnableSelection || 保護したシートで、選択できるセルの範囲を設定する。 || ws.EnableSelection = xlUnlockedCells
+Ws操作 || Worksheet.PivotTableWizard || ピボットテーブルを作る古い方法。今は PivotCaches.Create を使う。 || ws.PivotTableWizard
+Ws操作 || Worksheet.Sort || シートの Sort オブジェクト（SortFields を使った並べ替え設定）。 || ws.Sort.SortFields.Clear
+Ws操作 || Worksheet.TransitionExpEval || Lotus 1-2-3 の式の評価方法を使うか設定する（古い機能）。 || ws.TransitionExpEval = False
+Ws操作 || Worksheet.OnSheetActivate || シートがアクティブになったときに実行するマクロ名を設定する。 || ws.OnSheetActivate = "Macro1"
+Ws操作 || Worksheet.Application || シートが属する Application オブジェクトを返す。 || Debug.Print ws.Application.Name
+Ws操作 || Worksheet.Columns.Hidden || 列を非表示にするか設定する。 || ws.Columns("C:D").Hidden = True
+Ws操作 || Worksheet.Rows.Hidden || 行を非表示にするか設定する。 || ws.Rows("5:10").Hidden = True
+Wb操作 || Workbook.Activate || ブックをアクティブにする。 || wb.Activate
+Wb操作 || Workbook.AddToFavorites || ブックを「お気に入り」に追加する。 || wb.AddToFavorites
+Wb操作 || Workbook.AutoSaveOn || OneDrive 上のブックの「自動保存」がオンか調べる。 || Debug.Print wb.AutoSaveOn
+Wb操作 || Workbook.AccuracyVersion || ブックの計算の精度のバージョン番号を返す。 || Debug.Print wb.AccuracyVersion
+Wb操作 || Workbook.CalculationVersion || ブックを最後に計算した Excel の計算エンジンのバージョンを返す。 || Debug.Print wb.CalculationVersion
+Wb操作 || Workbook.ChangeLink || 外部ブックへのリンク先を変更する。 || wb.ChangeLink "a.xlsx", "b.xlsx", xlExcelLinks
+Wb操作 || Workbook.Charts || ブックの中のグラフシートの集まり。 || Debug.Print wb.Charts.Count
+Wb操作 || Workbook.CodeName || ブックの VBA 上の名前（ThisWorkbook など）を返す。 || Debug.Print wb.CodeName
+Wb操作 || Workbook.Colors || ブックのカラーパレットの色を設定・取得する。 || wb.Colors(5) = RGB(255, 128, 0)
+Wb操作 || Workbook.ResetColors || カラーパレットを標準に戻す。 || wb.ResetColors
+Wb操作 || Workbook.CommandBars || ブックに関連するリボンやメニューを扱う。 || Debug.Print wb.CommandBars.Count
+Wb操作 || Workbook.CreateBackup || ブックを保存するときにバックアップを作るか設定する。 || wb.CreateBackup = True
+Wb操作 || Workbook.Date1904 || 1904 年を日付の基準にするか設定する。 || Debug.Print wb.Date1904
+Wb操作 || Workbook.DefaultPivotTableStyle || 新しいピボットテーブルの既定のスタイルを設定する。 || wb.DefaultPivotTableStyle = "PivotStyleMedium9"
+Wb操作 || Workbook.DisplayDrawingObjects || 図形などを表示するか設定する。 || wb.DisplayDrawingObjects = xlDisplayShapes
+Wb操作 || Workbook.EnableAutoRecover || 自動回復用ファイルを保存するか設定する。 || wb.EnableAutoRecover = True
+Wb操作 || Workbook.Excel8CompatibilityMode || 互換モード（Excel 97-2003 形式）で開いているか調べる。 || Debug.Print wb.Excel8CompatibilityMode
+Wb操作 || Workbook.FileFormat || ブックのファイル形式（xlOpenXMLWorkbook など）を返す。 || Debug.Print wb.FileFormat
+Wb操作 || Workbook.FullNameURLEncoded || ブックのフルパスを URL エンコードして返す。 || Debug.Print wb.FullNameURLEncoded
+Wb操作 || Workbook.HasPassword || ブックを開くのにパスワードが必要か調べる。 || Debug.Print wb.HasPassword
+Wb操作 || Workbook.IsAddin || ブックがアドインとして動作しているか設定・調べる。 || Debug.Print wb.IsAddin
+Wb操作 || Workbook.Keywords || ブックのプロパティの「キーワード」を取得・設定する。 || wb.Keywords = "月次,売上"
+Wb操作 || Workbook.MultiUserEditing || 複数人で同時に編集できる共有ブックか調べる。 || Debug.Print wb.MultiUserEditing
+Wb操作 || Workbook.NewWindow || ブックの新しいウィンドウを開く。 || wb.NewWindow
+Wb操作 || Workbook.OpenLinks || 外部ブックのリンク先を開く。 || wb.OpenLinks "a.xlsx"
+Wb操作 || Workbook.Password || ブックを開くときのパスワードを設定する。 || wb.Password = "abc"
+Wb操作 || Workbook.WritePassword || ブックの書き込みパスワードを設定する。 || wb.WritePassword = "abc"
+Wb操作 || Workbook.PrecisionAsDisplayed || 表示されている値のとおりに計算するか設定する。 || wb.PrecisionAsDisplayed = True
+Wb操作 || Workbook.PrintOut || ブックを印刷する。 || wb.PrintOut Copies:=1
+Wb操作 || Workbook.PrintPreview || ブックの印刷プレビューを表示する。 || wb.PrintPreview
+Wb操作 || Workbook.ProtectStructure || ブックのシート構成（追加・削除など）が保護されているか調べる。 || Debug.Print wb.ProtectStructure
+Wb操作 || Workbook.ProtectWindows || ブックのウィンドウ構成が保護されているか調べる。 || Debug.Print wb.ProtectWindows
+Wb操作 || Workbook.RemoveDocumentInformation || ブックから個人情報などを取り除く。 || wb.RemoveDocumentInformation xlRDIDocumentProperties
+Wb操作 || Workbook.RunAutoMacros || Auto_Open などの自動実行マクロを実行する。 || wb.RunAutoMacros xlAutoOpen
+Wb操作 || Workbook.SaveLinkValues || 外部リンクの値をブックと一緒に保存するか設定する。 || wb.SaveLinkValues = True
+Wb操作 || Workbook.SendMail || ブックを電子メールで送る（既定のメールソフトを使う）。 || wb.SendMail "a@example.com", "月次報告"
+Wb操作 || Workbook.Sheets || ブックのすべてのシート（ワークシートとグラフシート）の集まり。 || Debug.Print wb.Sheets.Count
+Wb操作 || Workbook.SlicerCaches || ブックのスライサーキャッシュの集まり。 || Debug.Print wb.SlicerCaches.Count
+Wb操作 || Workbook.Theme || ブックのテーマ（色・フォント）を表す。 || Debug.Print wb.Theme.ThemeColorScheme.Colors(1).RGB
+Wb操作 || Workbook.UpdateLink || 外部リンクを更新する。 || wb.UpdateLink "a.xlsx", xlExcelLinks
+Wb操作 || Workbook.UserStatus || ブックを開いているユーザーの一覧を返す（共有ブック）。 || v = wb.UserStatus
+Wb操作 || Workbook.XmlMaps || ブックの XML マップの集まり。 || Debug.Print wb.XmlMaps.Count
+Wb操作 || Workbook.Worksheets || ブックのワークシートの集まり（グラフシートは含まない）。 || Debug.Print wb.Worksheets.Count
+Wb操作 || Workbook.ConflictResolution || 共有ブックの保存時の競合の解決方法を設定する。 || wb.ConflictResolution = xlLocalSessionChanges
+Wb操作 || Workbook.Container || ブックを埋め込んでいる外側のオブジェクトを返す。 || Debug.Print TypeName(wb.Container)
+Wb操作 || Workbook.Final || ブックを「最終版にする」状態か設定・調べる。 || wb.Final = True
+Wb操作 || Workbook.InactiveListBorderVisible || アクティブでないテーブルの枠を表示するか設定する。 || wb.InactiveListBorderVisible = False
+Wb操作 || Workbook.Application || ブックが属する Application オブジェクトを返す。 || Debug.Print wb.Application.Name
+Wb操作 || Workbook.Parent || ブックの親オブジェクト（Application）を返す。 || Debug.Print TypeName(wb.Parent)
+Wb操作 || Workbook.ToggleFormsDesign || フォームコントロールのデザインモードを切り替える。 || wb.ToggleFormsDesign
+Wb操作 || Workbook.UpdateFromFile || ブックを、保存されているファイルの最新の内容に更新する。 || wb.UpdateFromFile
+Wb操作 || Workbook.UserControl || ユーザーが作成・開いたブックか、プログラムが開いたか調べる。 || Debug.Print wb.UserControl
+Wb操作 || Workbook.WebOptions || Web ページとして保存するときの設定。 || wb.WebOptions.Encoding = msoEncodingUTF8
+Wb操作 || Workbook.PublishObjects || Web ページとして発行する項目の集まり。 || Debug.Print wb.PublishObjects.Count
+Wb操作 || Workbook.CanCheckIn || ブックをサーバーに「チェックイン」できるか調べる。 || Debug.Print wb.CanCheckIn
+Wb操作 || Workbook.CheckIn || ブックをサーバーにチェックインして、編集内容を反映する。 || wb.CheckIn
+Wb操作 || Workbook.ReloadAs || ブックを指定した文字コードで読み込み直す。 || wb.ReloadAs msoEncodingUTF8
+Wb操作 || Workbook.PersonalViewListSettings || 共有ブックの個人用ビューで、フィルターの設定を含めるか設定する。 || wb.PersonalViewListSettings = True
+Wb操作 || Workbook.ShowPivotTableFieldList || ピボットテーブルのフィールドリストを表示するか設定する。 || wb.ShowPivotTableFieldList = False
+Wb操作 || Workbook.DisplayInkComments || インクで書いたコメントを表示するか設定する。 || wb.DisplayInkComments = False
+Wb操作 || Workbook.EnvelopeVisible || メールの「宛先」欄をブックの上に表示するか設定する。 || wb.EnvelopeVisible = False
+Wb操作 || Workbook.TemplateRemoveExtData || テンプレートとして保存するとき外部データを削除するか設定する。 || wb.TemplateRemoveExtData = True
+Application || Application.ActivePrinter || 既定のプリンターの名前を取得・設定する。 || Debug.Print Application.ActivePrinter
+Application || Application.ActiveWindow || アクティブなウィンドウを返す。 || Debug.Print Application.ActiveWindow.Caption
+Application || Application.ActiveProtectedViewWindow || アクティブな「保護ビュー」のウィンドウを返す。 || Debug.Print Application.ProtectedViewWindows.Count
+Application || Application.AddCustomList || ユーザー設定リスト（並べ替えや連続データ用）を追加する。 || Application.AddCustomList Array("低", "中", "高")
+Application || Application.AlertBeforeOverwriting || セルを上書きするとき確認メッセージを出すか設定する。 || Application.AlertBeforeOverwriting = False
+Application || Application.AltStartupPath || もう 1 つの起動フォルダのパスを設定する。 || Debug.Print Application.AltStartupPath
+Application || Application.AskToUpdateLinks || 外部リンクの更新を確認するか設定する。 || Application.AskToUpdateLinks = False
+Application || Application.AutomationSecurity || マクロを自動実行で開くときのセキュリティ設定。 || Application.AutomationSecurity = msoAutomationSecurityForceDisable
+Application || Application.AutoPercentEntry || セルに数値を入れたとき自動で % にするか設定する。 || Application.AutoPercentEntry = True
+Application || Application.AutoRecover || 自動回復の保存間隔などを設定する AutoRecover オブジェクト。 || Application.AutoRecover.Time = 5
+Application || Application.Build || Excel のビルド番号を返す。 || Debug.Print Application.Build
+Application || Application.CalculateBeforeSave || 保存の前に再計算するか設定する。 || Application.CalculateBeforeSave = False
+Application || Application.CalculateFull || すべてのブックのすべての数式を再計算する（Ctrl+Alt+F9 相当）。 || Application.CalculateFull
+Application || Application.CalculateFullRebuild || 依存関係を作り直して、すべての数式を再計算する。 || Application.CalculateFullRebuild
+Application || Application.CalculationInterruptKey || 計算を中断するキーを設定する。 || Application.CalculationInterruptKey = xlAnyKey
+Application || Application.CalculationState || 計算の状態（計算中・保留・完了）を返す。 || If Application.CalculationState = xlDone Then Debug.Print "計算完了"
+Application || Application.Caption || Excel のウィンドウのタイトルを設定・取得する。 || Application.Caption = "売上管理"
+Application || Application.CellDragAndDrop || セルのドラッグ＆ドロップによる移動・コピーを使えるか設定する。 || Application.CellDragAndDrop = False
+Application || Application.ClipboardFormats || クリップボードにあるデータの形式を配列で返す。 || v = Application.ClipboardFormats
+Application || Application.CommandBars || リボンやメニューを扱う CommandBars を返す。 || Application.CommandBars("Cell").Enabled = False
+Application || Application.ConstrainNumeric || 手書き入力で、数字だけを使うか設定する。 || Application.ConstrainNumeric = True
+Application || Application.CopyObjectsWithCells || セルをコピーするとき図形もいっしょにコピーするか設定する。 || Application.CopyObjectsWithCells = True
+Application || Application.CustomListCount || 登録されているユーザー設定リストの数を返す。 || Debug.Print Application.CustomListCount
+Application || Application.DecimalSeparator || 小数点の記号を設定・取得する。 || Debug.Print Application.DecimalSeparator
+Application || Application.ThousandsSeparator || 桁区切りの記号を設定・取得する。 || Debug.Print Application.ThousandsSeparator
+Application || Application.UseSystemSeparators || OS の区切り記号を使うか設定する。 || Application.UseSystemSeparators = True
+Application || Application.DefaultFilePath || 既定のファイルの保存場所を設定・取得する。 || Application.DefaultFilePath = "C:\work"
+Application || Application.DefaultSaveFormat || 新規ブックの既定のファイル形式を設定する。 || Application.DefaultSaveFormat = xlOpenXMLWorkbook
+Application || Application.DisplayFormulaBar || 数式バーを表示するか設定する。 || Application.DisplayFormulaBar = False
+Application || Application.DisplayFullScreen || 全画面表示にするか設定する。 || Application.DisplayFullScreen = True
+Application || Application.DisplayFunctionToolTips || 関数の引数のヒントを表示するか設定する。 || Application.DisplayFunctionToolTips = True
+Application || Application.DisplayInsertOptions || 挿入オプションのボタンを表示するか設定する。 || Application.DisplayInsertOptions = False
+Application || Application.DisplayPasteOptions || 貼り付けオプションのボタンを表示するか設定する。 || Application.DisplayPasteOptions = False
+Application || Application.DisplayRecentFiles || 「最近使ったファイル」を表示するか設定する。 || Application.DisplayRecentFiles = False
+Application || Application.DisplayScrollBars || スクロールバーを表示するか設定する。 || Application.DisplayScrollBars = False
+Application || Application.DisplayStatusBar || ステータスバーを表示するか設定する。 || Application.DisplayStatusBar = True
+Application || Application.DisplayCommentIndicator || コメントのある印（赤い三角）の表示方法を設定する。 || Application.DisplayCommentIndicator = xlCommentIndicatorOnly
+Application || Application.EditDirectlyInCell || セルを直接編集できるか設定する（F2 キーとダブルクリック）。 || Application.EditDirectlyInCell = False
+Application || Application.EnableAnimations || Excel の画面アニメーション（スクロールなど）を使うか設定する。 || Application.EnableAnimations = False
+Application || Application.EnableAutoComplete || オートコンプリート（入力候補）を使うか設定する。 || Application.EnableAutoComplete = False
+Application || Application.EnableCancelKey || Esc キーによるマクロの中断を許可するか設定する。 || Application.EnableCancelKey = xlDisabled
+Application || Application.EnableSound || Excel の効果音を鳴らすか設定する。 || Application.EnableSound = False
+Application || Application.ErrorCheckingOptions || エラーチェックのルール（数値が文字列など）を設定する。 || Application.ErrorCheckingOptions.NumberAsText = False
+Application || Application.ExtendList || リストを拡張したとき、書式と数式を自動で引き継ぐか設定する。 || Application.ExtendList = True
+Application || Application.FindFile || ファイルを開くダイアログを出して、選んだブックを開く。 || Application.FindFile
+Application || Application.FixedDecimal || 小数点位置を固定して入力するか設定する。 || Application.FixedDecimal = False
+Application || Application.FixedDecimalPlaces || 固定する小数点以下の桁数を設定する。 || Application.FixedDecimalPlaces = 2
+Application || Application.FormulaBarHeight || 数式バーの高さ（行数）を設定する。 || Application.FormulaBarHeight = 2
+Application || Application.GenerateGetPivotData || ピボットテーブル内のセルを参照するとき GETPIVOTDATA を使うか設定する。 || Application.GenerateGetPivotData = False
+Application || Application.GetCustomListContents || ユーザー設定リストの内容を配列で返す。 || v = Application.GetCustomListContents(5)
+Application || Application.GetCustomListNum || 配列と一致するユーザー設定リストの番号を返す。 || n = Application.GetCustomListNum(Array("低", "中", "高"))
+Application || Application.Height || Excel のウィンドウの高さを設定・取得する。 || Application.Height = 600
+Application || Application.Width || Excel のウィンドウの幅を設定・取得する。 || Application.Width = 800
+Application || Application.Left || Excel のウィンドウの左端の位置を設定・取得する。 || Application.Left = 50
+Application || Application.Top || Excel のウィンドウの上端の位置を設定・取得する。 || Application.Top = 50
+Application || Application.UsableHeight || ウィンドウ内で使える領域の高さを返す。 || Debug.Print Application.UsableHeight
+Application || Application.UsableWidth || ウィンドウ内で使える領域の幅を返す。 || Debug.Print Application.UsableWidth
+Application || Application.HighQualityModeForGraphics || 高品質のグラフィックス表示を使うか設定する。 || Application.HighQualityModeForGraphics = True
+Application || Application.IgnoreRemoteRequests || 他のアプリからの DDE 要求を無視するか設定する。 || Application.IgnoreRemoteRequests = True
+Application || Application.Intersect || 複数の範囲の共通部分を返す。 || Set r = Application.Intersect(Range("A1:C5"), Range("B3:D8"))
+Application || Application.Iteration || 循環参照の反復計算を使うか設定する。 || Application.Iteration = True
+Application || Application.MaxIterations || 反復計算の最大回数を設定する。 || Application.MaxIterations = 100
+Application || Application.MaxChange || 反復計算を止める変化量の最大値を設定する。 || Application.MaxChange = 0.001
+Application || Application.LanguageSettings || 言語の設定（表示言語など）を取得する。 || Debug.Print Application.LanguageSettings.LanguageID(msoLanguageIDUI)
+Application || Application.LargeOperationCellThreshold || 大きな操作の警告を出すセル数のしきい値を設定する。 || Debug.Print Application.LargeOperationCellThreshold
+Application || Application.LibraryPath || Excel のライブラリフォルダのパスを返す。 || Debug.Print Application.LibraryPath
+Application || Application.MeasurementUnit || ルーラーなどの長さの単位（cm・インチ）を設定する。 || Debug.Print Application.MeasurementUnit
+Application || Application.MultiThreadedCalculation || マルチスレッドで計算するか設定する。 || Application.MultiThreadedCalculation.Enabled = True
+Application || Application.Name || アプリケーションの名前（Microsoft Excel）を返す。 || Debug.Print Application.Name
+Application || Application.NewWorkbook || 新しいブックを作るときの設定を扱う。 || Debug.Print TypeName(Application.NewWorkbook)
+Application || Application.Names || アプリケーション全体で使える名前の集まり。 || Debug.Print Application.Names.Count
+Application || Application.NetworkTemplatesPath || ネットワーク上のテンプレートフォルダのパスを返す。 || Debug.Print Application.NetworkTemplatesPath
+Application || Application.OrganizationName || Excel をインストールした組織名を返す。 || Debug.Print Application.OrganizationName
+Application || Application.Parent || Application の親オブジェクト（自分自身）を返す。 || Debug.Print TypeName(Application.Parent)
+Application || Application.Path || Excel の実行ファイルがあるフォルダのパスを返す。 || Debug.Print Application.Path
+Application || Application.PathSeparator || パスの区切り文字（Windows では \）を返す。 || Debug.Print Application.PathSeparator
+Application || Application.PivotTableSelection || ピボットテーブルを選択する方法を設定する。 || Application.PivotTableSelection = True
+Application || Application.PreviousSelections || 直前に選択した範囲を配列で返す。 || Set r = Application.PreviousSelections(1)
+Application || Application.PrintCommunication || プリンターとの通信をいったん止めて、印刷設定を速くする。 || Application.PrintCommunication = False
+Application || Application.ProtectedViewWindows || 開いている「保護ビュー」のウィンドウの集まり。 || Debug.Print Application.ProtectedViewWindows.Count
+Application || Application.QuickAnalysisMode || 「クイック分析」を使えるか設定する。 || Application.QuickAnalysisMode = False
+Application || Application.RecentFiles || 最近使ったファイルの一覧。 || Debug.Print Application.RecentFiles(1).Name
+Application || Application.RecordRelative || マクロの記録を相対参照で行うか調べる。 || Debug.Print Application.RecordRelative
+Application || Application.ReferenceStyle || セル参照の形式（A1 か R1C1）を設定する。 || Application.ReferenceStyle = xlR1C1
+Application || Application.RegisteredFunctions || 登録されている DLL の関数の一覧。 || v = Application.RegisteredFunctions
+Application || Application.Repeat || 直前の操作をくり返す（F4 相当）。 || Application.Repeat
+Application || Application.Undo || 直前の操作を元に戻す（セル操作のみ）。 || Application.Undo
+Application || Application.RollZoom || マウスホイールでズームするか設定する。 || Application.RollZoom = False
+Application || Application.SaveWorkspace || ワークスペース（開いているブックの状態）をファイルに保存する。 || Application.SaveWorkspace "C:\work\a.xlw"
+Application || Application.SheetsInNewWorkbook || 新しいブックのシート数を設定する。 || Application.SheetsInNewWorkbook = 1
+Application || Application.ShowDevTools || リボンの「開発」タブを表示するか設定する。 || Application.ShowDevTools = True
+Application || Application.ShowSelectionFloaties || 選択したときの「ミニツールバー」を表示するか設定する。 || Application.ShowSelectionFloaties = False
+Application || Application.ShowToolTips || ツールヒントを表示するか設定する。 || Application.ShowToolTips = True
+Application || Application.ShowWindowsInTaskbar || ブックごとに、タスクバーにウィンドウを表示するか設定する。 || Application.ShowWindowsInTaskbar = True
+Application || Application.Speech || 読み上げの機能を扱う Speech オブジェクト。 || Application.Speech.Speak "完了しました"
+Application || Application.SpellingOptions || スペルチェックの設定を扱う。 || Application.SpellingOptions.IgnoreCaps = True
+Application || Application.StandardFont || 新しいブックの標準フォントを設定する。 || Application.StandardFont = "Meiryo UI"
+Application || Application.StandardFontSize || 新しいブックの標準フォントのサイズを設定する。 || Application.StandardFontSize = 11
+Application || Application.StartupPath || 起動フォルダ（XLSTART）のパスを返す。 || Debug.Print Application.StartupPath
+Application || Application.TemplatesPath || テンプレートフォルダのパスを返す。 || Debug.Print Application.TemplatesPath
+Application || Application.ThisCell || ユーザー定義関数を呼び出したセルを返す。 || Debug.Print Application.ThisCell.Address
+Application || Application.UserLibraryPath || ユーザーのライブラリフォルダのパスを返す。 || Debug.Print Application.UserLibraryPath
+Application || Application.VBE || VBE（Visual Basic Editor）を扱う VBE オブジェクトを返す。 || Debug.Print Application.VBE.ActiveVBProject.Name
+Application || Application.Windows || 開いているすべてのウィンドウの集まり。 || Debug.Print Application.Windows.Count
+Application || Application.Workbooks || 開いているすべてのブックの集まり。 || Debug.Print Application.Workbooks.Count
+Application || Application.Worksheets || アクティブなブックのワークシートの集まり。 || Debug.Print Application.Worksheets.Count
+Application || Application.Sheets || アクティブなブックのすべてのシートの集まり。 || Debug.Print Application.Sheets.Count
+Application || Application.Cells || アクティブなシートのセル全体。 || Application.Cells(1, 1).Value = "x"
+Application || Application.Range || アクティブなシートの範囲を返す。 || Application.Range("A1").Value = "x"
+Application || Application.Rows || アクティブなシートの行全体。 || Application.Rows(1).Font.Bold = True
+Application || Application.Columns || アクティブなシートの列全体。 || Application.Columns(1).AutoFit
+Application || Application.Selection || いま選択されているオブジェクト（範囲・図形など）を返す。 || Debug.Print TypeName(Application.Selection)
+Application || Application.ActiveCell || アクティブなセルを返す。 || Debug.Print Application.ActiveCell.Address
+Application || Application.ActiveChart || アクティブなグラフを返す。 || Debug.Print Application.ActiveChart.Name
+Application || Application.ActiveSheet || アクティブなシートを返す。 || Debug.Print Application.ActiveSheet.Name
+Application || Application.ActiveWorkbook || アクティブなブックを返す。 || Debug.Print Application.ActiveWorkbook.Name
+Application || Application.ThisWorkbook || マクロが入っているブックを返す。 || Debug.Print Application.ThisWorkbook.Name
+Application || Application.Calculate || 開いているすべてのブックを再計算する（F9 相当）。 || Application.Calculate
+Application || Application.CalculateUntilAsyncQueriesDone || 非同期クエリが終わるまで計算を待つ。 || Application.CalculateUntilAsyncQueriesDone
+Application || Application.CheckSpelling || 1 つの単語のスペルが正しいか調べる。 || ok = Application.CheckSpelling("apple")
+Application || Application.ConvertFormula || 数式の参照形式（A1・R1C1、絶対・相対）を変換する。 || s = Application.ConvertFormula("=A1", xlA1, xlR1C1)
+Application || Application.DoubleClick || アクティブなセルをダブルクリックしたときと同じ動作をする。 || Application.DoubleClick
+Application || Application.ExecuteExcel4Macro || Excel 4.0 マクロの式を実行する。 || v = Application.ExecuteExcel4Macro("GET.WORKBOOK(1)")
+Application || Application.GetPhonetic || 漢字のふりがなを返す。 || s = Application.GetPhonetic("東京")
+Application || Application.Goto || 指定したセルや名前の位置へ移動して選択する。 || Application.Goto Reference:=Range("Z100"), Scroll:=True
+Application || Application.Help || ヘルプを表示する。 || Application.Help
+Application || Application.InchesToPoints || インチをポイントに変換する。 || p = Application.InchesToPoints(1)
+Application || Application.CentimetersToPoints || センチメートルをポイントに変換する。 || p = Application.CentimetersToPoints(1)
+Application || Application.MailLogoff || メールの接続をログオフする。 || Application.MailLogoff
+Application || Application.MailSystem || 使っているメールシステム（Outlook など）を返す。 || Debug.Print Application.MailSystem
+Application || Application.OnRepeat || ［繰り返し］を実行したときのマクロを設定する。 || Application.OnRepeat "くり返し", "Macro1"
+Application || Application.OnUndo || ［元に戻す］を実行したときのマクロを設定する。 || Application.OnUndo "取り消し", "Macro1"
+Application || Application.OnWindow || ウィンドウがアクティブになったときに実行するマクロを設定する。 || Application.OnWindow = "Macro1"
+Application || Application.RegisterXLL || XLL ファイル（アドイン）を登録する。 || ok = Application.RegisterXLL("C:\addin.xll")
+Application || Application.SendKeys || キー入力をアクティブなアプリに送る。 || Application.SendKeys "^{HOME}"
+Application || Application.SetDefaultChart || 新しいグラフの既定の種類を設定する。 || Application.SetDefaultChart xlLine
+Application || Application.Substitute || 文字列の置換（WorksheetFunction 経由でなく直接使える）。 || s = Application.Substitute("a-b", "-", "/")
+Application || Application.Text || 値を書式つきの文字列にする（TEXT 関数）。 || s = Application.Text(0.5, "0%")
+Application || Application.Proper || 単語の先頭を大文字にする（PROPER 関数）。 || s = Application.Proper("hello world")
+Application || Application.Median || 中央値を求める（MEDIAN 関数）。 || x = Application.Median(Range("A1:A10"))
+Application || Application.Count || 数値のセルの個数を数える（COUNT 関数）。 || x = Application.Count(Range("A1:A10"))
+Application || Application.CountA || 空白でないセルの個数を数える（COUNTA 関数）。 || x = Application.CountA(Range("A:A"))
+Application || Application.SumIf || 条件に合うセルを合計する（SUMIF 関数）。 || x = Application.SumIf(Range("A:A"), "東京", Range("B:B"))
+Application || Application.HLookup || 横方向の検索（HLOOKUP 関数）。見つからないとエラー値を返す。 || x = Application.HLookup("A", Range("A1:C2"), 2, False)
+Application || Application.Index || 範囲から行・列の位置の値を返す（INDEX 関数）。 || x = Application.Index(Range("A1:C5"), 2, 3)
+Application || Application.IsNumber || 数値かどうか調べる（ISNUMBER 関数）。 || If Application.IsNumber(Range("A1").Value) Then Debug.Print "数値"
+Application || Application.IsError || エラー値かどうか調べる（ISERROR 関数）。 || If Application.IsError(Application.Match("x", Range("A:A"), 0)) Then Debug.Print "なし"
+Application || Application.Floor || 基準値の倍数に切り捨てる（FLOOR 関数）。 || x = Application.Floor(23, 5)
+Application || Application.Ceiling || 基準値の倍数に切り上げる（CEILING 関数）。 || x = Application.Ceiling(23, 5)
+Application || Application.RoundUp || 切り上げる（ROUNDUP 関数）。VBA の Round（銀行丸め）と違う。 || x = Application.RoundUp(2.1, 0)
+Application || Application.RoundDown || 切り捨てる（ROUNDDOWN 関数）。 || x = Application.RoundDown(2.9, 0)
+Application || Application.StDev || 標準偏差を求める（STDEV 関数）。 || x = Application.StDev(Range("A1:A10"))
+Application || Application.Var || 分散を求める（VAR 関数）。 || x = Application.Var(Range("A1:A10"))
+Application || Application.Percentile || 百分位数を求める（PERCENTILE 関数）。 || x = Application.Percentile(Range("A1:A10"), 0.9)
+Application || Application.Quartile || 四分位数を求める（QUARTILE 関数）。 || x = Application.Quartile(Range("A1:A10"), 1)
+Application || Application.Correl || 相関係数を求める（CORREL 関数）。 || x = Application.Correl(Range("A1:A10"), Range("B1:B10"))
+Application || Application.Slope || 回帰直線の傾きを求める（SLOPE 関数）。 || x = Application.Slope(Range("B1:B10"), Range("A1:A10"))
+Application || Application.Intercept || 回帰直線の切片を求める（INTERCEPT 関数）。 || x = Application.Intercept(Range("B1:B10"), Range("A1:A10"))
+Application || Application.Pmt || 定期的な返済額を求める（PMT 関数）。 || x = Application.Pmt(0.05 / 12, 36, 1000000)

@@ -1,0 +1,260 @@
+# VBA 第10回：テーブル・スライサー・ピボット・条件付き書式・入力規則・書式・印刷・並べ替え
+テーブル || ListObjects.Add || 範囲をテーブル（ListObject）に変換する。 || Set lo = ws.ListObjects.Add(xlSrcRange, Range("A1:D20"), , xlYes)
+テーブル || ListObject.Name || テーブルの名前を設定・取得する。 || lo.Name = "売上テーブル"
+テーブル || ListObject.Range || 見出しを含むテーブル全体の範囲を返す。 || Debug.Print lo.Range.Address
+テーブル || ListObject.DataBodyRange || 見出し・集計行を除いた、データ部分の範囲を返す。 || Debug.Print lo.DataBodyRange.Rows.Count
+テーブル || ListObject.HeaderRowRange || 見出し行の範囲を返す。 || Debug.Print lo.HeaderRowRange.Address
+テーブル || ListObject.TotalsRowRange || 集計行の範囲を返す。 || Debug.Print lo.TotalsRowRange.Address
+テーブル || ListObject.ShowTotals || 集計行を表示するか設定する。 || lo.ShowTotals = True
+テーブル || ListObject.ShowHeaders || 見出し行を表示するか設定する。 || lo.ShowHeaders = True
+テーブル || ListObject.ShowAutoFilter || テーブルのフィルターボタンを表示するか設定する。 || lo.ShowAutoFilter = False
+テーブル || ListObject.ShowTableStyleRowStripes || 縞模様の行を表示するか設定する。 || lo.ShowTableStyleRowStripes = True
+テーブル || ListObject.TableStyle || テーブルのスタイル名を設定する。 || lo.TableStyle = "TableStyleMedium2"
+テーブル || ListObject.ListRows || テーブルのデータ行の集まり。 || Debug.Print lo.ListRows.Count
+テーブル || ListObject.ListColumns || テーブルの列の集まり。 || Debug.Print lo.ListColumns("金額").Range.Address
+テーブル || ListObject.Resize || テーブルの範囲を変更する。 || lo.Resize Range("A1:D30")
+テーブル || ListObject.Unlist || テーブルを、ふつうの範囲に戻す。 || lo.Unlist
+テーブル || ListObject.Delete || テーブルを、データごと削除する。 || lo.Delete
+テーブル || ListObject.Sort || テーブルの並べ替え設定を扱う Sort オブジェクト。 || lo.Sort.SortFields.Add lo.ListColumns(1).Range
+テーブル || ListObject.AutoFilter || テーブルのオートフィルターを扱う。 || lo.AutoFilter.ShowAllData
+テーブル || ListObject.Slicers || テーブルのスライサーを追加するときに使う。 || Debug.Print lo.Name
+テーブル || ListObject.Refresh || 外部データにつながったテーブルを更新する。 || lo.Refresh
+テーブル || ListObject.Comment || テーブルの代替テキスト（説明）を設定する。 || lo.Comment = "月次売上の一覧"
+テーブル || ListObject.InsertRowRange || テーブルの末尾の「新しい行」の挿入位置の範囲を返す。 || Debug.Print lo.InsertRowRange.Address
+テーブル || ListRows.Add || テーブルにデータ行を追加する。 || lo.ListRows.Add
+テーブル || ListRow.Delete || テーブルのデータ行を 1 行削除する。 || lo.ListRows(3).Delete
+テーブル || ListRow.Range || テーブルの 1 行ぶんの範囲を返す。 || lo.ListRows(1).Range.Interior.Color = vbYellow
+テーブル || ListColumns.Add || テーブルに列を追加する。 || lo.ListColumns.Add
+テーブル || ListColumn.DataBodyRange || テーブルの 1 列のデータ部分の範囲を返す。 || Debug.Print lo.ListColumns("金額").DataBodyRange.Address
+テーブル || ListColumn.Name || テーブルの列の見出し名を設定・取得する。 || lo.ListColumns(1).Name = "日付"
+テーブル || ListColumn.TotalsCalculation || 集計行の計算方法（合計・平均など）を設定する。 || lo.ListColumns("金額").TotalsCalculation = xlTotalsCalculationSum
+テーブル || xlSrcRange || ListObjects.Add のデータ元の種類「セル範囲」。 || ws.ListObjects.Add xlSrcRange, Range("A1:D20"), , xlYes
+テーブル || xlSrcExternal || ListObjects.Add のデータ元の種類「外部データ」。 || ws.ListObjects.Add xlSrcExternal, Source, , xlYes
+テーブル || xlTotalsCalculationSum || テーブルの集計行の計算「合計」。 || lo.ListColumns(3).TotalsCalculation = xlTotalsCalculationSum
+テーブル || xlTotalsCalculationAverage || テーブルの集計行の計算「平均」。 || lo.ListColumns(3).TotalsCalculation = xlTotalsCalculationAverage
+テーブル || xlTotalsCalculationCount || テーブルの集計行の計算「個数」。 || lo.ListColumns(3).TotalsCalculation = xlTotalsCalculationCount
+スライサー || SlicerCaches.Add2 || テーブルやピボットテーブルに、スライサーのデータ元を追加する。 || Set sc = wb.SlicerCaches.Add2(pt, "地域")
+スライサー || SlicerCache.Slicers || スライサーキャッシュに属するスライサーの集まり。 || sc.Slicers.Add ws, , "地域", "地域", 10, 10, 120, 150
+スライサー || Slicer.Caption || スライサーの見出しの文字を設定する。 || sl.Caption = "地域で絞り込み"
+スライサー || SlicerCache.VisibleSlicerItemsList || 選ばれている項目の一覧を返す。 || v = sc.VisibleSlicerItemsList
+スライサー || SlicerCache.ClearManualFilter || スライサーの絞り込みを解除する。 || sc.ClearManualFilter
+スライサー || Slicer.NumberOfColumns || スライサーのボタンを何列で並べるか設定する。 || sl.NumberOfColumns = 3
+ピボット || PivotCaches.Create || ピボットテーブルのデータ元（キャッシュ）を作る。 || Set pc = wb.PivotCaches.Create(xlDatabase, "売上テーブル")
+ピボット || PivotCache.CreatePivotTable || キャッシュから、ピボットテーブルを作る。 || Set pt = pc.CreatePivotTable(ws.Range("H1"), "ピボット1")
+ピボット || PivotCache.Refresh || ピボットのデータ元から、最新のデータを読み込む。 || pc.Refresh
+ピボット || PivotCache.SourceData || ピボットのデータ元の範囲や名前を設定・取得する。 || Debug.Print pt.PivotCache.SourceData
+ピボット || PivotCache.MissingItemsLimit || ピボットテーブルに残す、存在しなくなった項目の数を設定する。 || pt.PivotCache.MissingItemsLimit = xlMissingItemsNone
+ピボット || xlMissingItemsNone || 存在しない項目を、ピボットテーブルに残さない。 || pt.PivotCache.MissingItemsLimit = xlMissingItemsNone
+ピボット || PivotTable.AddFields || 行・列・ページのフィールドを 1 行で設定する（古い方法）。 || pt.AddFields RowFields:="地域", ColumnFields:="月"
+ピボット || PivotTable.AddDataField || 値エリアに集計フィールドを追加する。 || pt.AddDataField pt.PivotFields("売上"), "合計売上", xlSum
+ピボット || PivotTable.PivotFields || ピボットテーブルのフィールドの集まり。 || pt.PivotFields("地域").Orientation = xlRowField
+ピボット || PivotTable.DataFields || 値エリアのフィールドの集まり。 || pt.DataFields(1).NumberFormat = "#,##0"
+ピボット || PivotTable.RowFields || 行エリアのフィールドの集まり。 || Debug.Print pt.RowFields.Count
+ピボット || PivotTable.ColumnFields || 列エリアのフィールドの集まり。 || Debug.Print pt.ColumnFields.Count
+ピボット || PivotTable.PageFields || フィルター（ページ）エリアのフィールドの集まり。 || Debug.Print pt.PageFields.Count
+ピボット || PivotTable.TableRange1 || ページフィールドを除く、ピボットテーブル本体の範囲を返す。 || Debug.Print pt.TableRange1.Address
+ピボット || PivotTable.TableRange2 || ページフィールドを含む、ピボットテーブル全体の範囲を返す。 || Debug.Print pt.TableRange2.Address
+ピボット || PivotTable.RefreshTable || ピボットテーブルを更新する。 || pt.RefreshTable
+ピボット || PivotTable.ClearTable || ピボットテーブルのフィールドをすべて取り除く。 || pt.ClearTable
+ピボット || PivotTable.ClearAllFilters || ピボットテーブルのフィルターをすべて解除する。 || pt.ClearAllFilters
+ピボット || PivotTable.PivotSelect || ピボットテーブルの一部を選択する。 || pt.PivotSelect "", xlDataAndLabel
+ピボット || PivotTable.GetPivotData || 条件に合う集計値のセルを返す。 || Debug.Print pt.GetPivotData("売上", "地域", "東京").Value
+ピボット || PivotTable.NullString || 空のセルに表示する文字を設定する。 || pt.NullString = "0"
+ピボット || PivotTable.DisplayNullString || 空のセルに指定の文字を表示するか設定する。 || pt.DisplayNullString = True
+ピボット || PivotTable.HasAutoFormat || 更新時に列幅を自動調整するか設定する。 || pt.HasAutoFormat = False
+ピボット || PivotTable.ColumnGrand || 列の総計を表示するか設定する。 || pt.ColumnGrand = False
+ピボット || PivotTable.RowGrand || 行の総計を表示するか設定する。 || pt.RowGrand = False
+ピボット || PivotTable.CompactLayoutRowHeader || コンパクト形式の行見出しの文字を設定する。 || pt.CompactLayoutRowHeader = "地域"
+ピボット || PivotTable.RowAxisLayout || 行のレイアウト（コンパクト・表形式・アウトライン）を設定する。 || pt.RowAxisLayout xlTabularRow
+ピボット || PivotTable.RepeatAllLabels || すべての項目のラベルをくり返すか設定する。 || pt.RepeatAllLabels xlRepeatLabels
+ピボット || PivotTable.TableStyle2 || ピボットテーブルのスタイルを設定する。 || pt.TableStyle2 = "PivotStyleMedium9"
+ピボット || PivotTable.ManualUpdate || 更新を手動にして、設定中の再計算を止める（速くなる）。 || pt.ManualUpdate = True
+ピボット || PivotTable.SaveData || ピボットテーブルのデータをブックと一緒に保存するか設定する。 || pt.SaveData = False
+ピボット || PivotTable.RefreshOnFileOpen || ファイルを開くときに自動で更新するか設定する。 || pt.PivotCache.RefreshOnFileOpen = True
+ピボット || PivotTable.PivotChart || ピボットテーブルに連動したグラフ（ピボットグラフ）を返す。 || Debug.Print pt.PivotChart.Name
+ピボット || PivotTable.CalculatedFields || 計算フィールドの集まり。 || pt.CalculatedFields.Add "平均単価", "=売上/数量", True
+ピボット || PivotTable.PivotCache || ピボットテーブルのデータ元（キャッシュ）を返す。 || pt.PivotCache.Refresh
+ピボット || PivotTable.Location || ピボットテーブルの位置（左上のセル）を設定・取得する。 || Debug.Print pt.Location
+ピボット || PivotTable.Name || ピボットテーブルの名前を設定・取得する。 || pt.Name = "売上ピボット"
+ピボット || PivotField.Orientation || フィールドの置き場所（行・列・フィルター・値）を設定する。 || pt.PivotFields("月").Orientation = xlColumnField
+ピボット || PivotField.Position || 同じエリアの中での、フィールドの並び順を設定する。 || pt.PivotFields("地域").Position = 1
+ピボット || PivotField.Function || 値フィールドの集計方法（合計・個数・平均など）を設定する。 || pt.PivotFields("売上").Function = xlAverage
+ピボット || PivotField.PivotItems || フィールドの中の項目の集まり。 || Debug.Print pt.PivotFields("地域").PivotItems.Count
+ピボット || PivotField.CurrentPage || ページフィールド（フィルター）で選ぶ項目を設定する。 || pt.PivotFields("年").CurrentPage = "2026"
+ピボット || PivotField.ClearAllFilters || フィールドのフィルターをすべて解除する。 || pt.PivotFields("地域").ClearAllFilters
+ピボット || PivotField.PivotFilters || フィールドに設定されたフィルターの集まり。 || pt.PivotFields("売上").PivotFilters.Add2 xlTopCount, pt.DataFields(1), 5
+ピボット || PivotField.AutoSort || フィールドの項目を並べ替える。 || pt.PivotFields("地域").AutoSort xlDescending, "売上"
+ピボット || PivotField.Subtotals || フィールドの小計の種類を設定する。 || pt.PivotFields("地域").Subtotals(1) = False
+ピボット || PivotField.EnableMultiplePageItems || ページフィールドで、複数の項目を選べるようにする。 || pt.PivotFields("年").EnableMultiplePageItems = True
+ピボット || PivotField.NumberFormat || 値フィールドの表示形式を設定する。 || pt.DataFields(1).NumberFormat = "#,##0"
+ピボット || PivotField.Calculation || 値フィールドの計算の種類（構成比・累計など）を設定する。 || pt.DataFields(1).Calculation = xlPercentOfTotal
+ピボット || PivotField.Caption || フィールドの表示名を設定する。 || pt.PivotFields("合計 / 売上").Caption = "売上計"
+ピボット || PivotField.DataRange || フィールドのデータ部分の範囲を返す。 || Debug.Print pt.PivotFields("地域").DataRange.Address
+ピボット || PivotField.LabelRange || フィールドの見出しの範囲を返す。 || Debug.Print pt.PivotFields("地域").LabelRange.Address
+ピボット || PivotField.Group || 数値や日付のフィールドを、グループ化する。 || rng.Group Start:=True, End:=True, Periods:=Array(False, False, False, False, True, False, True)
+ピボット || PivotField.Name || ピボットのフィールド名を返す。 || Debug.Print pt.PivotFields(1).Name
+ピボット || PivotItem.Visible || 項目を表示するか設定する。フィルターの代わりに使える。 || pt.PivotFields("地域").PivotItems("東京").Visible = False
+ピボット || PivotItem.Position || 項目の並び順を設定する。 || pt.PivotFields("地域").PivotItems("東京").Position = 1
+ピボット || PivotItem.Caption || 項目の表示名を設定する。 || pt.PivotFields("地域").PivotItems("東京").Caption = "首都"
+ピボット || xlPercentOfTotal || 値フィールドの計算「総計に対する割合」。 || pt.DataFields(1).Calculation = xlPercentOfTotal
+ピボット || xlPercentOfColumn || 値フィールドの計算「列集計に対する割合」。 || pt.DataFields(1).Calculation = xlPercentOfColumn
+ピボット || xlPercentOfRow || 値フィールドの計算「行集計に対する割合」。 || pt.DataFields(1).Calculation = xlPercentOfRow
+ピボット || xlRunningTotal || 値フィールドの計算「累計」。 || pt.DataFields(1).Calculation = xlRunningTotal
+ピボット || xlNoAdditionalCalculation || 値フィールドの計算「計算なし（そのままの値）」。 || pt.DataFields(1).Calculation = xlNoAdditionalCalculation
+ピボット || xlDifferenceFrom || 値フィールドの計算「基準値との差」。 || pt.DataFields(1).Calculation = xlDifferenceFrom
+ピボット || xlRankDecending || 値フィールドの計算「降順の順位」。 || pt.DataFields(1).Calculation = xlRankDecending
+ピボット || xlDataAndLabel || PivotSelect の選択範囲「データとラベル」。 || pt.PivotSelect "", xlDataAndLabel
+ピボット || xlRepeatLabels || RepeatAllLabels の設定「ラベルをくり返す」。 || pt.RepeatAllLabels xlRepeatLabels
+ピボット || xlDoNotRepeatLabels || RepeatAllLabels の設定「くり返さない」。 || pt.RepeatAllLabels xlDoNotRepeatLabels
+ピボット || xlTopCount || ピボットフィルターの種類「上位の個数」。 || pt.PivotFields("地域").PivotFilters.Add2 xlTopCount, pt.DataFields(1), 3
+ピボット || xlBottomCount || ピボットフィルターの種類「下位の個数」。 || pt.PivotFields("地域").PivotFilters.Add2 xlBottomCount, pt.DataFields(1), 3
+ピボット || xlCaptionContains || ピボットフィルターの種類「ラベルに文字を含む」。 || pt.PivotFields("地域").PivotFilters.Add2 xlCaptionContains, , "東"
+ピボット || xlValueIsGreaterThan || ピボットフィルターの種類「値が〜より大きい」。 || pt.PivotFields("地域").PivotFilters.Add2 xlValueIsGreaterThan, pt.DataFields(1), 1000
+条件付き書式 || FormatConditions.Add || 範囲に、条件付き書式のルールを追加する。 || Set fc = Range("A1:A10").FormatConditions.Add(xlCellValue, xlGreater, "=100")
+条件付き書式 || FormatConditions.Delete || 範囲の条件付き書式をすべて削除する。 || Range("A1:A10").FormatConditions.Delete
+条件付き書式 || FormatConditions.AddColorScale || カラースケールのルールを追加する（2 色か 3 色）。 || Set cs = Range("A1:A10").FormatConditions.AddColorScale(3)
+条件付き書式 || FormatConditions.AddDatabar || データバーのルールを追加する。 || Set db = Range("A1:A10").FormatConditions.AddDatabar
+条件付き書式 || FormatConditions.AddIconSetCondition || アイコンセットのルールを追加する。 || Set ic = Range("A1:A10").FormatConditions.AddIconSetCondition
+条件付き書式 || FormatConditions.AddTop10 || 上位／下位のルールを追加する。 || Set t = Range("A1:A10").FormatConditions.AddTop10
+条件付き書式 || FormatConditions.AddUniqueValues || 重複／一意の値のルールを追加する。 || Set u = Range("A1:A10").FormatConditions.AddUniqueValues
+条件付き書式 || FormatConditions.AddAboveAverage || 平均より上／下のルールを追加する。 || Set a = Range("A1:A10").FormatConditions.AddAboveAverage
+条件付き書式 || FormatCondition.Interior || 条件に合ったときの塗りつぶしを設定する。 || fc.Interior.Color = RGB(255, 199, 206)
+条件付き書式 || FormatCondition.Font || 条件に合ったときのフォントの書式を設定する。 || fc.Font.Color = RGB(156, 0, 6)
+条件付き書式 || FormatCondition.Borders || 条件に合ったときの罫線を設定する。 || fc.Borders.LineStyle = xlContinuous
+条件付き書式 || FormatCondition.StopIfTrue || 条件に合ったら、下の優先度のルールを評価しないか設定する。 || fc.StopIfTrue = True
+条件付き書式 || FormatCondition.SetFirstPriority || ルールの優先度を、いちばん上にする。 || fc.SetFirstPriority
+条件付き書式 || FormatCondition.SetLastPriority || ルールの優先度を、いちばん下にする。 || fc.SetLastPriority
+条件付き書式 || FormatCondition.Priority || ルールの優先度の番号を設定・取得する。 || fc.Priority = 1
+条件付き書式 || FormatCondition.AppliesTo || ルールを適用している範囲を返す。 || Debug.Print fc.AppliesTo.Address
+条件付き書式 || FormatCondition.ModifyAppliesToRange || ルールを適用する範囲を変更する。 || fc.ModifyAppliesToRange Range("A1:A50")
+条件付き書式 || FormatCondition.Formula1 || ルールの条件の数式（1 つ目）を設定・取得する。 || Debug.Print fc.Formula1
+条件付き書式 || FormatCondition.NumberFormat || 条件に合ったときの表示形式を設定する。 || fc.NumberFormat = "0.0%"
+条件付き書式 || ColorScale.ColorScaleCriteria || カラースケールの色・基準値の設定。 || cs.ColorScaleCriteria(1).FormatColor.Color = vbRed
+条件付き書式 || Databar.BarColor || データバーの色を設定する。 || db.BarColor.Color = RGB(99, 142, 198)
+条件付き書式 || Databar.BarFillType || データバーの塗り方（グラデーション・単色）を設定する。 || db.BarFillType = xlDataBarFillSolid
+条件付き書式 || IconSetCondition.IconSet || アイコンセットの種類を設定する。 || ic.IconSet = ActiveWorkbook.IconSets(xl3Arrows)
+条件付き書式 || IconSetCondition.ReverseOrder || アイコンの順序を逆にするか設定する。 || ic.ReverseOrder = True
+条件付き書式 || IconSetCondition.ShowIconOnly || アイコンだけを表示して、値を隠すか設定する。 || ic.ShowIconOnly = True
+条件付き書式 || xl3Arrows || アイコンセット「3 つの矢印」。 || ic.IconSet = ActiveWorkbook.IconSets(xl3Arrows)
+条件付き書式 || xl3TrafficLights1 || アイコンセット「3 つの信号」。 || ic.IconSet = ActiveWorkbook.IconSets(xl3TrafficLights1)
+条件付き書式 || xl5Quarters || アイコンセット「5 つの四分円」。 || ic.IconSet = ActiveWorkbook.IconSets(xl5Quarters)
+条件付き書式 || xlConditionValueNumber || 条件付き書式の基準の種類「数値」。 || cs.ColorScaleCriteria(1).Type = xlConditionValueNumber
+条件付き書式 || xlConditionValuePercent || 条件付き書式の基準の種類「パーセント」。 || cs.ColorScaleCriteria(1).Type = xlConditionValuePercent
+条件付き書式 || xlConditionValueLowestValue || 条件付き書式の基準の種類「最小値」。 || cs.ColorScaleCriteria(1).Type = xlConditionValueLowestValue
+条件付き書式 || xlConditionValueHighestValue || 条件付き書式の基準の種類「最大値」。 || cs.ColorScaleCriteria(3).Type = xlConditionValueHighestValue
+条件付き書式 || xlConditionValueFormula || 条件付き書式の基準の種類「数式」。 || cs.ColorScaleCriteria(2).Type = xlConditionValueFormula
+入力規則 || Validation.Add || セルに入力規則を設定する。種類・エラースタイル・条件を指定する。 || Range("A1").Validation.Add xlValidateList, xlValidAlertStop, xlBetween, "はい,いいえ"
+入力規則 || Validation.Delete || セルの入力規則を削除する。 || Range("A1").Validation.Delete
+入力規則 || Validation.Modify || 設定済みの入力規則を、あとから変更する。 || Range("A1").Validation.Modify xlValidateList, xlValidAlertStop, xlBetween, "A,B,C"
+入力規則 || Validation.InCellDropdown || リスト入力のとき、セルにドロップダウンの矢印を表示するか設定する。 || Range("A1").Validation.InCellDropdown = True
+入力規則 || Validation.IgnoreBlank || 空白を入力してもエラーにしないか設定する。 || Range("A1").Validation.IgnoreBlank = True
+入力規則 || Validation.ShowInput || セルを選んだとき入力メッセージを出すか設定する。 || Range("A1").Validation.ShowInput = True
+入力規則 || Validation.ShowError || エラーメッセージを出すか設定する。 || Range("A1").Validation.ShowError = True
+入力規則 || Validation.InputTitle || 入力メッセージのタイトルを設定する。 || Range("A1").Validation.InputTitle = "入力のヒント"
+入力規則 || Validation.InputMessage || 入力メッセージの本文を設定する。 || Range("A1").Validation.InputMessage = "はい／いいえ を選んでください"
+入力規則 || Validation.ErrorTitle || エラーメッセージのタイトルを設定する。 || Range("A1").Validation.ErrorTitle = "入力エラー"
+入力規則 || Validation.ErrorMessage || エラーメッセージの本文を設定する。 || Range("A1").Validation.ErrorMessage = "リストから選んでください"
+入力規則 || Validation.Formula1 || 入力規則の条件（1 つ目）を設定・取得する。 || Debug.Print Range("A1").Validation.Formula1
+入力規則 || Validation.Formula2 || 入力規則の条件（2 つ目。範囲指定の上限など）を設定・取得する。 || Debug.Print Range("A1").Validation.Formula2
+入力規則 || Validation.Operator || 入力規則の比較の種類（〜の間・以上など）を取得する。 || Debug.Print Range("A1").Validation.Operator
+入力規則 || Validation.Value || セルの値が、入力規則に合っているか調べる（Boolean）。 || If Not Range("A1").Validation.Value Then Debug.Print "規則違反"
+入力規則 || Validation.IMEMode || 入力規則で、日本語入力（IME）の状態を設定する。 || Range("A1").Validation.IMEMode = xlIMEModeHiragana
+入力規則 || xlIMEModeHiragana || IME の状態「ひらがな」。 || Range("A1").Validation.IMEMode = xlIMEModeHiragana
+入力規則 || xlIMEModeOff || IME の状態「オフ（半角英数）」。 || Range("A1").Validation.IMEMode = xlIMEModeOff
+入力規則 || xlIMEModeKatakana || IME の状態「全角カタカナ」。 || Range("A1").Validation.IMEMode = xlIMEModeKatakana
+書式 || Font.Name || フォントの名前を設定する。 || Range("A1").Font.Name = "Meiryo UI"
+書式 || Font.Size || フォントのサイズを設定する。 || Range("A1").Font.Size = 12
+書式 || Font.Bold || 太字にするか設定する。 || Range("A1").Font.Bold = True
+書式 || Font.Italic || 斜体にするか設定する。 || Range("A1").Font.Italic = True
+書式 || Font.Underline || 下線の種類を設定する。 || Range("A1").Font.Underline = xlUnderlineStyleSingle
+書式 || Font.Strikethrough || 取り消し線を付けるか設定する。 || Range("A1").Font.Strikethrough = True
+書式 || Font.Color || フォントの色を RGB 値で設定する。 || Range("A1").Font.Color = RGB(255, 0, 0)
+書式 || Font.ColorIndex || フォントの色をパレット番号で設定する。 || Range("A1").Font.ColorIndex = 3
+書式 || Font.ThemeColor || フォントの色をテーマの色で設定する。 || Range("A1").Font.ThemeColor = xlThemeColorAccent1
+書式 || Font.TintAndShade || 色の明るさを調整する（-1〜1）。 || Range("A1").Font.TintAndShade = 0.4
+書式 || Font.Superscript || 上付き文字にするか設定する。 || Range("A1").Characters(2, 1).Font.Superscript = True
+書式 || Font.Subscript || 下付き文字にするか設定する。 || Range("A1").Characters(2, 1).Font.Subscript = True
+書式 || Font.FontStyle || フォントのスタイルを名前（太字 斜体 など）で設定する。 || Range("A1").Font.FontStyle = "太字"
+書式 || xlUnderlineStyleSingle || 下線の種類「一重下線」。 || Range("A1").Font.Underline = xlUnderlineStyleSingle
+書式 || xlUnderlineStyleDouble || 下線の種類「二重下線」。 || Range("A1").Font.Underline = xlUnderlineStyleDouble
+書式 || xlUnderlineStyleNone || 下線の種類「なし」。 || Range("A1").Font.Underline = xlUnderlineStyleNone
+書式 || xlUnderlineStyleSingleAccounting || 下線の種類「一重下線（会計）」。 || Range("A1").Font.Underline = xlUnderlineStyleSingleAccounting
+書式 || Interior.ColorIndex || セルの塗りつぶしの色をパレット番号で設定する。 || Range("A1").Interior.ColorIndex = 6
+書式 || Interior.Pattern || セルの塗りつぶしのパターンを設定する。 || Range("A1").Interior.Pattern = xlPatternSolid
+書式 || Interior.PatternColor || 塗りつぶしのパターンの色を設定する。 || Range("A1").Interior.PatternColor = vbRed
+書式 || Interior.ThemeColor || セルの塗りつぶしをテーマの色で設定する。 || Range("A1").Interior.ThemeColor = xlThemeColorAccent2
+書式 || Interior.TintAndShade || 塗りつぶしの色の明るさを調整する。 || Range("A1").Interior.TintAndShade = 0.8
+書式 || Interior.Gradient || セルのグラデーションの塗りつぶしを扱う。 || Range("A1").Interior.Pattern = xlPatternLinearGradient
+書式 || xlPatternLinearGradient || 塗りつぶしパターン「線形グラデーション」。 || Range("A1").Interior.Pattern = xlPatternLinearGradient
+書式 || Borders.Color || 罫線の色を設定する。 || Range("A1:C3").Borders.Color = vbBlack
+書式 || Borders.LineStyle || 罫線の種類を設定する。 || Range("A1:C3").Borders.LineStyle = xlContinuous
+書式 || Borders.Weight || 罫線の太さを設定する。 || Range("A1:C3").Borders.Weight = xlThin
+書式 || Borders.ThemeColor || 罫線の色をテーマの色で設定する。 || Range("A1:C3").Borders.ThemeColor = 1
+書式 || Border.TintAndShade || 罫線の色の明るさを調整する。 || Range("A1").Borders(xlEdgeBottom).TintAndShade = 0.3
+書式 || Range.Rows.AutoFit || 行の高さを、内容に合わせて自動調整する。 || Range("A1:A10").Rows.AutoFit
+書式 || Range.Columns.AutoFit || 列の幅を、内容に合わせて自動調整する。 || Range("A1:D10").Columns.AutoFit
+書式 || Range.EntireRow.Hidden || 行を非表示にするか設定する。 || Range("5:10").EntireRow.Hidden = True
+書式 || Range.EntireColumn.Hidden || 列を非表示にするか設定する。 || Range("C:D").EntireColumn.Hidden = True
+書式 || Styles.Add || 新しいセルのスタイルを追加する。 || Set st = wb.Styles.Add("注意")
+書式 || Style.Font || セルのスタイルのフォントを設定する。 || wb.Styles("注意").Font.Bold = True
+書式 || Style.Interior || セルのスタイルの塗りつぶしを設定する。 || wb.Styles("注意").Interior.Color = vbYellow
+書式 || Style.NumberFormat || セルのスタイルの表示形式を設定する。 || wb.Styles("注意").NumberFormat = "#,##0"
+書式 || Style.Delete || セルのスタイルを削除する。 || wb.Styles("注意").Delete
+書式 || Style.IncludeNumber || スタイルに「表示形式」を含めるか設定する。 || wb.Styles("注意").IncludeNumber = True
+印刷 || PageSetup.PrintArea || 印刷範囲を設定する。 || ws.PageSetup.PrintArea = "$A$1:$F$30"
+印刷 || PageSetup.PrintTitleRows || すべてのページに印刷する「タイトル行」を設定する。 || ws.PageSetup.PrintTitleRows = "$1:$1"
+印刷 || PageSetup.PrintTitleColumns || すべてのページに印刷する「タイトル列」を設定する。 || ws.PageSetup.PrintTitleColumns = "$A:$A"
+印刷 || PageSetup.Zoom || 印刷の拡大・縮小率を設定する。FitToPages を使うときは False にする。 || ws.PageSetup.Zoom = 80
+印刷 || PageSetup.FitToPagesWide || 横方向を何ページに収めるか設定する（Zoom = False が必要）。 || ws.PageSetup.FitToPagesWide = 1
+印刷 || PageSetup.FitToPagesTall || 縦方向を何ページに収めるか設定する（Zoom = False が必要）。 || ws.PageSetup.FitToPagesTall = False
+印刷 || PageSetup.LeftMargin || 左の余白をポイントで設定する。 || ws.PageSetup.LeftMargin = Application.CentimetersToPoints(1.8)
+印刷 || PageSetup.RightMargin || 右の余白をポイントで設定する。 || ws.PageSetup.RightMargin = Application.CentimetersToPoints(1.8)
+印刷 || PageSetup.TopMargin || 上の余白をポイントで設定する。 || ws.PageSetup.TopMargin = Application.CentimetersToPoints(2)
+印刷 || PageSetup.BottomMargin || 下の余白をポイントで設定する。 || ws.PageSetup.BottomMargin = Application.CentimetersToPoints(2)
+印刷 || PageSetup.HeaderMargin || ヘッダーの余白をポイントで設定する。 || ws.PageSetup.HeaderMargin = Application.CentimetersToPoints(0.8)
+印刷 || PageSetup.FooterMargin || フッターの余白をポイントで設定する。 || ws.PageSetup.FooterMargin = Application.CentimetersToPoints(0.8)
+印刷 || PageSetup.CenterHorizontally || 用紙の左右の中央に印刷するか設定する。 || ws.PageSetup.CenterHorizontally = True
+印刷 || PageSetup.CenterVertically || 用紙の上下の中央に印刷するか設定する。 || ws.PageSetup.CenterVertically = True
+印刷 || PageSetup.CenterHeader || ヘッダーの中央に印刷する文字を設定する。 || ws.PageSetup.CenterHeader = "&A"
+印刷 || PageSetup.LeftHeader || ヘッダーの左に印刷する文字を設定する。 || ws.PageSetup.LeftHeader = "&D"
+印刷 || PageSetup.RightHeader || ヘッダーの右に印刷する文字を設定する。 || ws.PageSetup.RightHeader = "&F"
+印刷 || PageSetup.CenterFooter || フッターの中央に印刷する文字を設定する。&P はページ番号、&N は総ページ数。 || ws.PageSetup.CenterFooter = "&P / &N"
+印刷 || PageSetup.LeftFooter || フッターの左に印刷する文字を設定する。 || ws.PageSetup.LeftFooter = "社外秘"
+印刷 || PageSetup.RightFooter || フッターの右に印刷する文字を設定する。 || ws.PageSetup.RightFooter = "&D &T"
+印刷 || PageSetup.PrintGridlines || 枠線を印刷するか設定する。 || ws.PageSetup.PrintGridlines = True
+印刷 || PageSetup.PrintHeadings || 行番号・列番号を印刷するか設定する。 || ws.PageSetup.PrintHeadings = False
+印刷 || PageSetup.BlackAndWhite || 白黒で印刷するか設定する。 || ws.PageSetup.BlackAndWhite = True
+印刷 || PageSetup.Draft || 下書き品質（グラフィックなし）で印刷するか設定する。 || ws.PageSetup.Draft = True
+印刷 || PageSetup.FirstPageNumber || 最初のページに付ける番号を設定する。 || ws.PageSetup.FirstPageNumber = 1
+印刷 || PageSetup.PaperSize || 用紙サイズを設定する。 || ws.PageSetup.PaperSize = xlPaperA4
+印刷 || PageSetup.Orientation || 用紙の向き（縦・横）を設定する。 || ws.PageSetup.Orientation = xlLandscape
+印刷 || PageSetup.Order || ページの印刷順（下→右・右→下）を設定する。 || ws.PageSetup.Order = xlOverThenDown
+印刷 || PageSetup.PrintComments || コメントの印刷方法を設定する。 || ws.PageSetup.PrintComments = xlPrintSheetEnd
+印刷 || PageSetup.PrintErrors || エラー値の印刷方法を設定する。 || ws.PageSetup.PrintErrors = xlPrintErrorsBlank
+印刷 || PageSetup.Pages || ページの設定（Pages オブジェクト）。ページレイアウトで使う。 || Debug.Print ws.PageSetup.Pages.Count
+印刷 || xlPrintErrorsBlank || エラー値の印刷「空白にする」。 || ws.PageSetup.PrintErrors = xlPrintErrorsBlank
+印刷 || xlPrintErrorsDash || エラー値の印刷「--（ハイフン）にする」。 || ws.PageSetup.PrintErrors = xlPrintErrorsDash
+印刷 || xlPrintErrorsNA || エラー値の印刷「#N/A にする」。 || ws.PageSetup.PrintErrors = xlPrintErrorsNA
+印刷 || xlPrintErrorsDisplayed || エラー値の印刷「表示どおり」。 || ws.PageSetup.PrintErrors = xlPrintErrorsDisplayed
+印刷 || Worksheet.ResetAllPageBreaks || 手動で入れた改ページをすべて解除する。 || ws.ResetAllPageBreaks
+印刷 || HPageBreak.Location || 横方向の改ページの位置（セル）を設定・取得する。 || ws.HPageBreaks(1).Location = ws.Range("A31")
+印刷 || HPageBreaks.Add || 横方向の手動改ページを追加する。 || ws.HPageBreaks.Add Before:=ws.Range("A31")
+印刷 || VPageBreaks.Add || 縦方向の手動改ページを追加する。 || ws.VPageBreaks.Add Before:=ws.Range("G1")
+フィルター・並べ替え || AutoFilter.Filters || オートフィルターの各列の条件の集まり。 || Debug.Print ws.AutoFilter.Filters(1).On
+フィルター・並べ替え || AutoFilter.Range || オートフィルターの対象範囲を返す。 || Debug.Print ws.AutoFilter.Range.Address
+フィルター・並べ替え || AutoFilter.ShowAllData || フィルターで隠れた行を、すべて表示する。 || ws.AutoFilter.ShowAllData
+フィルター・並べ替え || AutoFilter.Sort || オートフィルターの範囲の並べ替え設定を扱う。 || ws.AutoFilter.Sort.SortFields.Clear
+フィルター・並べ替え || AutoFilter.Apply || 設定したフィルターの条件を、あらためて適用する。 || ws.AutoFilter.Apply
+フィルター・並べ替え || Filter.Criteria1 || フィルターの条件（1 つ目）を返す。 || Debug.Print ws.AutoFilter.Filters(1).Criteria1
+フィルター・並べ替え || Filter.On || その列にフィルターがかかっているか調べる。 || If ws.AutoFilter.Filters(1).On Then Debug.Print "絞り込み中"
+フィルター・並べ替え || Sort.SortFields || 並べ替えのキー（列・順序）の集まり。 || ws.Sort.SortFields.Clear
+フィルター・並べ替え || SortFields.Add || 並べ替えのキーを追加する。 || ws.Sort.SortFields.Add Key:=Range("A1:A20"), Order:=xlAscending
+フィルター・並べ替え || SortFields.Add2 || 並べ替えのキーを追加する（ユーザー設定リストの指定ができる新しい方法）。 || ws.Sort.SortFields.Add2 Key:=Range("A1:A20"), SortOn:=xlSortOnValues, Order:=xlAscending
+フィルター・並べ替え || SortFields.Clear || 並べ替えのキーをすべて消す。前の設定が残らないよう、最初に実行する。 || ws.Sort.SortFields.Clear
+フィルター・並べ替え || Sort.SetRange || 並べ替える範囲を設定する。 || ws.Sort.SetRange Range("A1:C20")
+フィルター・並べ替え || Sort.Header || 並べ替え範囲の先頭行が見出しか設定する。 || ws.Sort.Header = xlYes
+フィルター・並べ替え || Sort.Apply || 設定した並べ替えを実行する。 || ws.Sort.Apply
+フィルター・並べ替え || Sort.MatchCase || 並べ替えで大文字小文字を区別するか設定する。 || ws.Sort.MatchCase = False
+フィルター・並べ替え || Sort.Orientation || 並べ替えの向き（行・列）を設定する。 || ws.Sort.Orientation = xlTopToBottom
+フィルター・並べ替え || xlTopToBottom || 並べ替えの向き「上から下（行を並べ替え）」。 || ws.Sort.Orientation = xlTopToBottom
+フィルター・並べ替え || xlLeftToRight || 並べ替えの向き「左から右（列を並べ替え）」。 || ws.Sort.Orientation = xlLeftToRight
