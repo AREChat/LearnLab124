@@ -9,10 +9,84 @@
  "background_color": "#0e5a56",
  "theme_color": "#0e5a56",
  "lang": "ja",
- "categories": ["education", "games"],
+ "categories": [
+  "education",
+  "games"
+ ],
  "icons": [
-  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
-  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
-  {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
+ "shortcuts": [
+  {
+   "name": "今日の1問",
+   "short_name": "今日の1問",
+   "description": "毎日ひとつ、クイズに挑戦",
+   "url": "./daily.html",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "プログラミングクイズ",
+   "short_name": "クイズ",
+   "description": "クイズに挑戦する",
+   "url": "./index2.html",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "プログラミング用語集",
+   "short_name": "用語集",
+   "description": "用語を調べる",
+   "url": "./home.html#gl-tabs",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "ミニゲーム",
+   "short_name": "ミニゲーム",
+   "description": "ミニゲームで遊ぶ",
+   "url": "./minigames.html",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
  ]
 }

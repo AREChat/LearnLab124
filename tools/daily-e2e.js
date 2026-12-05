@@ -1,0 +1,40 @@
+const {chromium}=require('playwright');
+(async()=>{
+ const b=await chromium.launch(); const ctx=await b.newContext(); await ctx.addInitScript(()=>{let perm='default';try{Object.defineProperty(Notification,'permission',{get:()=>perm,configurable:true});Notification.requestPermission=async()=>{perm='granted';return 'granted'};}catch(e){}});const p=await ctx.newPage();
+ const errs=[]; p.on('pageerror',e=>errs.push(e.message)); p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|neon|sync/i.test(m.text()))errs.push(m.text())});
+ let ok=0,ng=0;const t=(n,c)=>{c?ok++:(ng++,console.log('NG',n))};
+ await p.goto((process.env.BASE||'http://localhost:8107')+'/daily.html'); await p.waitForSelector('.ch');
+ t('4つの選択肢',(await p.$$('.ch')).length===4);
+ t('問題が出る',(await p.textContent('.q')).length>5);
+ const qi=await p.evaluate(()=>window.__dq.item(0));
+ await p.click(`.ch[data-i="${(qi.a+1)%4}"]`);
+ t('不正解の表示',/残念/.test(await p.textContent('#res')));
+ t('解説',await p.isVisible('#exp')||!qi.e);
+ t('れんぞく1',(await p.textContent('#sStreak'))==='1'&&(await p.textContent('#sTotal'))==='1'&&(await p.textContent('#sOk'))==='0');
+ await p.reload(); await p.waitForSelector('.ch');
+ t('再読込でも回答ずみ',(await p.$$('.ch:disabled')).length===4);
+ t('再読込で数は増えない',(await p.textContent('#sTotal'))==='1');
+ await p.click('#more'); await p.waitForSelector('.ch:not(:disabled)');
+ t('もう1問',/もう1問/.test(await p.textContent('.tag')));
+ const q2=await p.evaluate(()=>window.__dq.item(11));
+ await p.click(`.ch[data-i="0"]`); t('もう1問は数えない',(await p.textContent('#sTotal'))==='1');
+ // 昨日こたえた→れんぞく
+ await p.evaluate(()=>{const d=new Date(Date.now()-86400000);const y=window.__dq.ymd(d);localStorage.setItem('ll_dq_stat',JSON.stringify({last:y,streak:4,ok:3,total:5,ans:1}))});
+ await p.reload(); await p.waitForSelector('.ch'); t('きのうの分のれんぞくは そのまま',(await p.textContent('#sStreak'))==='4');
+ await p.click('.ch[data-i="0"]'); t('今日こたえると5日',(await p.textContent('#sStreak'))==='5');
+ await p.evaluate(()=>localStorage.setItem('ll_dq_stat',JSON.stringify({last:'2020-01-01',streak:9,ok:3,total:5,ans:1})));
+ await p.reload(); await p.waitForSelector('.ch'); t('間があくと0',(await p.textContent('#sStreak'))==='0');
+ t('通知の状態が出る',(await p.textContent('#nState')).length>3);
+ t('時刻の選択肢',(await p.$$('#nHour option')).length===18);
+ t('エラーなし',errs.length===0); if(errs.length)console.log(errs);
+ // 通知オン（権限を与える）
+  await p.reload(); await p.waitForSelector('.ch');
+ await p.waitForFunction(()=>navigator.serviceWorker.controller||true);
+ await p.click('#nToggle'); await p.waitForTimeout(600);
+ t('オンになる',/オン（/.test(await p.textContent('#nState')));
+ const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('ll_dq_notify')));
+ t('設定が保存',saved.on===true&&saved.hour>=5);
+ const swSet=await p.evaluate(async()=>{for(let i=0;i<40;i++){const c=await caches.open('ll-daily');const r=await c.match('settings');if(r)return await r.json();await new Promise(r=>setTimeout(r,500));}return null});
+ t('サービスワーカーに設定が届く',swSet&&swSet.on===true);
+ console.log('OK',ok,'NG',ng); await b.close();
+})();
