@@ -28,41 +28,49 @@
   //   Wi-Fi・有線＝5G ／ 速くて遅延が小さい＝5G ／ 遅い・遅延が大きい＝3G ／ それ以外＝4G
   // ・Safari・Firefox など API がない端末は、いま読み込んだファイルの速さ（Resource Timing）から同じ基準で決める（追加の通信なし）
   // ・iframe の中・ページの中の小さな窓では出さない（二重に出ないように）。localStorage "are-sig-hide"=1 で消せる。
-  var badge = null, sigLv = 4, sigPrev = 0, sigEntries = 0;
+  var badge = null, sigLv = 5, sigPrev = 0, sigEntries = 0;
   var SIGTX = {
     ja: {5: "電波：良好（Wi-Fiなど・高速）", 4: "電波：ふつう", 3: "電波：弱い（読み込みが遅くなります）"},
     en: {5: "Signal: good (Wi-Fi / fast)", 4: "Signal: normal", 3: "Signal: weak (loading may be slow)"},
     zh: {5: "信号：良好（Wi-Fi／高速）", 4: "信号：一般", 3: "信号：较弱（加载可能较慢）"},
     ko: {5: "신호: 좋음 (Wi-Fi·고속)", 4: "신호: 보통", 3: "신호: 약함 (로딩이 느릴 수 있어요)"}
   };
+  var SIGWIFI = {ja: "Wi-Fi必須", en: "Wi-Fi required", zh: "需要 Wi-Fi", ko: "Wi-Fi 필수"};
   function sigLang(){ var l = ls("are_lang"); if(!/^(ja|en|zh|ko)$/.test(l || "")){ l = (navigator.language || "ja").slice(0, 2); } return SIGTX[l] ? l : "ja"; }
   function sigCalc(speed, rtt, kind){   // speed: Mbps（0=不明） / rtt: ms（0=不明） / kind: "wifi" など
+    // Wi-Fi（有線）と わかるとき：3G には ぜったい しない（よほど 遅い ときだけ 4G）
+    if(kind === "wifi" || kind === "ethernet") return (rtt >= 800 || (speed > 0 && speed < .5)) ? 4 : 5;
     if(rtt >= 400 || (speed > 0 && speed < 1.5)) return 3;
-    if(kind === "wifi" || kind === "ethernet") return 5;
-    if(speed >= 8 && rtt > 0 && rtt <= 120) return 5;
-    if(speed >= 8 && rtt === 0) return 5;
+    if(speed >= 5 && (rtt === 0 || rtt <= 180)) return 5;
+    if(speed === 0 && rtt === 0) return 4;
     return 4;
   }
   function sigPassive(){
+    // Safari など 回線の 種類が とれない ブラウザ：まず Wi-Fi（5G）と みなす。 大きめの ファイルを 読みこんだ 速さが はっきり 遅い（ケータイ回線らしい）ときだけ 4G。
     try{
       var list = performance.getEntriesByType("resource"), mb = [], i;
       for(i = list.length - 1; i >= 0 && mb.length < 8; i--){
         var e = list[i], ms = e.responseEnd - e.responseStart;
-        if(e.encodedBodySize > 15000 && e.transferSize > 0 && ms > 5) mb.push(e.encodedBodySize * 8 / ms / 1000);
+        if(e.encodedBodySize > 60000 && e.transferSize > 0 && ms > 5) mb.push(e.encodedBodySize * 8 / ms / 1000);
       }
-      var rtt = 0, n = performance.getEntriesByType("navigation")[0];
-      if(n && n.requestStart && n.responseStart && n.transferSize > 0) rtt = Math.max(0, n.responseStart - n.requestStart);
-      if(!mb.length) return sigLv;   // まだ測れない：そのまま
-      mb.sort(function(a, b){ return a - b; });
-      return sigCalc(mb[mb.length >> 1], rtt, "");
-    }catch(_e){ return sigLv; }
+      if(mb.length < 2) return 5;   // まだ 測れない：Wi-Fi と みなす
+      mb.sort(function(a, b){ return b - a; });
+      return (mb[0] + mb[1]) / 2 >= 1.5 ? 5 : 4;
+    }catch(_e){ return 5; }
   }
+  // 2026-12-06 ルール：Wi-Fi（有線ふくむ）＝5G ／ Wi-Fi なしで SIM（ケータイ回線）＝4G ／ Wi-Fi も SIM も なし（かんぜんオフライン）＝3G
+  //   ブラウザは SIM の ありなしを 直接は 知れないので、回線の 種類（type=cellular）や 回線情報から 「ケータイ回線」と 判断できた ときだけ 4G、 それ以外の つながっている 状態は 5G。
   function sigLevel(){
+    if(navigator.onLine === false) return 3;
     var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
     if(c && (c.effectiveType || c.downlink || c.type)){
-      var et = c.effectiveType || "", dl = +c.downlink || 0, rtt = +c.rtt || 0;
-      if(et === "slow-2g" || et === "2g" || et === "3g") return 3;
-      return sigCalc(dl, rtt, c.type || "");
+      var et = c.effectiveType || "", dl = +c.downlink || 0, rtt = +c.rtt || 0, ty = c.type || "";
+      if(ty === "wifi" || ty === "ethernet") return 5;
+      if(ty === "none") return 3;
+      if(ty === "cellular" || c.saveData === true) return 4;
+      if(et === "slow-2g" || et === "2g" || et === "3g") return 4;
+      if(rtt >= 250 || (dl > 0 && dl < 1.5)) return 4;
+      return 5;
     }
     return sigPassive();
   }
@@ -114,18 +122,19 @@
       badge.style.cssText = "position:fixed;top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));z-index:2147483000;pointer-events:none;font:700 12px/1.3 system-ui,sans-serif;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.35);max-width:70vw;display:flex;align-items:center;gap:6px";
       document.body.appendChild(badge);
     }
-    // 表示するのは 3G / 4G / 5G の どれか だけ（オフラインのときは 3G）。「Wi-Fi必須」は、Wi-Fiが いる ページで 3G のときだけ 添える（4G・5G は 表記だけ）
+    // 表示は「アンテナ ＋ 5G / 4G / 3G」の どれか だけ。 3G の ときだけ、赤い 板に「3G」と「Wi-Fi必須」（どの ページでも）
     var lv = off ? 3 : sigLv;
-    var chip = sigHidden() ? "" : sigChip(lv);
-    var msg = "";
-    badge.style.padding = ""; badge.style.boxShadow = "0 2px 8px rgba(0,0,0,.35)";
-    if(NEED && lv < 4){
-      msg = base === "login.html" ? "ログイン・チャットは Wi-Fi必須" : "Wi-Fi必須";
-      badge.style.background = lv === 3 ? "#c62828" : "#ffb300"; badge.style.color = lv === 3 ? "#fff" : "#2b1b00"; badge.style.padding = "3px 10px 3px 4px";
+    var chip = "", msg = "", html = "";
+    badge.style.padding = ""; badge.style.boxShadow = "0 2px 8px rgba(0,0,0,.35)"; badge.style.flexDirection = ""; badge.style.borderRadius = "999px"; badge.style.gap = "6px";
+    if(lv === 3){
+      msg = SIGWIFI[sigLang()] || SIGWIFI.ja;
+      badge.style.background = "linear-gradient(180deg,#d63a2c,#b01e18)"; badge.style.color = "#fff"; badge.style.padding = "4px 12px 5px"; badge.style.flexDirection = "column"; badge.style.borderRadius = "12px"; badge.style.gap = "2px"; badge.style.justifyContent = "center";
+      html = '<span class="areSig areSig3" data-lv="3" style="display:inline-block;background:#ff7a1a;color:#fff;border-radius:999px;padding:1px 9px;font:800 12px/1.35 system-ui,sans-serif">3G</span><span class="areSigMsg" style="font:800 13px/1.25 system-ui,sans-serif;white-space:nowrap"></span>';
     }else{
+      chip = sigHidden() ? "" : sigChip(lv);
       badge.style.background = "transparent"; badge.style.boxShadow = "none"; badge.style.padding = "0";
+      html = chip;
     }
-    var html = chip + (msg ? '<span class="areSigMsg"></span>' : "");
     if(badge.getAttribute("data-k") !== html + "|" + msg){
       badge.innerHTML = html; badge.setAttribute("data-k", html + "|" + msg);
       var m = badge.querySelector(".areSigMsg"); if(m) m.textContent = msg;
@@ -134,14 +143,16 @@
     }
     var t = sigHidden() ? "" : SIGTX[sigLang()][lv]; badge.title = t; badge.setAttribute("aria-label", (t ? t + (msg ? "／" : "") : "") + msg);
   }
+  var sigRun = 0;
   function sigUpdate(){
+    // ちらつき・一時的な おくれで「Wi-Fi なのに 3G・4G」と 出ないように：さがる ときは 3回つづけて、あがる ときは 2回つづけて 同じ結果の ときだけ 変える（さいしょの 1回は 3G にしない）
     var lv = sigLevel();
-    if(lv === sigLv){ sigPrev = lv; }
-    else if(lv === sigPrev || !sigEntries){ sigLv = lv; sigPrev = lv; }   // 2回つづけて同じ結果のときだけ変える（ちらつき防止）。さいしょの1回は すぐ
-    else sigPrev = lv;
+    if(!sigEntries){ if(lv === 3){ sigLv = 4; sigPrev = 3; sigRun = 1; } else { sigLv = lv; sigPrev = lv; sigRun = 0; } }
+    else if(lv === sigLv){ sigPrev = lv; sigRun = 0; }
+    else { if(lv === sigPrev) sigRun++; else { sigPrev = lv; sigRun = 1; } if(sigRun >= (lv > sigLv ? 2 : 3)){ sigLv = lv; sigRun = 0; } }
     sigEntries++; paint();
   }
-  try{ var cn = navigator.connection; if(cn && cn.addEventListener) cn.addEventListener("change", function(){ sigPrev = 0; sigEntries = 0; sigUpdate(); }); }catch(_e){}
+  try{ var cn = navigator.connection; if(cn && cn.addEventListener) cn.addEventListener("change", function(){ sigUpdate(); setTimeout(sigUpdate, 4000); setTimeout(sigUpdate, 8000); }); }catch(_e){}
   window.addEventListener("resize", sigAvoidSoon); window.addEventListener("orientationchange", sigAvoidSoon);
   window.addEventListener("load", function(){ setTimeout(sigAvoid, 300); setTimeout(sigAvoid, 1500); });
   try{   // あとから 画面に 出てくる ボタン（ポイント・設定など）とも かさならないように
