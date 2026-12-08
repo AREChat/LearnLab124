@@ -45,6 +45,8 @@
 
   <section class="card" id="qcard" aria-live="polite"><div id="loading">読みこみ中…</div></section>
 
+  <section class="card" id="llStreakCard" aria-live="polite"></section>
+
   <section class="card">
     <div class="stat"><div>れんぞく<br><b id="sStreak">0</b> 日</div><div>これまでの 正解<br><b id="sOk">0</b> / <span id="sTotal">0</span></div></div>
     <div class="note" style="margin-top:6px">1日1回のあいだ、こたえた日だけ 数えます（「もう1問」は 数えません）。</div>
@@ -62,7 +64,10 @@
 </div>
 <script src="static/js/daily.js"></script>
 <script src="static/are-pwa.js" data-app="learn" data-show="1" defer></script>
-<script src="static/security.js"></script>
+<script src="static/security.js"></script><script src="static/are-sync.js?v=1"></script>
 <script src="static/are-offline.js" defer></script>
+<script src="static/are-dict.js" defer></script>
+<script src="static/are-streak.js" defer></script>
+<script src="static/are-pad.js"></script>
 </body>
 </html>

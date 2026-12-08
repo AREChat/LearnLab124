@@ -76,7 +76,8 @@
       return navigator.serviceWorker.register('sw.js', {scope: './', updateViaCache: 'none'}).then(function () { return navigator.serviceWorker.ready; });
     }).catch(function () { return null; });
   }
-  function nset() { return jget('ll_dq_notify', {on: false, hour: 8, last: ''}); }
+  // ★ 通知は はじめから オン（自分で オフにした人 = chosen は そのまま）。許可は 最初に 画面を タップしたときに 1回 たずねる
+  function nset() { var s = jget('ll_dq_notify', {hour: 8, last: ''}); if (!s.chosen) s.on = true; return s; }
   function postSw(reg, s) { try { var w = (reg && (reg.active || reg.waiting || reg.installing)); if (w) w.postMessage({type: 'DAILY_SET', on: s.on, hour: s.hour, last: s.last || ''}); } catch (e) { /* 続ける */ } }
   var timer = 0;
   function schedule(reg, s) {
@@ -98,8 +99,16 @@
     var perm = Notification.permission;
     if (perm === 'denied') { st.textContent = '通知が ブラウザで 禁止されています。ブラウザの せっていで 許可すると 使えます。'; btn.disabled = true; return; }
     var on = s.on && perm === 'granted';
-    st.textContent = on ? '✅ オン（' + s.hour + '時以降に 1日1回）' : 'いまは オフです。';
+    st.textContent = on ? '✅ オン（' + s.hour + '時以降に 1日1回）' : (s.on && perm === 'default' ? '🔔 オンです（通知の許可を 待っています。下のボタンで 許可してください）' : 'いまは オフです。');
     btn.textContent = on ? '通知を オフにする' : '通知を オンにする';
+  }
+  function armSw(s) {
+    swReg(true).then(function (reg) {
+      if (!reg) return;
+      postSw(reg, s);
+      try { if (reg.periodicSync) reg.periodicSync.register('daily-quiz', {minInterval: 6 * 3600 * 1000}).catch(function () {}); } catch (e) { /* 続ける */ }
+      schedule(reg, s);
+    });
   }
   function initNotif() {
     var sel = $('nHour'); for (var h = 5; h <= 22; h++) { var o = document.createElement('option'); o.value = String(h); o.textContent = h + '時'; sel.appendChild(o); }
@@ -113,21 +122,27 @@
     $('nToggle').addEventListener('click', function () {
       var s = nset();
       if (s.on && Notification.permission === 'granted') {
-        s.on = false; LS.set('ll_dq_notify', JSON.stringify(s)); paintNotif();
+        s.on = false; s.chosen = true; LS.set('ll_dq_notify', JSON.stringify(s)); paintNotif();
         swReg(false).then(function (reg) { if (!reg) return; postSw(reg, s); schedule(reg, s); try { if (reg.periodicSync) reg.periodicSync.unregister('daily-quiz').catch(function () {}); } catch (e) { /* 続ける */ } });
         return;
       }
       Notification.requestPermission().then(function (p) {
         if (p !== 'granted') { paintNotif(); return; }
-        s.on = true; s.hour = Number(sel.value) || 8; LS.set('ll_dq_notify', JSON.stringify(s)); paintNotif();
-        swReg(true).then(function (reg) {
-          if (!reg) return;
-          postSw(reg, s);
-          try { if (reg.periodicSync) reg.periodicSync.register('daily-quiz', {minInterval: 6 * 3600 * 1000}).catch(function () {}); } catch (e) { /* 続ける */ }
-          schedule(reg, s);
-        });
+        s.on = true; s.chosen = true; s.hour = Number(sel.value) || 8; LS.set('ll_dq_notify', JSON.stringify(s)); paintNotif();
+        armSw(s);
       });
     });
+    // はじめから オン：まだ 許可を たずねていなければ、最初に 画面を タップしたときに 1回 たずねる（ブラウザの決まりで、タップなしには たずねられない）
+    if (!s0.chosen && !s0.asked && Notification.permission === 'default') {
+      var ask = function () {
+        document.removeEventListener('click', ask, true); document.removeEventListener('keydown', ask, true);
+        var s = nset(); s.asked = true; LS.set('ll_dq_notify', JSON.stringify(s));
+        try {
+          Notification.requestPermission().then(function (p) { if (p === 'granted') { var s2 = nset(); s2.hour = Number(sel.value) || s2.hour || 8; LS.set('ll_dq_notify', JSON.stringify(s2)); armSw(s2); } paintNotif(); });
+        } catch (e) { /* 続ける */ }
+      };
+      document.addEventListener('click', ask, true); document.addEventListener('keydown', ask, true);
+    }
   }
 
   $('date').textContent = today.getFullYear() + '年' + (today.getMonth() + 1) + '月' + today.getDate() + '日';
