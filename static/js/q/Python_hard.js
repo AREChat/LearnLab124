@@ -2371,6 +2371,7 @@ var Python_hard =
   {
     "question_text": "Matplotlibでグラフを描画した後、そのグラフを画面に表示するために `pyplot` モジュール（`plt`としてインポート）で呼び出す関数は何ですか？ `plt.[ ]()`",
     "correct_answer": "show",
+    "explanation": "グラフを描いたあと、plt.show() を呼ぶと、画面にグラフが表示されます。",
     "category": "Matplotlib",
     "difficulty": "hard"
   },
