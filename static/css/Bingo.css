@@ -8,6 +8,8 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             min-height: 100vh;
             display: flex;
+            /* 下の「はじめての方へ」リンクがカードの横に入りこまないよう、たて並びにする */
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
