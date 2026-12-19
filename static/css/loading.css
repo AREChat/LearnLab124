@@ -1,5 +1,7 @@
 body {
             display: flex;
+            /* 下の「はじめての方へ」リンクが文字の横に入りこまないよう、たて並びにする */
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             height: 100vh;
