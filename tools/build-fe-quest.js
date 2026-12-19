@@ -43,7 +43,7 @@ function minCss(c) {
   const pre = ["./", "index.html", coreUrl, bUrl, "manifest.webmanifest", "icon-192.png", "icon-512.png"].concat(voice);
   const ver = hash(html + core.h + b.h);
   const sw = `// 自動で作られます（node tools/build-fe-quest.js）。直接は 直さないでください。
-const C='feq-v9-${ver}';
+const C='feq-v10-${ver}';
 const PRE=${JSON.stringify(pre)};
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(PRE.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.indexOf('feq-')===0).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
