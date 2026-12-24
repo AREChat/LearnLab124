@@ -9,10 +9,15 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&am
         function renderDailyForecast(forecasts) {
             forecastContainer.innerHTML = '';
             const now = new Date();
-            const todayStr = now.toISOString().split('T')[0];
+            // 日付は 端末の時刻（日本時間）で くらべる（toISOString は 世界時なので、夜中0〜9時は きのうに なってしまう）
+            const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+            const todayStr = ymd(now);
+            const tomorrowStr = ymd(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
             const currentHour = now.getHours();
+            // 日付が かわったあとも、次の発表までは 前の日の分が 残るので、過ぎた日は はぶく
+            const upcoming = forecasts.filter(f => f.date >= todayStr);
 
-            forecasts.slice(0, 3).forEach((forecast, index) => {
+            (upcoming.length ? upcoming : forecasts).slice(0, 3).forEach((forecast) => {
                 const card = document.createElement('div');
                 card.className = 'forecast-card';
                 if (forecast.date === todayStr) {
@@ -20,8 +25,8 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&am
                 }
 
                 let dateLabel = new Date(forecast.date).toLocaleDateString('ja-JP', { month: 'numeric', day: 'numeric' });
-                if (index === 0) dateLabel += " (今日)";
-                if (index === 1) dateLabel += " (明日)";
+                if (forecast.date === todayStr) dateLabel += " (今日)";
+                if (forecast.date === tomorrowStr) dateLabel += " (明日)";
                 
                 let rainGridHTML = '<div class="rain-chance-grid">';
                 const timeSlots = [

@@ -38,12 +38,20 @@ async function weather() {
   const wkDates = (wkTs.timeDefines || []).map(d => d.split('T')[0]);
 
   const num = v => (v === undefined || v === '' || v === null ? NaN : Number(v));
+  // 気温は 時刻を見て 日付に 振り分ける（00時＝朝の最低、09時＝日中の最高）。
+  // 17時の発表は「あす」の分しか 無いので、ならび順で 決めると きょうと あすが ずれる。
+  const tempBy = {};
+  (tts.timeDefines || []).forEach((t, i) => {
+    const v = num(temps[i]); if (isNaN(v)) return;
+    const e = tempBy[t.slice(0, 10)] || (tempBy[t.slice(0, 10)] = {});
+    e[t.slice(11, 13) === '00' ? 'min' : 'max'] = v;
+  });
+  const reportDay = String(sf.reportDatetime || '').slice(0, 10);
   const forecasts = dates.map((date, i) => {
-    let tmin = '--', tmax = '--';
-    const pair = i === 0 ? [temps[0], temps[1]] : i === 1 ? [temps[2], temps[3]] : [];
-    const nums = pair.map(num).filter(n => !isNaN(n));
-    if (nums.length === 2) { tmin = String(Math.min(...nums)); tmax = String(Math.max(...nums)); }
-    else if (nums.length === 1) { tmax = String(nums[0]); }
+    const e = tempBy[date] || {};
+    // 発表日の分で 最低と最高が 同じ値なら、最低は もう過ぎていて 最高の値が 入っているだけなので 出さない
+    let tmax = e.max === undefined ? '--' : String(e.max);
+    let tmin = e.min === undefined || (date === reportDay && e.min === e.max) ? '--' : String(e.min);
     if (wkCity && (tmin === '--' || tmax === '--')) {
       const k = wkDates.indexOf(date);
       if (k >= 0) {
