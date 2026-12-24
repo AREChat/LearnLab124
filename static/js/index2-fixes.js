@@ -6,6 +6,7 @@
  *  4. 選択肢がかけていた問題を作り直す
  *  5. 答えが「YES」「いいえ」などの文字になっていて、選んでも必ず不正解になっていた問題（約300問）を、選択肢の記号（a／b）に直す
  *  6. 文字を入力する問題で、答えが「継承 (Inheritance)」のようにかっこで言い換えを併記した形のもの（約60問）を、片方だけでも正解にする
+ *  9. 説明の文で答える問題は、不正解と出ても「意味が同じなら正解にする」ボタンで正解にできる
  */
 (function () {
   'use strict';
@@ -248,6 +249,43 @@
         return r;
       };
       QuizApp.ui.__shuffleChoices = true;
+    }
+  } catch (_e) {}
+
+  // 9：説明の 文で 答える 問題（記述式で、答えに ひらがなが 入るもの＝言いかたが いくつも ある）は、
+  //   一字一句 同じに 打たないと 不正解に なるので、「意味が 同じなら 正解にする」ボタンを 出す（自分で 答え合わせ）。
+  function isPhraseAnswer(q) {
+    var a = String(q.correct_answer != null && q.correct_answer !== '' ? q.correct_answer : (q.answer || ''));
+    a = a.replace(/\s*[（(][^（()）]*[)）]\s*$/, '');   // かっこの 言いかえは のぞいて 見る
+    a = a.trim();
+    return /[ぁ-ん]/.test(a) && !/^(はい|いいえ|ある|ない)$/.test(a);   // はい／いいえ などは 決まった 答えなので 出さない
+  }
+  function addSelfMark() {
+    var box = QuizApp.dom && QuizApp.dom.explanationText; if (!box) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'self-mark-btn';
+    b.textContent = '✅ 自分の 答えと 意味が 同じなので、正解にする';
+    b.style.cssText = 'display:block;margin:10px 0;padding:10px 16px;border-radius:10px;border:2px solid #16a34a;background:#f0fdf4;color:#14532d;font-weight:bold;font-size:1em;cursor:pointer;';
+    b.addEventListener('click', function () {
+      if (b.disabled) return; b.disabled = true;
+      QuizApp.state.correctAnswers++;
+      var msg = box.querySelector('.result-message');
+      if (msg) { msg.textContent = '🎉 正解にしました！'; msg.classList.remove('incorrect'); msg.classList.add('correct'); }
+      var area = QuizApp.dom.explanationArea;
+      if (area) { area.classList.remove('incorrect'); area.classList.add('correct'); }
+      b.remove();
+    });
+    var ans = box.querySelector('.correct-answer-display');
+    if (ans && ans.parentNode) ans.parentNode.insertBefore(b, ans.nextSibling); else box.insertBefore(b, box.firstChild);
+  }
+  try {
+    if (typeof QuizApp !== 'undefined' && QuizApp && QuizApp.ui && typeof QuizApp.ui.showFeedback === 'function' && !QuizApp.ui.__selfMark) {
+      var prevFeedback = QuizApp.ui.showFeedback;
+      QuizApp.ui.showFeedback = function (isCorrect, question) {
+        var r = prevFeedback.apply(this, arguments);
+        try { if (!isCorrect && QuizApp.quiz.isTextInputQuestion(question) && isPhraseAnswer(question)) addSelfMark(); } catch (_e) {}
+        return r;
+      };
+      QuizApp.ui.__selfMark = true;
     }
   } catch (_e) {}
 })();
